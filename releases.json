@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "goku": {
-    "version": "4.2.3",
+    "version": "4.3.0",
     "image": "tanujsoni027/goku",
-    "tag": "4.2.3",
-    "released": "2026-10-06",
+    "tag": "4.3.0",
+    "released": "2026-10-12",
     "notes": "https://tanuj24.github.io/goku/#whats-new",
-    "summary": "RDS runs the database versions AWS offers today (PostgreSQL 18.6, MySQL 8.4.11 and MariaDB 12.3.3 by default) and upgrades a database to a newer version with its data, users and passwords."
+    "summary": "Twelve new services that really run (EFS, WAF, Timestream, IAM Identity Center, Access Analyzer, CodeCommit, Managed Flink, DMS, EMR on EC2, MWAA Serverless, CloudFront KeyValueStore, AppSync Events), pipelines that run, EC2 disks with real data, live RDS replication and Airflow 3."
   },
   "cli": {
     "version": "0.6.0",
