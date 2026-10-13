@@ -9,9 +9,9 @@
     "summary": "Twelve new services that really run (EFS, WAF, Timestream, IAM Identity Center, Access Analyzer, CodeCommit, Managed Flink, DMS, EMR on EC2, MWAA Serverless, CloudFront KeyValueStore, AppSync Events), pipelines that run, EC2 disks with real data, live RDS replication and Airflow 3."
   },
   "cli": {
-    "version": "0.6.0",
-    "released": "2026-09-30",
-    "notes": "https://github.com/tanuj24/goku/releases/tag/v0.6.0",
-    "download": "https://github.com/tanuj24/goku/releases/download/v0.6.0/"
+    "version": "0.7.0",
+    "released": "2026-10-13",
+    "notes": "https://github.com/tanuj24/goku/releases/tag/v0.7.0",
+    "download": "https://github.com/tanuj24/goku/releases/download/v0.7.0/"
   }
 }

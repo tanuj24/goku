@@ -392,12 +392,12 @@
       <h3>Before you update</h3>
       <ul>
         <li><strong>Your data comes with you.</strong> Your resources and data carry over, and from 4.3 on Lambda code, CodeCommit repositories and the other files Goku's engines keep live in the data folder too, so later updates keep them.</li>
-        <li><strong>Lambda code from earlier releases:</strong> earlier releases kept function code inside the container, so this one update cannot bring it along. A function deployed from S3 gets its code back on its next invoke; a function uploaded as a zip file, and a layer, needs its code uploaded once more (<code>aws lambda update-function-code</code>, <code>publish-layer-version</code>). The invoke error tells you which.</li>
+        <li><strong>Lambda code from earlier releases:</strong> earlier releases kept function code inside the container. <strong>Update now</strong> in the console brings it along, and so does <code>goku update</code> with goku CLI 0.7.0 or later (run <code>goku update --cli</code> first). After an update with an older CLI, or a new <code>docker run</code>, a function deployed from S3 gets its code back on its next invoke; a function uploaded as a zip file, and a layer, needs its code uploaded once more (<code>aws lambda update-function-code</code>, <code>publish-layer-version</code>). The invoke error tells you which.</li>
         <li><strong>Goku answers only to its own names.</strong> Its endpoints are under <code>/_goku/</code> (<code>/_mimir/</code> keeps working), its DNS resolves <code>*.localhost.goku.local</code> and the configured hostname (add others with <code>GOKU_DNS_EXTRA_SUFFIXES</code>), and REST APIs are called at <code>/restapis/&hellip;/_user_request_/</code> or <code>/execute-api/&hellip;</code>.</li>
         <li><strong>Route 53 examples use <code>dig +tcp</code>:</strong> Docker Desktop for Mac with kernel networking for UDP does not return UDP answers from containers.</li>
       </ul>
     </div>
-    <p class="also">Update with <strong>Update now</strong> in the console or <code>goku update</code>. Running Goku 4.1 or later shows the update by itself.</p>
+    <p class="also">Update with <strong>Update now</strong> in the console, or run <code>goku update --cli</code> and then <code>goku update</code>. Running Goku 4.1 or later shows the update by itself.</p>
   </section>
 
   <section class="wrap" id="whats-new-4-2">
