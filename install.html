@@ -110,6 +110,7 @@
     .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; }
     .btn-ghost:hover { border-color: var(--teal); }
     .hero-note { font-size: 0.92rem; color: var(--muted); margin-top: 16px; }
+    .hero-note strong { color: var(--ink); }
 
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; max-width: 820px; margin: 40px auto 0; }
     .stat b { display: block; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.01em; color: var(--teal); line-height: 1.2; }
@@ -188,7 +189,7 @@
       Install a local AWS cloud with one command on macOS, Linux or Windows, or run one Docker command. 87 AWS-compatible services on <strong>localhost:4566</strong> and a web console for 70 services on <strong>localhost:8080</strong> — free, no AWS account needed.</p>
       <a class="btn-primary" href="#cli">Install the CLI</a>
       <a class="btn-ghost" href="#docker">Use Docker instead</a>
-      <p class="hero-note">Goku was formerly Mimir. <a href="#upgrade">Upgrading an existing install?</a> Your install, commands and data carry over.</p>
+      <p class="hero-note"><strong>Goku 5.0 is out:</strong> the backend runs in Rust and Java starts on demand. <a href="#goku-5">Updating to 5.0</a> · <a href="release-notes-5.0.html">Release notes</a><br>Goku was formerly Mimir. <a href="#upgrade">Upgrading an existing install?</a> Your install, commands and data carry over.</p>
       <div class="stats">
         <div class="stat"><b>87</b><span>AWS-compatible services</span></div>
         <div class="stat"><b>70</b><span>console services</span></div>
@@ -222,15 +223,15 @@
       <table class="cmd-table">
         <tr><th>Command</th><th>What it does</th></tr>
         <tr><td><code>goku start</code></td><td>Downloads the image on first run, starts Goku and opens the console.</td></tr>
-        <tr><td><code>goku status</code></td><td>Shows what's running — also for a Goku started another way.</td></tr>
+        <tr><td><code>goku status</code></td><td>Shows what's running — also for a Goku started another way — and says when Goku runs without its Java backend.</td></tr>
         <tr><td><code>goku stop</code></td><td>Stops Goku. Everything is saved in your data folder.</td></tr>
         <tr><td><code>goku logs -f</code></td><td>Follows the container logs.</td></tr>
-        <tr><td><code>goku update</code></td><td>Upgrades to the newest version. Your resources are preserved.</td></tr>
+        <tr><td><code>goku update</code></td><td>Upgrades to the newest version. Your resources are preserved. On Goku 4.2 or earlier, run <code>goku update --cli</code> first (<a href="#goku-5">why</a>).</td></tr>
         <tr><td><code>goku update --cli</code></td><td>Updates the <code>goku</code> command itself, verified against its published checksums.</td></tr>
         <tr><td><code>goku data</code></td><td>Shows where your data lives and how big it is; <code>goku data open</code> opens the folder, <code>goku data migrate</code> moves an older install's volume into it.</td></tr>
         <tr><td><code>goku open</code></td><td>Opens the console, or a page in it: <code>goku open sqs</code>, <code>goku open lambda my-fn</code>.</td></tr>
         <tr><td><code>goku env</code></td><td>Prints the endpoint and credential variables for your AWS CLI and SDKs.</td></tr>
-        <tr><td><code>goku doctor</code></td><td>Checks Docker, ports, saved state, curl and the backend's features, whether the MCP endpoint answers and whether your AWS profiles are mounted.</td></tr>
+        <tr><td><code>goku doctor</code></td><td>Checks Docker, ports, saved state, curl and the backend's features, whether the MCP endpoint answers and whether your AWS profiles are mounted. Names the container runtime and how <code>docker</code> reaches it.</td></tr>
         <tr><td><code>goku mcp</code></td><td>Goku's MCP server for AI assistants, on stdin and stdout. Starts Goku when it isn't running.</td></tr>
         <tr><td><code>goku mcp config</code></td><td>Prints the setup for Claude Code, Claude Desktop, Cursor, VS Code and Windsurf; <code>goku mcp config cursor</code> prints one.</td></tr>
         <tr><td><code>goku ws ls</code></td><td>Lists your <a href="workspaces.html">workspaces</a> with their state, services and memory, and what runs outside them. <code>goku ws</code> is short for <code>goku workspace</code>.</td></tr>
@@ -312,7 +313,7 @@ docker run -d --name goku `
       <div class="card">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v10"/></svg></div>
         <strong>Docker</strong>
-        Docker Desktop on macOS and Windows; Docker Engine or Docker Desktop on Linux. Lambda, EC2, ECS, RDS, Glue and friends run as sibling containers, so Goku needs access to the Docker socket.
+        Docker Desktop on macOS and Windows; Docker Engine or Docker Desktop on Linux. From Goku 5.0, OrbStack and Kiri work too. Lambda, EC2, ECS, RDS, Glue and friends run as sibling containers, so Goku needs access to the Docker socket.
       </div>
       <div class="card">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
@@ -325,6 +326,38 @@ docker run -d --name goku `
         Once the image and any runtime images your services need are pulled, everything runs on your machine. The first Glue or Spark run pulls a large runtime image — give it a minute.
       </div>
     </div>
+  </section>
+
+  <section class="wrap" id="goku-5">
+    <div class="kicker">New in Goku 5.0</div>
+    <h2>Goku 5.0: a Rust server, and Java on demand</h2>
+    <p>From Goku 5.0 a Rust server owns port <code>4566</code> and answers most services itself: S3, S3 Tables, Glue, IAM and STS, CloudWatch Logs, ECS, MSK, MWAA, Neptune, Lake Formation and Athena, and parts of many more. The console server is Rust too, so the image has no Node.js and no nginx. The ports, the endpoints, the <code>docker run</code> command and the data folder stay as they are.</p>
+    <p><strong>Java starts only when something needs it.</strong> The Java backend is still in the image and starts when a request first needs a service or an operation that has not moved yet, such as Lambda. That first request waits for the JVM, about 2.6 s; the next one takes a few milliseconds. An idle Goku runs without a JVM and holds 18 MiB, where 4.3.0 held 386 MiB. <code>goku status</code> says when Goku runs without its Java backend.</p>
+    <div class="table-card">
+      <table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td><code>GOKU_JAVA=lazy</code></td><td>The default. Java starts when a request first needs it, or at boot when the data folder holds state of services Java still runs.</td></tr>
+        <tr><td><code>GOKU_JAVA=eager</code></td><td>Java starts with Goku, as in 4.3.</td></tr>
+        <tr><td><code>GOKU_JAVA=off</code></td><td>Java never starts. A request that needs it is answered with an error.</td></tr>
+        <tr><td><code>GOKU_RUST_SERVICES=-athena</code></td><td>Athena is answered by Java, the rest as shipped. <code>none</code> sends everything to Java.</td></tr>
+      </table>
+    </div>
+    <p>Set these on the container with <code>docker run -e ...</code>; the goku CLI starts the container with the image's defaults. The <a href="release-notes-5.0.html#settings">release notes</a> have every setting, and <a href="release-notes-5.0.html#performance">what was measured against 4.3</a>.</p>
+    <h3 id="update-5">Updating to 5.0</h3>
+    <div class="callout"><strong>Copy your data folder first.</strong> The first start of 5.0 moves the S3 object data into a per-account layout that Goku 4.3 does not read, so going back to 4.3 on the same folder is not supported. Everything else is used as it is: nothing is exported or imported.</div>
+    <div class="term">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+      <pre><span class="prompt">$ </span><code>goku stop
+cp -a ~/.goku/data ~/.goku/data-4.3-backup
+goku update --cli
+goku update</code></pre>
+    </div>
+    <ul class="list">
+      <li><strong>On Goku 4.2 or earlier, <code>goku update --cli</code> must come first.</strong> The CLI of those versions (0.4.0, 0.5.0, 0.6.0) removes the old container before the new one starts, and those versions kept Lambda code inside the container: the functions arrive, but the code of functions uploaded as a ZipFile is lost. goku CLI 0.8.0 copies the code out of the old container first.</li>
+      <li><strong>On Goku 4.3,</strong> <code>goku update</code> works with the CLI you have (0.7.0); <code>goku update --cli</code> adds the 5.0 wording to <code>goku status</code> and a <code>goku start</code> and <code>goku update</code> that keep waiting while Goku makes progress.</li>
+      <li><strong>Or use Update now in the console.</strong> It creates the container again with the same configuration and rolls back if the new one does not come up healthy. From a 4.2.3 console the Lambda ZIP code comes along.</li>
+      <li><strong>With plain Docker,</strong> remove the container and run the same <a href="#docker"><code>docker run</code> command</a> with the new image.</li>
+    </ul>
   </section>
 
   <section class="wrap" id="upgrade">
@@ -389,7 +422,7 @@ docker run -d --name goku \
     <h2>Updating &amp; uninstalling</h2>
     <h3>Updating</h3>
     <p><strong>From the console:</strong> when a new version is out, the console shows a banner; <strong>Update now</strong> downloads it and replaces the running Goku with the same ports, settings and data. If the new version doesn't come up healthy within 3 minutes, Goku rolls back to the version you had. The version menu in the top bar has <strong>Check for updates</strong>.</p>
-    <p><strong>From a terminal:</strong> <code>goku update</code> updates Goku, and <code>goku update --cli</code> updates the CLI. The CLI mentions new versions at most once a day.</p>
+    <p><strong>From a terminal:</strong> <code>goku update</code> updates Goku, and <code>goku update --cli</code> updates the CLI. On Goku 4.2 or earlier, run <code>goku update --cli</code> first, then <code>goku update</code>. The CLI mentions new versions at most once a day. Coming from Goku 4? Read <a href="#update-5">Updating to 5.0</a> before you update.</p>
     <p><strong>With plain Docker:</strong> stop the container gracefully, pull the new image and run the <a href="#docker">docker run command</a> again with the same data folder:</p>
     <div class="term">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
@@ -445,7 +478,7 @@ docker pull tanujsoni027/goku:latest</code></pre>
 
   <footer class="wrap">
     <p class="signoff">See your cloud, before you ship your cloud.</p>
-    <p><a href="index.html">Home</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
+    <p><a href="index.html">Home</a> · <a href="release-notes-5.0.html">Release notes</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
     <p class="footer-guides"><span>Guides:</span> <a href="run-aws-locally.html">Run AWS locally</a> · <a href="test-aws-lambda-locally.html">Test Lambda locally</a> · <a href="dynamodb-local.html">DynamoDB local</a> · <a href="aws-glue-locally.html">AWS Glue locally</a> · <a href="mcp.html">AI assistants (MCP)</a> · <a href="workspaces.html">Workspaces</a> · <a href="aws-iam-role-permissions.html">IAM role permissions</a></p>
     <p class="disclaimer">Goku is an independent project, not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS and AWS service names are trademarks of Amazon.com, Inc.</p>
   </footer>
