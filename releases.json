@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "goku": {
-    "version": "4.3.0",
+    "version": "5.0.0",
     "image": "tanujsoni027/goku",
-    "tag": "4.3.0",
-    "released": "2026-10-12",
+    "tag": "5.0.0",
+    "released": "2026-12-13",
     "notes": "https://tanuj24.github.io/goku/#whats-new",
-    "summary": "Twelve new services that really run (EFS, WAF, Timestream, IAM Identity Center, Access Analyzer, CodeCommit, Managed Flink, DMS, EMR on EC2, MWAA Serverless, CloudFront KeyValueStore, AppSync Events), pipelines that run, EC2 disks with real data, live RDS replication and Airflow 3."
+    "summary": "The backend now runs in Rust and Java starts only when a request needs it: an idle Goku holds 18 MiB where 4.3.0 held 386 MiB. New: AWS Context for AI agents, Glue Data Catalog business context, lineage, discovery and data quality monitoring, the whole Neptune data API and Neptune Analytics. Copy your data folder before you update: going back to 4.3 on the same folder is not supported."
   },
   "cli": {
-    "version": "0.7.0",
-    "released": "2026-10-13",
-    "notes": "https://github.com/tanuj24/goku/releases/tag/v0.7.0",
-    "download": "https://github.com/tanuj24/goku/releases/download/v0.7.0/"
+    "version": "0.8.0",
+    "released": "2026-12-13",
+    "notes": "https://github.com/tanuj24/goku/releases/tag/v0.8.0",
+    "download": "https://github.com/tanuj24/goku/releases/download/v0.8.0/"
   }
 }
