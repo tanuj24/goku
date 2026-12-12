@@ -33,9 +33,9 @@
     "applicationCategory": "DeveloperApplication",
     "description": "Goku (formerly Mimir) is a local AWS cloud emulator in one Docker image: 87 AWS-compatible services including S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway and Glue, with a web console covering 60 services. Free to use.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "4.3.0",
+    "softwareVersion": "5.0.0",
     "datePublished": "2026-09-27",
-    "dateModified": "2026-10-12",
+    "dateModified": "2026-12-13",
     "url": "https://tanuj24.github.io/goku/",
     "downloadUrl": "https://tanuj24.github.io/goku/install.html",
     "installUrl": "https://tanuj24.github.io/goku/install.html",
@@ -50,12 +50,16 @@
     ],
     "featureList": [
       "87 AWS-compatible services on one endpoint, http://localhost:4566",
-      "4,255 of the 5,849 operations of the emulated AWS APIs (73%), with Glue, 22 core services and 14 data services complete",
+      "5,365 of the 7,023 operations of 104 AWS SDK clients answer, measured against botocore 1.44.21",
+      "A Rust backend and console server; the Java backend starts only when a request needs it",
+      "AWS Context: agent contexts built from local data, which AI agents search and query over MCP",
+      "Glue Data Catalog business context, lineage, discovery, data quality monitoring, Iceberg REST endpoint and system tables",
+      "Amazon Neptune with Gremlin, openCypher and SPARQL, and Neptune Analytics",
       "Web console for 70 services on http://localhost:8080",
       "Real engines: PostgreSQL, MySQL and MariaDB for RDS, Redis and Valkey for ElastiCache, k3s for EKS",
       "Lambda in real runtime containers for every runtime AWS Lambda supports today",
       "Lambda step-through debugging from VS Code, IntelliJ, PyCharm and GoLand",
-      "AWS Glue 6.0 and 5.1 jobs and notebooks on real Spark",
+      "AWS Glue 6.1, 6.0 and 5.1 jobs and notebooks on real Spark",
       "DynamoDB vector search, PartiQL and Streams",
       "IAM Policy Lab",
       "Role access: what any role in a real AWS account can do, from an AWS profile you already have, read-only",
@@ -215,6 +219,17 @@
     .patch-note { border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 10px; padding: 12px 16px; margin: 14px 0 22px; background: var(--surface); }
     .patch-note p { margin: 0; line-height: 1.6; }
     .patch-note p + p { margin-top: 10px; }
+    /* What's new: measured charts */
+    .perf { margin: 26px 0 22px; }
+    .perf h3 { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .perf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; margin: 10px 0 0; }
+    section p.perf-legend { color: var(--ink); }
+    .perf-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+    .perf-legend .sw-old { background: #7c8aa5; }
+    .perf-legend .sw-new { background: var(--teal); margin-left: 10px; }
+    .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+    .perf-grid img { display: block; width: 100%; height: auto; }
+    .perf-method { font-size: 0.9rem; line-height: 1.6; }
     /* What's new: screenshots of the new features */
     .shotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; align-items: start; margin: 26px 0 10px; }
     .shotgrid figure { margin: 0; }
@@ -315,20 +330,20 @@
     <div class="wrap">
       <div class="announce" role="note" aria-label="Announcements">
         <div class="announce-row">
-          <span class="announce-tag">New in 4.3</span>
-          <p><strong>Twelve new services that really run, and 80% of AWS's operations.</strong> EFS, WAF, Timestream, IAM Identity Center, CodeCommit, Managed Flink, DMS, EMR on EC2 and more; pipelines that run, EC2 disks with real data, live RDS replication and Airflow 3. <a href="#whats-new">See what's new</a>.</p>
+          <span class="announce-tag">New in 5.0</span>
+          <p><strong>The backend now runs in Rust, and Java starts only when needed.</strong> An idle Goku holds 18 MiB where 4.3 held 386 MiB. New: AWS Context for AI agents, a much larger Glue Data Catalog, the whole Neptune data API and Neptune Analytics. <a href="#whats-new">See what's new</a>.</p>
         </div>
         <div class="announce-row">
           <span class="announce-tag">New name</span>
           <p><strong>Mimir is now Goku, everywhere.</strong> Every name is Goku now: the image <code>tanujsoni027/goku</code>, the <code>goku</code> container and command, and <code>GOKU_*</code> settings. Existing installs move over automatically and the old names keep working for now, so start using the goku names.</p>
         </div>
-        <a href="#whats-new">What's new in Goku 4.3 &rarr;</a>
+        <a href="release-notes-5.0.html">Goku 5.0 release notes &rarr;</a>
       </div>
       <img class="hero-logo" src="assets/goku-logo.svg" width="660" height="240" alt="Goku logo: a terminal prompt surfing a golden cloud, with the tagline See your cloud, before you ship your cloud">
       <h1>Goku — Your <span class="grad">Local AWS Cloud</span></h1>
       <p class="tagline"><strong>Goku</strong> (formerly Mimir) is a local AWS cloud emulator: 87 AWS-compatible services — S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway, Glue and more — on <strong>localhost:4566</strong>, with a web console for 70 services on <strong>localhost:8080</strong>, real container-backed engines, and zero AWS account. Free.</p>
       <a class="btn btn-primary" href="install.html">Install Goku</a>
-      <a class="btn btn-ghost" href="#whats-new">What's new in 4.3</a>
+      <a class="btn btn-ghost" href="#whats-new">What's new in 5.0</a>
       <div class="terminal">
         <div class="term-bar">
           <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
@@ -353,9 +368,91 @@
   </div>
 
   <section class="wrap" id="whats-new">
+    <span class="kicker">Release notes · 5.0.0</span>
+    <h2>What's new in Goku 5.0</h2>
+    <p class="section-lede">Goku 5.0 moves the local AWS backend from Java to Rust. A Rust server now owns port <code>4566</code> and answers most services itself, and Java starts only when a request needs a service that has not moved yet. The console server is Rust too. The headline feature is <strong>AWS Context</strong>: agent contexts built from your own local data, which AI agents search and query over MCP. Same ports, same endpoints, same data folder: your AWS CLI, SDKs and Terraform need no change.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>A Rust server and a Rust console</h3>
+        <p>The Rust server answers S3, S3 Tables, Glue, IAM and STS, CloudWatch Logs, ECS, MSK, MWAA, Neptune, Lake Formation and Athena itself, and parts of many more services: about 70 in the default image. One Rust program serves the console, its API and the MCP endpoint, so the image has no Node.js and no nginx any more.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Java starts on demand</h3>
+        <p>An idle Goku, or one used only through services that run in Rust, runs without a JVM: <strong>18 MiB</strong> after 10 idle minutes, where 4.3.0 held 386 MiB. The first request that needs Java starts it and waits for it, about 2.6 s. <code>GOKU_JAVA=eager</code> starts it with Goku, as 4.3 did.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8"/></svg></div>
+        <h3>AWS Context</h3>
+        <p>Build an agent context from your local data: connections to the Glue Data Catalog and Bedrock knowledge bases, a graph of tables, columns, documents and business terms, curation policies in Cedar, and search, SQL and answers with citations. An MCP server with the 18 <code>context___</code> tools connects Claude Code, Cursor and other agents. All 52 operations answer (25 with a documented gap).</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg></div>
+        <h3>A much larger Glue Data Catalog</h3>
+        <p><strong>Business context</strong> at the GA API (glossary terms, forms, <code>SearchAssets</code> by keyword and by meaning), <strong>discovery</strong> that brings S3, DynamoDB, RDS, MSK, Kinesis, Redshift and other resources into the catalog, <strong>lineage</strong> that Glue 6.1 jobs and EMR runs send by themselves, <strong>data quality monitoring</strong>, the <strong>Iceberg REST endpoint</strong> with catalogs and federation, and <strong>system tables</strong> you query with Athena.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h3M13.6 10.8 17.4 6.4M13.6 13.2l3.8 4.4"/></svg></div>
+        <h3>Neptune and Neptune Analytics</h3>
+        <p><strong>Amazon Neptune</strong> gets its whole data API on the cluster endpoint: Gremlin over HTTP and WebSocket, openCypher on the same graph, SPARQL 1.1, the bulk loader from S3, streams and IAM database authentication. <strong>Neptune Analytics</strong> is a new service with all 34 operations: graphs, imports and exports through S3, the <code>neptune.algo</code> graph algorithms and vector search.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
+        <h3>S3 tables and Athena that write</h3>
+        <p>S3 Metadata tables are really populated: every object change of a configured bucket becomes a journal row. Goku writes the AWS managed Iceberg tables of S3 Tables itself, and <code>PutRows</code> writes rows into a table. Athena gains <code>CREATE TABLE AS</code>, <code>INSERT INTO</code>, <code>UNLOAD</code> and views.</p>
+      </div>
+    </div>
+
+    <div class="perf" id="performance">
+      <h3>Measured against 4.3</h3>
+      <p>Lower is better in every panel. Each panel has its own scale; the two memory panels share one.</p>
+      <p class="perf-legend" aria-hidden="true"><span class="sw sw-old"></span>Goku 4.3.0 <span class="sw sw-new"></span>Goku 5.0</p>
+      <div class="perf-grid">
+        <img src="images/perf-idle-memory.svg" width="320" height="140" loading="lazy" decoding="async" alt="Idle memory after 10 minutes, whole container: Goku 4.3.0 386 MiB, Goku 5.0 18 MiB (one reading each).">
+        <img src="images/perf-workload-memory.svg" width="320" height="140" loading="lazy" decoding="async" alt="Memory right after the test workload, whole container, JVM running in both: Goku 4.3.0 1,069 MiB, Goku 5.0 525 MiB.">
+        <img src="images/perf-start-s3.svg" width="320" height="140" loading="lazy" decoding="async" alt="Seconds from docker run on an empty data folder to the first successful S3 call: Goku 4.3.0 2.3 s, Goku 5.0 0.30 s.">
+        <img src="images/perf-image-size.svg" width="320" height="140" loading="lazy" decoding="async" alt="Image size, uncompressed: Goku 4.3.0 1,336 MiB, Goku 5.0 917 MiB. Compressed: 495 MiB and 439 MiB.">
+        <img src="images/perf-s3-put-1kb.svg" width="320" height="140" loading="lazy" decoding="async" alt="S3 PutObject of 1 KB, median latency: Goku 4.3.0 49.3 ms, Goku 5.0 0.90 ms.">
+        <img src="images/perf-logs-put.svg" width="320" height="140" loading="lazy" decoding="async" alt="CloudWatch Logs PutLogEvents with one event, median latency: Goku 4.3.0 37.8 ms, Goku 5.0 0.41 ms.">
+        <img src="images/perf-cpu-request.svg" width="320" height="140" loading="lazy" decoding="async" alt="CPU time per request over the whole workload of 81,836 requests: Goku 4.3.0 3.74 ms, Goku 5.0 2.39 ms.">
+        <img src="images/perf-dynamodb-put.svg" width="320" height="140" loading="lazy" decoding="async" alt="DynamoDB PutItem, median latency: Goku 4.3.0 10.1 ms, Goku 5.0 13.8 ms, which is slower; answered by the Java backend.">
+        <img src="images/perf-java-first-call.svg" width="320" height="140" loading="lazy" decoding="async" alt="First call that needs Java, a Lambda ListFunctions on an idle container: Goku 4.3.0 19 ms, Goku 5.0 about 2.6 s, because 5.0 starts the JVM for this call.">
+      </div>
+      <p><strong>What gets slower.</strong> The first request to a service that still needs Java waits for the JVM to start: about 2.6 s, where 4.3.0 answered in 19 ms because its JVM was already running. The next call takes a few milliseconds. DynamoDB, SQS, SNS and Secrets Manager were answered by the Java backend through the Rust server in this workload; they are between 5% faster and 37% slower at the median. Writes to S3 and CloudWatch Logs gain the most; reads that were already under a millisecond stay there.</p>
+      <p class="perf-method"><strong>Method.</strong> The 5.0 release candidate and the published 4.3.0 image, one after the other on the same machine, each container with 2 CPUs, a 4 GB memory limit, the image's default settings and a fresh data folder; 3 runs, medians unless noted (idle memory at 10 minutes and memory after the workload are one reading each). Latency is one client on one keep-alive connection. These figures compare the two images under the same conditions with small fixtures; they are not server capacity. <a href="release-notes-5.0.html#performance">Every operation measured, and the full method</a>.</p>
+    </div>
+
+    <div class="devtools">
+      <h3>More in 5.0</h3>
+      <ul>
+        <li><strong>New services, first operations:</strong> AWS Account Management, AWS Resource Groups, Service Quotas, Application Auto Scaling and Amazon Cognito identity pools.</li>
+        <li><strong>Data and streaming:</strong> Kinesis Data Streams queues, Managed Flink enhanced snapshots, DynamoDB bulk put, Lake Formation row-level security policies, S3 Vectors index modes and text search.</li>
+        <li><strong>Current AWS SDKs keep working:</strong> every JSON service also answers Smithy RPC v2 CBOR, which new SDK versions use.</li>
+        <li><strong>OrbStack and Kiri:</strong> Goku runs its engines there as on Docker Desktop and Docker Engine, and says which container runtime it uses.</li>
+        <li><strong>Resource Center:</strong> the Processes tab shows the Rust backend and the JVM with their memory, CPU and uptime, and says when the JVM is asleep.</li>
+        <li><strong>goku CLI 0.8.0:</strong> <code>goku doctor</code> names the container runtime, <code>goku status</code> says when Goku runs without its Java backend, and <code>goku start</code> and <code>goku update</code> keep waiting while Goku makes progress.</li>
+        <li><strong>Coverage:</strong> 5,365 of 7,023 AWS operations of 104 SDK clients answer, measured against botocore 1.44.21.</li>
+      </ul>
+    </div>
+
+    <div class="rename">
+      <h3>Before you update</h3>
+      <ul>
+        <li><strong>Copy your data folder first</strong> (<code>goku stop</code>, then <code>cp -a ~/.goku/data ~/.goku/data-4.3-backup</code>). A Goku 4.3 data folder upgrades in place and every resource arrives, but the first start of 5.0 moves the S3 object data into a per-account layout that 4.3 does not read. Going back to 4.3 on the same folder is not supported.</li>
+        <li><strong>On Goku 4.2 or earlier, run <code>goku update --cli</code> first</strong>, then <code>goku update</code>, or use <strong>Update now</strong> in the console. <code>goku update</code> with the CLI of those versions loses the code of Lambda functions uploaded as a ZipFile: the functions remain, their code does not.</li>
+        <li><strong>On Goku 4.3:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Both were tested with the stored data compared by content before and after, with nothing lost.</li>
+        <li><strong>Scripts that ran <code>node</code> or <code>nginx</code> inside the Goku container</strong> no longer find them, and the health endpoint lists fewer services until Java runs.</li>
+      </ul>
+    </div>
+    <p class="also"><a href="release-notes-5.0.html"><strong>Read the Goku 5.0 release notes</strong></a> for everything that is new, changed and fixed, the settings for Rust and Java, what happens to your data and what is not in this release.</p>
+  </section>
+
+  <section class="wrap" id="whats-new-4-3">
     <span class="kicker">Release notes · 4.3.0</span>
-    <h2>What's new in Goku 4.3</h2>
-    <p class="section-lede">Goku 4.3 is the biggest release yet. Twelve new services run for real, from Amazon EFS and AWS WAF to Managed Service for Apache Flink, DMS and EMR on EC2. Pipelines run their stages, EC2 disks hold real data, RDS replicas follow their source live, and MWAA runs Airflow 3 with Celery workers. Goku now answers 5,162 of 6,441 AWS operations (80%) across 87 services.</p>
+    <h2>Earlier: Goku 4.3</h2>
+    <p class="section-lede">In Goku 4.3, twelve new services run for real, from Amazon EFS and AWS WAF to Managed Service for Apache Flink, DMS and EMR on EC2. Pipelines run their stages, EC2 disks hold real data, RDS replicas follow their source live, and MWAA runs Airflow 3 with Celery workers. Goku 4.3 answered 5,162 of 6,441 AWS operations (80%) across 87 services.</p>
 
     <div class="cards">
       <div class="card">
@@ -389,7 +486,7 @@
     </div>
 
     <div class="rename">
-      <h3>Before you update</h3>
+      <h3>Updating to 4.3</h3>
       <ul>
         <li><strong>Your data comes with you.</strong> Your resources and data carry over, and from 4.3 on Lambda code, CodeCommit repositories and the other files Goku's engines keep live in the data folder too, so later updates keep them.</li>
         <li><strong>Lambda code from earlier releases:</strong> earlier releases kept function code inside the container. <strong>Update now</strong> in the console brings it along, and so does <code>goku update</code> with goku CLI 0.7.0 or later (run <code>goku update --cli</code> first). After an update with an older CLI, or a new <code>docker run</code>, a function deployed from S3 gets its code back on its next invoke; a function uploaded as a zip file, and a layer, needs its code uploaded once more (<code>aws lambda update-function-code</code>, <code>publish-layer-version</code>). The invoke error tells you which.</li>
@@ -397,7 +494,6 @@
         <li><strong>Route 53 examples use <code>dig +tcp</code>:</strong> Docker Desktop for Mac with kernel networking for UDP does not return UDP answers from containers.</li>
       </ul>
     </div>
-    <p class="also">Update with <strong>Update now</strong> in the console, or run <code>goku update --cli</code> and then <code>goku update</code>. Running Goku 4.1 or later shows the update by itself.</p>
   </section>
 
   <section class="wrap" id="whats-new-4-2">
@@ -843,7 +939,7 @@
 
   <footer class="wrap">
     <p class="signoff">See your cloud, before you ship your cloud.</p>
-    <p><a href="install.html">Install</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
+    <p><a href="install.html">Install</a> · <a href="release-notes-5.0.html">Release notes</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
     <p class="footer-guides"><span>Guides:</span> <a href="run-aws-locally.html">Run AWS locally</a> · <a href="test-aws-lambda-locally.html">Test Lambda locally</a> · <a href="dynamodb-local.html">DynamoDB local</a> · <a href="aws-glue-locally.html">AWS Glue locally</a> · <a href="mcp.html">AI assistants (MCP)</a> · <a href="workspaces.html">Workspaces</a> · <a href="aws-iam-role-permissions.html">IAM role permissions</a></p>
     <p class="disclaimer">Goku is an independent project, not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS and AWS service names are trademarks of Amazon.com, Inc.</p>
   </footer>
