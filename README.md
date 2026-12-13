@@ -3,16 +3,17 @@
 <h1 align="center">Goku: a free local AWS emulator with a web console</h1>
 
 <p align="center">
-Run S3, Lambda, DynamoDB, RDS, SQS, SNS, Step Functions, API Gateway, Glue, ECS, EKS and 60+ other AWS services<br>
-on your own machine: 73 AWS-compatible services, a web console for 60 of them, no AWS account and no bill.<br>
+Run S3, Lambda, DynamoDB, RDS, SQS, SNS, Step Functions, API Gateway, Glue, Neptune, ECS, EKS and more AWS services<br>
+on your own machine: 90+ AWS-compatible services, a web console for 70+ of them, no AWS account and no bill.<br>
+<strong>Goku 5.0:</strong> a Rust backend that idles at 18 MiB, AWS Context for AI agents, and a much larger Glue Data Catalog.<br>
 <em>Formerly Mimir.</em>
 </p>
 
 <p align="center">
-  <a href="https://tanuj24.github.io/goku/"><img src="https://img.shields.io/badge/website-tanuj24.github.io%2Fgoku-0b1120" alt="Website"></a>
+  <a href="https://tanuj24.github.io/goku/"><img src="https://img.shields.io/badge/website-tanuj24.github.io%2Fgoku-16130f" alt="Website"></a>
   <a href="https://hub.docker.com/r/tanujsoni027/goku"><img src="https://img.shields.io/docker/pulls/tanujsoni027/goku?logo=docker" alt="Docker pulls"></a>
   <a href="https://github.com/tanuj24/goku/releases"><img src="https://img.shields.io/github/v/release/tanuj24/goku?label=goku%20CLI" alt="goku CLI release"></a>
-  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-14b8a6" alt="macOS, Linux and Windows">
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-c4161c" alt="macOS, Linux and Windows">
 </p>
 
 <p align="center"><img src="screenshots/goku-console-home-aws-services.png" alt="The Goku web console: local AWS services such as S3, DynamoDB, Lambda, SQS, EC2, ECS and Glue running on localhost" width="900"></p>
@@ -29,6 +30,8 @@ Services run on **real engines**, not mocks:
 - **DocumentDB:** MongoDB
 - **Amazon MQ:** RabbitMQ and ActiveMQ
 - **Glue and EMR Serverless:** Spark
+- **Neptune:** a Gremlin engine with openCypher and SPARQL
+- **Athena:** DuckDB
 - **EKS:** k3s
 - **Lambda and ECS:** real containers
 
@@ -91,16 +94,19 @@ Requests from other websites are refused, and `GOKU_MCP=off` turns the endpoint 
 
 ## Features
 
-- **73 AWS-compatible services and 60 console pages.** They include:
+- **90+ AWS-compatible services and 70+ console pages.** They include:
   - S3, DynamoDB, Lambda, SQS, SNS, EventBridge and Step Functions
   - API Gateway, RDS, ElastiCache, OpenSearch, Kinesis and MSK
   - ECS, EKS, ECR, Glue, Athena, Redshift and Cognito
   - IAM, KMS, Secrets Manager, CloudWatch and CloudFormation
 - **AWS Lambda:** every current runtime on arm64 and x86_64, plus step-through debugging and response streaming.
-- **AWS Glue 6.0 and 5.1:** real PySpark jobs and notebooks, and the Data Catalog.
+- **AWS Glue 6.1, 6.0 and 5.1:** real PySpark jobs and notebooks, and a Data Catalog with business context, lineage,
+  data quality monitoring and an Iceberg REST endpoint.
+- **AWS Context:** agent contexts built from your local data, which AI agents search and query over MCP.
+- **Amazon Neptune and Neptune Analytics:** Gremlin, openCypher and SPARQL on the cluster endpoint, and graph algorithms.
 - **DynamoDB:** vector search, a PartiQL editor and an item explorer.
-- **4,255 of the 5,849 AWS operations it emulates (73%).** Glue, 22 core services and all 14 data services are
-  complete; operations Goku can't fully reproduce locally are marked partial on the console's coverage page.
+- **5,365 of 7,023 AWS operations of 104 SDK clients answer (76.4%),** measured against botocore 1.44.21; operations
+  Goku can't fully reproduce locally are marked partial on the console's coverage page.
 - **Workspaces:** save the services you work with together, such as Lambda, ECS and DynamoDB, and start, pause, stop
   or switch them as one, so only what you use today takes memory. `goku ws` does it from a terminal.
 - **IAM Policy Lab:** see who gains or loses access before you ship an IAM change.
