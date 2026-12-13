@@ -16,14 +16,14 @@
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Goku: run AWS locally, free. 87 AWS-compatible services and a web console on your laptop">
+  <meta property="og:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <meta property="article:published_time" content="2026-09-27">
   <meta property="article:modified_time" content="2026-09-27">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to run AWS locally without an AWS account">
   <meta name="twitter:description" content="Run AWS locally without an AWS account: install Goku, point the AWS CLI at localhost:4566, and use S3, DynamoDB, SQS and Lambda on your machine for free.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
-  <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 87 AWS-compatible services and a web console on your laptop">
+  <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,7 +87,7 @@
       "@type": "HowToStep",
       "position": 5,
       "name": "See everything in the web console",
-      "text": "Open http://localhost:8080 or run goku open. The console covers 70 services and shows the resources you created; Load sample data fills any service page.",
+      "text": "Open http://localhost:8080 or run goku open. The console covers 72 services and shows the resources you created; Load sample data fills any service page.",
       "url": "https://tanuj24.github.io/goku/run-aws-locally.html#step-5"
     }
   ]
@@ -313,7 +313,7 @@
       </nav>
       <div class="kicker">Guide · Getting started</div>
       <h1>How to <span class="grad">run AWS locally</span> without an AWS account</h1>
-      <p class="lede">You can run S3, DynamoDB, SQS, Lambda and the rest of <strong>87 AWS-compatible services</strong> on your own machine, with no AWS account, no credit card and no bill. This guide uses Goku, a free local AWS emulator: install it, point the AWS CLI at it, create real resources and look at them in a web console.</p>
+      <p class="lede">You can run S3, DynamoDB, SQS, Lambda and the rest of <strong>90+ AWS-compatible services</strong> on your own machine, with no AWS account, no credit card and no bill. This guide uses Goku, a free local AWS emulator: install it, point the AWS CLI at it, create real resources and look at them in a web console.</p>
       <p class="meta">Updated 27 September 2026 · Goku 4.0.0 · Free, no AWS account</p>
       <p class="rename-note"><strong>Goku was formerly called Mimir.</strong> Same product, new name: the image is now <code>tanujsoni027/goku</code> (it was <code>tanujsoni027/mimir-aws</code>) and the command is <code>goku</code>. See <a href="install.html#names">old and new names</a>.</p>
       <p class="toc"><strong>On this page:</strong> <a href="#need">What you need</a> · <a href="#step-1">Install</a> · <a href="#step-2">Start</a> · <a href="#step-3">Connect the AWS CLI</a> · <a href="#step-4">Create resources</a> · <a href="#step-5">Console</a> · <a href="#data">Your data</a> · <a href="#faq">FAQ</a></p>
@@ -451,7 +451,7 @@ cat response.json</code></pre>
   <section class="wrap" id="step-5">
     <div class="kicker">Step 5</div>
     <h2>See everything in the web console</h2>
-    <p>Open <strong>http://localhost:8080</strong>, or run <code>goku open</code>. The console is modeled on the AWS console and covers 70 services. The bucket, table, queue and function you just created are on their service pages. Every service page also has a <strong>Load sample data</strong> button, so you can explore a populated cloud quickly. <code>goku open sqs</code> or <code>goku open lambda my-function</code> jumps straight to a page.</p>
+    <p>Open <strong>http://localhost:8080</strong>, or run <code>goku open</code>. The console is modeled on the AWS console and covers 72 services. The bucket, table, queue and function you just created are on their service pages. Every service page also has a <strong>Load sample data</strong> button, so you can explore a populated cloud quickly. <code>goku open sqs</code> or <code>goku open lambda my-function</code> jumps straight to a page.</p>
     <figure class="shot">
       <picture><source type="image/webp" srcset="screenshots/goku-console-home-aws-services.webp"><img src="screenshots/goku-console-home-aws-services.png" width="2880" height="1720" alt="Goku web console home at localhost:8080 showing local AWS services including S3, DynamoDB, Lambda, SQS, SNS and CloudWatch" loading="lazy" decoding="async"></picture>
       <figcaption>The Goku console home: every local service one click away.</figcaption>
