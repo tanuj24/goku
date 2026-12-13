@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#f7f3ea">
   <title>Goku — Free Local AWS Emulator with a Web Console</title>
   <meta name="description" content="Goku (formerly Mimir) runs AWS locally: 90+ AWS-compatible services such as S3, Lambda, DynamoDB and RDS, plus a web console for 72 services. Free, no account.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/">
@@ -42,6 +42,9 @@
     "image": "https://tanuj24.github.io/goku/screenshots/goku-console-home-aws-services.png",
     "screenshot": [
       "https://tanuj24.github.io/goku/screenshots/goku-console-home-aws-services.png",
+      "https://tanuj24.github.io/goku/screenshots/aws-context-agent-context-knowledge-graph.png",
+      "https://tanuj24.github.io/goku/screenshots/glue-data-lineage-graph-openlineage-column-level.png",
+      "https://tanuj24.github.io/goku/screenshots/amazon-neptune-query-workbench-opencypher-graph-result.png",
       "https://tanuj24.github.io/goku/screenshots/step-functions-workflow-graph-live-execution.png",
       "https://tanuj24.github.io/goku/screenshots/api-gateway-rest-api-local-invoke.png",
       "https://tanuj24.github.io/goku/screenshots/rds-local-postgresql-container.png",
@@ -115,7 +118,7 @@
       {
         "@type": "Question",
         "name": "What do I need to run Goku?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Docker: Docker Desktop on macOS and Windows, and Docker Engine or Docker Desktop on Linux." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Docker: Docker Desktop on macOS and Windows, and Docker Engine or Docker Desktop on Linux. From Goku 5.0, OrbStack and Kiri work too." }
       },
       {
         "@type": "Question",
@@ -125,621 +128,282 @@
     ]
   }
   </script>
-  <style>
-    html { color-scheme: dark; }
-    :root {
-      --bg: #0b1120;
-      --surface: #101a2c;
-      --surface2: #0d1424;
-      --line: #1e2b40;
-      --ink: #e6ecf5;
-      --muted: #93a1b7;
-      --teal: #14b8a6;
-      --teal-deep: #0d9488;
-      --cyan: #4cc9f0;
-      --glow: rgba(20,184,166,0.13);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 1.05rem; line-height: 1.7; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    a { color: var(--cyan); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    p code, li code, td code { background: var(--surface2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 0.86em; color: var(--ink); overflow-wrap: anywhere; }
-
-    /* Nav */
-    nav { position: sticky; top: 0; z-index: 50; background: rgba(11,17,32,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    nav .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
-    .wordmark { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin-right: auto; }
-    .wordmark img { height: 32px; width: auto; display: block; }
-    .wordmark span { color: var(--teal); }
-    nav a.navlink { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 4px 2px; white-space: nowrap; }
-    nav a.navlink:hover { color: var(--ink); }
-    nav a.navlink.active { color: var(--teal); font-weight: 600; }
-    @media (max-width: 640px) { nav .wrap { gap: 16px; } .nav-wide { display: none; } }
-
-    /* Announcement */
-    .announce { margin: 22px auto 0; max-width: 780px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 14px 18px; font-size: 0.95rem; color: var(--muted); text-align: left; }
-    .announce-tag { flex: none; color: #04211c; background: var(--teal); border-radius: 999px; padding: 1px 10px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-    .announce strong { color: var(--ink); }
-    .announce p { flex: 1 1 420px; margin: 0; }
-    .announce a { white-space: nowrap; font-weight: 600; }
-    .announce-row { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-    .announce-row .announce-tag { min-width: 104px; text-align: center; }
-    .announce > a { margin-left: auto; }
-
-    /* Hero */
-    header { padding: 36px 0 44px; text-align: center; background: radial-gradient(900px 420px at 50% -80px, var(--glow), transparent 70%); }
-    .hero-logo { display: block; width: min(520px, 100%); height: auto; margin: 26px auto 26px; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
-    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 18px; }
-    .grad { background: linear-gradient(90deg, #14b8a6, #4cc9f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .tagline { font-size: 1.2rem; color: var(--muted); max-width: 760px; margin: 0 auto 30px; }
-    .tagline strong { color: var(--ink); }
-
-    /* Buttons */
-    .btn { display: inline-block; padding: 12px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; margin: 6px; transition: transform .12s ease, background .12s ease, border-color .12s ease; }
-    .btn-primary { background: var(--teal); color: #04211c; }
-    .btn-primary:hover { background: var(--teal-deep); transform: translateY(-1px); }
-    .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); }
-    .btn-ghost:hover { border-color: var(--teal); transform: translateY(-1px); }
-
-    /* Terminal */
-    .terminal { max-width: 760px; margin: 30px auto 0; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: left; }
-    .term-bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .term-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-    .term-dot.r { background: #ff5f57; } .term-dot.y { background: #febc2e; } .term-dot.g { background: #28c840; }
-    .os-tabs { display: flex; gap: 4px; margin-left: 8px; margin-right: auto; }
-    .os-tab { font: inherit; font-size: 0.78rem; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
-    .os-tab:hover { color: var(--ink); }
-    .os-tab[aria-selected="true"] { color: var(--ink); border-color: var(--line); background: var(--surface); }
-    .os-tab:focus-visible, .copy-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-    .copy-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 12px; font-size: 0.78rem; font-family: inherit; cursor: pointer; }
-    .copy-btn:hover { color: var(--ink); border-color: var(--teal); }
-    .terminal pre { padding: 18px 20px; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
-    .prompt { color: var(--teal); user-select: none; -webkit-user-select: none; }
-    @media (max-width: 640px) { .terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
-    .install-caption { font-size: 0.9rem; color: var(--muted); max-width: 760px; margin: 14px auto 0; }
-    .install-caption strong { color: var(--ink); }
-
-    /* Stats strip */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; padding: 34px 24px 10px; text-align: center; }
-    .stat-n { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; color: var(--teal); line-height: 1.2; }
-    .stat-l { display: block; font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
-
-    /* Sections */
-    section, section.wrap { padding-top: 52px; padding-bottom: 52px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
-    .kicker { display: block; color: var(--teal); text-transform: uppercase; letter-spacing: .1em; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
-    h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; }
-    h2 + p, .section-lede { color: var(--muted); margin-bottom: 12px; }
-    section p { color: var(--muted); margin-bottom: 12px; }
-    section p strong { color: var(--ink); }
-    img.shot { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); margin: 14px 0 30px; }
-    img.shot.modal { max-width: 768px; display: block; margin-left: auto; margin-right: auto; }
-
-    /* What's new */
-    .patch-note { border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 10px; padding: 12px 16px; margin: 14px 0 22px; background: var(--surface); }
-    .patch-note p { margin: 0; line-height: 1.6; }
-    .patch-note p + p { margin-top: 10px; }
-    /* What's new: measured charts */
-    .perf { margin: 26px 0 22px; }
-    .perf h3 { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
-    .perf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; margin: 10px 0 0; }
-    section p.perf-legend { color: var(--ink); }
-    .perf-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
-    .perf-legend .sw-old { background: #7c8aa5; }
-    .perf-legend .sw-new { background: var(--teal); margin-left: 10px; }
-    .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 18px; }
-    .perf-grid img { display: block; width: 100%; height: auto; }
-    .perf-method { font-size: 0.9rem; line-height: 1.6; }
-    /* What's new: screenshots of the new features */
-    .shotgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; align-items: start; margin: 26px 0 10px; }
-    .shotgrid figure { margin: 0; }
-    figure.wn-shot { margin: 18px 0 8px; }
-    .shotgrid picture, figure.wn-shot picture { display: block; }
-    .shotgrid img, figure.wn-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
-    .shotgrid figcaption, figure.wn-shot figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
-    .shotgrid figcaption strong, figure.wn-shot figcaption strong { color: var(--ink); }
-    @media (max-width: 760px) { .shotgrid { grid-template-columns: 1fr; } }
-    .rename { background: linear-gradient(135deg, rgba(20,184,166,0.10), rgba(76,201,240,0.06)); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 14px; padding: 22px 22px 10px; margin: 22px 0 18px; }
-    .rename h3 { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
-    .rename ul { list-style: none; margin: 4px 0 12px; }
-    .rename li { color: var(--muted); padding-left: 20px; position: relative; margin-bottom: 8px; }
-    .rename li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
-    .rename li strong { color: var(--ink); }
-    .devtools { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 16px; }
-    .devtools h3 { font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-    .devtools > p { font-size: 0.95rem; margin-bottom: 10px; }
-    .devtools ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 22px; }
-    .devtools li { color: var(--muted); font-size: 0.93rem; line-height: 1.55; padding-left: 20px; position: relative; }
-    .devtools li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; border: 1.5px solid var(--teal); }
-    .devtools li strong { color: var(--ink); font-weight: 600; }
-
-    /* Service explorer */
-    .explorer { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 26px; margin: 26px 0 10px; align-items: start; }
-    .svc-nav { display: flex; flex-direction: column; gap: 18px; }
-    .svc-group-label { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; font-size: 0.7rem; font-weight: 700; margin-bottom: 6px; }
-    .svc-list { display: flex; flex-direction: column; gap: 3px; }
-    .svc-btn { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.92rem; line-height: 1.5; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 11px; cursor: pointer; transition: color .12s ease, background .12s ease, border-color .12s ease; }
-    .svc-btn:hover { color: var(--ink); border-color: var(--line); background: var(--surface); }
-    .svc-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-    .svc-btn[aria-pressed="true"] { color: #04211c; background: var(--teal); border-color: var(--teal); font-weight: 600; }
-    .svc-btn[aria-pressed="true"]:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: #04211c; }
-    .svc-new { font-size: 0.66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); margin-left: 6px; }
-    .svc-btn[aria-pressed="true"] .svc-new { color: #04211c; }
-    .svc-stage { position: sticky; top: 76px; }
-    .svc-shot { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); overflow: hidden; }
-    .svc-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 860; }
-    .svc-caption { color: var(--muted); font-size: 0.9rem; margin-top: 12px; margin-bottom: 0; }
-    .svc-caption strong { color: var(--ink); }
-    @media (max-width: 880px) {
-      .explorer { grid-template-columns: 1fr; gap: 16px; }
-      .svc-stage { position: static; }
-      .svc-nav { flex-direction: row; gap: 20px; overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
-      .svc-group { flex: none; }
-      .svc-list { flex-direction: row; gap: 6px; }
-      .svc-btn { width: auto; white-space: nowrap; border-color: var(--line); background: var(--surface); border-radius: 999px; padding: 4px 14px; }
-      .svc-btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); }
-    }
-
-    /* Feature cards */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin: 24px 0 20px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: border-color .15s ease, box-shadow .15s ease; }
-    .card:hover { border-color: var(--teal); box-shadow: 0 8px 30px rgba(20,184,166,0.08); }
-    .card .icon { color: var(--teal); margin-bottom: 10px; }
-    .card .icon svg { width: 20px; height: 20px; display: block; }
-    .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
-
-    /* Comparison table */
-    .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 18px 0; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-    th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
-    tr:last-child td { border-bottom: none; }
-    th { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 0.75rem; font-weight: 700; background: var(--surface2); }
-    td { color: var(--muted); }
-    td.goku { color: var(--teal); font-weight: 600; }
-
-    /* Guides */
-    a.guide { display: block; text-decoration: none; color: inherit; }
-    a.guide h3 { color: var(--cyan); }
-
-    /* FAQ */
-    .faq h3 { font-size: 1.08rem; font-weight: 700; color: var(--ink); margin: 22px 0 6px; }
-
-    picture { display: block; }
-    footer, footer.wrap { padding-top: 44px; padding-bottom: 64px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
-    footer .signoff { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
-    footer p { margin-bottom: 8px; }
-    .footer-guides span { color: var(--ink); font-weight: 600; }
-    .disclaimer { font-size: 0.8rem; margin-top: 12px; }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <nav aria-label="Main">
-    <div class="wrap">
-      <a class="wordmark" href="index.html"><img src="assets/goku-logo-bar.svg" alt="" width="74" height="32">Goku<span>.</span></a>
-      <a class="navlink active" href="index.html" aria-current="page">Home</a>
-      <a class="navlink nav-wide" href="#whats-new">What's new</a>
-      <a class="navlink nav-wide" href="#guides">Guides</a>
-      <a class="navlink" href="install.html">Install</a>
-      <a class="navlink nav-wide" href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a>
-    </div>
-  </nav>
-
-  <header>
-    <div class="wrap">
-      <div class="announce" role="note" aria-label="Announcements">
-        <div class="announce-row">
-          <span class="announce-tag">New in 5.0</span>
-          <p><strong>The backend now runs in Rust, and Java starts only when needed.</strong> An idle Goku holds 18 MiB where 4.3 held 386 MiB. New: AWS Context for AI agents, a much larger Glue Data Catalog, the whole Neptune data API and Neptune Analytics. <a href="#whats-new">See what's new</a>.</p>
-        </div>
-        <div class="announce-row">
-          <span class="announce-tag">New name</span>
-          <p><strong>Mimir is now Goku, everywhere.</strong> Every name is Goku now: the image <code>tanujsoni027/goku</code>, the <code>goku</code> container and command, and <code>GOKU_*</code> settings. Existing installs move over automatically and the old names keep working for now, so start using the goku names.</p>
-        </div>
-        <a href="release-notes-5.0.html">Goku 5.0 release notes &rarr;</a>
-      </div>
-      <img class="hero-logo" src="assets/goku-logo.svg" width="660" height="240" alt="Goku logo: a terminal prompt surfing a golden cloud, with the tagline See your cloud, before you ship your cloud">
-      <h1>Goku — Your <span class="grad">Local AWS Cloud</span></h1>
-      <p class="tagline"><strong>Goku</strong> (formerly Mimir) is a local AWS cloud emulator: 90+ AWS-compatible services — S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway, Glue and more — on <strong>localhost:4566</strong>, with a web console for 72 services on <strong>localhost:8080</strong>, real container-backed engines, and zero AWS account. Free.</p>
-      <a class="btn btn-primary" href="install.html">Install Goku</a>
-      <a class="btn btn-ghost" href="#whats-new">What's new in 5.0</a>
-      <div class="terminal">
-        <div class="term-bar">
-          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-          <div class="os-tabs" role="tablist" aria-label="Operating system">
-            <button class="os-tab" type="button" role="tab" id="tab-unix" aria-selected="true" aria-controls="install-panel" data-cmd="curl -fsSL https://tanuj24.github.io/goku/install.sh | sh" data-prompt="$ ">macOS / Linux</button>
-            <button class="os-tab" type="button" role="tab" id="tab-win" aria-selected="false" aria-controls="install-panel" data-cmd="irm https://tanuj24.github.io/goku/install.ps1 | iex" data-prompt="PS&gt; ">Windows</button>
-          </div>
-          <button class="copy-btn" type="button" id="copy-install">Copy</button>
-        </div>
-        <pre id="install-panel" role="tabpanel" aria-labelledby="tab-unix"><code><span class="prompt" id="install-prompt">$ </span><span id="install-cmd">curl -fsSL https://tanuj24.github.io/goku/install.sh | sh</span></code></pre>
-      </div>
-      <p class="install-caption">Then run <strong>goku start</strong> and open <strong>http://localhost:8080</strong> — click &ldquo;Load sample data&rdquo; on any console page to explore a populated cloud.<br>
-      Or run it with Docker directly — <a href="install.html">see all install options</a>. Needs Docker Desktop on macOS and Windows, or Docker Engine or Docker Desktop on Linux.</p>
-    </div>
-  </header>
-
-  <div class="stats wrap">
-    <div class="stat"><span class="stat-n">90+</span><span class="stat-l">AWS-compatible services</span></div>
-    <div class="stat"><span class="stat-n">72</span><span class="stat-l">console services</span></div>
-    <div class="stat"><span class="stat-n">$0.00</span><span class="stat-l">everything free</span></div>
-    <div class="stat"><span class="stat-n">amd64 + arm64</span><span class="stat-l">multi-arch image</span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Goku home">Goku<i>.</i></a>
+    <input class="nav-t" type="checkbox" id="nav-t" aria-label="Show the menu">
+    <label class="nav-btn" for="nav-t">Menu</label>
+    <nav class="nav" aria-label="Main">
+      <a class="on" href="index.html" aria-current="page">Product</a>
+      <a href="releases.html">Releases</a>
+      <a href="index.html#guides">Guides</a>
+      <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a>
+      <a class="cta" href="install.html">Install</a>
+    </nav>
   </div>
-
-  <section class="wrap" id="whats-new">
-    <span class="kicker">Release notes · 5.0.0</span>
-    <h2>What's new in Goku 5.0</h2>
-    <p class="section-lede">Goku 5.0 moves the local AWS backend from Java to Rust. A Rust server now owns port <code>4566</code> and answers most services itself, and Java starts only when a request needs a service that has not moved yet. The console server is Rust too. The headline feature is <strong>AWS Context</strong>: agent contexts built from your own local data, which AI agents search and query over MCP. Same ports, same endpoints, same data folder: your AWS CLI, SDKs and Terraform need no change.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>A Rust server and a Rust console</h3>
-        <p>The Rust server answers S3, S3 Tables, Glue, IAM and STS, CloudWatch Logs, ECS, MSK, MWAA, Neptune, Lake Formation and Athena itself, and parts of many more services: about 70 in the default image. One Rust program serves the console, its API and the MCP endpoint, so the image has no Node.js and no nginx any more.</p>
+</header>
+<div class="dateline">
+  <div class="wrap">
+    <span><a href="release-notes-5.0.html"><b>Goku 5.0</b> &middot; released 13 December 2026</a></span>
+    <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
+  </div>
+</div>
+<main id="main">
+<div class="lead-hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">A local AWS cloud emulator</p>
+      <h1>See your cloud before you <em>ship</em> your cloud.</h1>
+      <p class="pitch">Goku runs 90+ AWS-compatible services on <span style="white-space:nowrap">localhost:4566</span>, with a web console to look inside them. Free, and no AWS account.</p>
+      <div class="cmd">
+        <code id="hero-cmd"><span>$ </span>curl -fsSL https://tanuj24.github.io/goku/install.sh | sh</code>
+        <button type="button" data-copy="curl -fsSL https://tanuj24.github.io/goku/install.sh | sh">Copy</button>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Java starts on demand</h3>
-        <p>An idle Goku, or one used only through services that run in Rust, runs without a JVM: <strong>18 MiB</strong> after 10 idle minutes, where 4.3.0 held 386 MiB. The first request that needs Java starts it and waits for it, about 2.6 s. <code>GOKU_JAVA=eager</code> starts it with Goku, as 4.3 did.</p>
+      <div class="btns">
+        <a class="btn primary" href="install.html">Install Goku</a>
+        <a class="btn" href="#whats-new">What's new in 5.0</a>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8"/></svg></div>
-        <h3>AWS Context</h3>
-        <p>Build an agent context from your local data: connections to the Glue Data Catalog and Bedrock knowledge bases, a graph of tables, columns, documents and business terms, curation policies in Cedar, and search, SQL and answers with citations. An MCP server with the 18 <code>context___</code> tools connects Claude Code, Cursor and other agents. All 52 operations answer (25 with a documented gap).</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg></div>
-        <h3>A much larger Glue Data Catalog</h3>
-        <p><strong>Business context</strong> at the GA API (glossary terms, forms, <code>SearchAssets</code> by keyword and by meaning), <strong>discovery</strong> that brings S3, DynamoDB, RDS, MSK, Kinesis, Redshift and other resources into the catalog, <strong>lineage</strong> that Glue 6.1 jobs and EMR runs send by themselves, <strong>data quality monitoring</strong>, the <strong>Iceberg REST endpoint</strong> with catalogs and federation, and <strong>system tables</strong> you query with Athena.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h3M13.6 10.8 17.4 6.4M13.6 13.2l3.8 4.4"/></svg></div>
-        <h3>Neptune and Neptune Analytics</h3>
-        <p><strong>Amazon Neptune</strong> gets its whole data API on the cluster endpoint: Gremlin over HTTP and WebSocket, openCypher on the same graph, SPARQL 1.1, the bulk loader from S3, streams and IAM database authentication. <strong>Neptune Analytics</strong> is a new service with all 34 operations: graphs, imports and exports through S3, the <code>neptune.algo</code> graph algorithms and vector search.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
-        <h3>S3 tables and Athena that write</h3>
-        <p>S3 Metadata tables are really populated: every object change of a configured bucket becomes a journal row. Goku writes the AWS managed Iceberg tables of S3 Tables itself, and <code>PutRows</code> writes rows into a table. Athena gains <code>CREATE TABLE AS</code>, <code>INSERT INTO</code>, <code>UNLOAD</code> and views.</p>
-      </div>
+      <p class="fine">Then run <code>goku start</code> and open <code>http://localhost:8080</code>. Needs Docker Desktop, Docker Engine, OrbStack or Kiri. On Windows, see <a href="#install">the PowerShell command</a>.</p>
     </div>
-
-    <div class="perf" id="performance">
-      <h3>Measured against 4.3</h3>
-      <p>Lower is better in every panel. Each panel has its own scale; the two memory panels share one.</p>
-      <p class="perf-legend" aria-hidden="true"><span class="sw sw-old"></span>Goku 4.3.0 <span class="sw sw-new"></span>Goku 5.0</p>
-      <div class="perf-grid">
-        <img src="images/perf-idle-memory.svg" width="320" height="140" loading="lazy" decoding="async" alt="Idle memory after 10 minutes, whole container: Goku 4.3.0 386 MiB, Goku 5.0 18 MiB (one reading each).">
-        <img src="images/perf-workload-memory.svg" width="320" height="140" loading="lazy" decoding="async" alt="Memory right after the test workload, whole container, JVM running in both: Goku 4.3.0 1,069 MiB, Goku 5.0 525 MiB.">
-        <img src="images/perf-start-s3.svg" width="320" height="140" loading="lazy" decoding="async" alt="Seconds from docker run on an empty data folder to the first successful S3 call: Goku 4.3.0 2.3 s, Goku 5.0 0.30 s.">
-        <img src="images/perf-image-size.svg" width="320" height="140" loading="lazy" decoding="async" alt="Image size, uncompressed: Goku 4.3.0 1,336 MiB, Goku 5.0 917 MiB. Compressed: 495 MiB and 439 MiB.">
-        <img src="images/perf-s3-put-1kb.svg" width="320" height="140" loading="lazy" decoding="async" alt="S3 PutObject of 1 KB, median latency: Goku 4.3.0 49.3 ms, Goku 5.0 0.90 ms.">
-        <img src="images/perf-logs-put.svg" width="320" height="140" loading="lazy" decoding="async" alt="CloudWatch Logs PutLogEvents with one event, median latency: Goku 4.3.0 37.8 ms, Goku 5.0 0.41 ms.">
-        <img src="images/perf-cpu-request.svg" width="320" height="140" loading="lazy" decoding="async" alt="CPU time per request over the whole workload of 81,836 requests: Goku 4.3.0 3.74 ms, Goku 5.0 2.39 ms.">
-        <img src="images/perf-dynamodb-put.svg" width="320" height="140" loading="lazy" decoding="async" alt="DynamoDB PutItem, median latency: Goku 4.3.0 10.1 ms, Goku 5.0 13.8 ms, which is slower; answered by the Java backend.">
-        <img src="images/perf-java-first-call.svg" width="320" height="140" loading="lazy" decoding="async" alt="First call that needs Java, a Lambda ListFunctions on an idle container: Goku 4.3.0 19 ms, Goku 5.0 about 2.6 s, because 5.0 starts the JVM for this call.">
-      </div>
-      <p><strong>What gets slower.</strong> The first request to a service that still needs Java waits for the JVM to start: about 2.6 s, where 4.3.0 answered in 19 ms because its JVM was already running. The next call takes a few milliseconds. DynamoDB, SQS, SNS and Secrets Manager were answered by the Java backend through the Rust server in this workload; they are between 5% faster and 37% slower at the median. Writes to S3 and CloudWatch Logs gain the most; reads that were already under a millisecond stay there.</p>
-      <p class="perf-method"><strong>Method.</strong> The 5.0 release candidate and the published 4.3.0 image, one after the other on the same machine, each container with 2 CPUs, a 4 GB memory limit, the image's default settings and a fresh data folder; 3 runs, medians unless noted (idle memory at 10 minutes and memory after the workload are one reading each). Latency is one client on one keep-alive connection. These figures compare the two images under the same conditions with small fixtures; they are not server capacity. <a href="release-notes-5.0.html#performance">Every operation measured, and the full method</a>.</p>
-    </div>
-
-    <div class="devtools">
-      <h3>More in 5.0</h3>
-      <ul>
-        <li><strong>New services, first operations:</strong> AWS Account Management, AWS Resource Groups, Service Quotas, Application Auto Scaling and Amazon Cognito identity pools.</li>
-        <li><strong>Data and streaming:</strong> Kinesis Data Streams queues, Managed Flink enhanced snapshots, DynamoDB bulk put, Lake Formation row-level security policies, S3 Vectors index modes and text search.</li>
-        <li><strong>Current AWS SDKs keep working:</strong> every JSON service also answers Smithy RPC v2 CBOR, which new SDK versions use.</li>
-        <li><strong>OrbStack and Kiri:</strong> Goku runs its engines there as on Docker Desktop and Docker Engine, and says which container runtime it uses.</li>
-        <li><strong>Resource Center:</strong> the Processes tab shows the Rust backend and the JVM with their memory, CPU and uptime, and says when the JVM is asleep.</li>
-        <li><strong>goku CLI 0.8.0:</strong> <code>goku doctor</code> names the container runtime, <code>goku status</code> says when Goku runs without its Java backend, and <code>goku start</code> and <code>goku update</code> keep waiting while Goku makes progress.</li>
-        <li><strong>Neptune graphs survive engine crashes:</strong> every running engine's graph is saved to the data folder every 60 seconds when it changed, and an engine that was started again or replaced gets it back.</li>
-        <li><strong>Glue fixes:</strong> a <code>GlueVersion</code> Goku has no runtime for is refused and no longer runs on another version, job runs and sessions of another account work in that account, and logs are written in the run's own Region.</li>
-        <li><strong>Updates on every runtime:</strong> updates of a Goku that keeps its state in a Docker volume, a Mimir install's included, and 5.0's own save into its volume, finish reliably on every container runtime.</li>
-        <li><strong>Coverage:</strong> 5,365 of 7,023 AWS operations of 104 SDK clients answer, measured against botocore 1.44.21.</li>
+    <aside class="aside" aria-label="Goku in four numbers">
+      <h2>Goku in four numbers</h2>
+      <ul class="facts">
+        <li><strong>90+</strong><span>AWS-compatible services</span></li>
+        <li><strong>72</strong><span>services in the web console</span></li>
+        <li><strong>18 MiB</strong><span>held by an idle Goku 5.0</span></li>
+        <li><strong>$0.00</strong><span>everything is free</span></li>
       </ul>
-    </div>
+    </aside>
+  </div>
+</div>
 
-    <div class="rename">
-      <h3>Before you update</h3>
-      <ul>
-        <li><strong>Copy your data folder first</strong> (<code>goku stop</code>, then <code>cp -a ~/.goku/data ~/.goku/data-4.3-backup</code>). A Goku 4.3 data folder upgrades in place and every resource arrives, but the first start of 5.0 moves the S3 object data into a per-account layout that 4.3 does not read. Going back to 4.3 on the same folder is not supported.</li>
-        <li><strong>On Goku 4.2 or earlier, run <code>goku update --cli</code> first</strong>, then <code>goku update</code>, or use <strong>Update now</strong> in the console. <code>goku update</code> with the CLI of those versions loses the code of Lambda functions uploaded as a ZipFile: the functions remain, their code does not.</li>
-        <li><strong>On Goku 4.3:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Both were tested with the stored data compared by content before and after, with nothing lost. The update paths to 5.0 were verified on Docker Desktop, OrbStack and Kiri.</li>
-        <li><strong>Your subscriptions come along.</strong> Subscribed services stay subscribed, and an installation that comes from a version without service subscriptions starts every service that holds data.</li>
-        <li><strong>Scripts that ran <code>node</code> or <code>nginx</code> inside the Goku container</strong> no longer find them, and the health endpoint lists fewer services until Java runs.</li>
-      </ul>
-    </div>
-    <p class="also"><a href="release-notes-5.0.html"><strong>Read the Goku 5.0 release notes</strong></a> for everything that is new, changed and fixed, the settings for Rust and Java, what happens to your data and what is not in this release.</p>
-  </section>
-
-  <section class="wrap" id="whats-new-4-3">
-    <span class="kicker">Release notes · 4.3.0</span>
-    <h2>Earlier: Goku 4.3</h2>
-    <p class="section-lede">In Goku 4.3, twelve new services run for real, from Amazon EFS and AWS WAF to Managed Service for Apache Flink, DMS and EMR on EC2. Pipelines run their stages, EC2 disks hold real data, RDS replicas follow their source live, and MWAA runs Airflow 3 with Celery workers. Goku 4.3 answered 5,162 of 6,441 AWS operations (80%) across 87 services.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
-        <h3>Twelve new services that really run</h3>
-        <p><strong>Amazon EFS</strong> file systems with real files, <strong>AWS WAF</strong> web ACLs that filter real traffic, <strong>Amazon Timestream</strong> with its SQL, <strong>IAM Identity Center</strong> with a working access portal, <strong>IAM Access Analyzer</strong>, <strong>AWS CodeCommit</strong> Git repositories you clone and push to, <strong>Managed Service for Apache Flink</strong>, <strong>AWS DMS</strong>, <strong>Amazon EMR on EC2</strong>, <strong>MWAA Serverless</strong>, <strong>CloudFront KeyValueStore</strong> and <strong>AppSync Event APIs</strong>.</p>
+<section id="whats-new">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Release 5.0</p>
+        <h2 class="t">What's new in 5.0</h2>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div>
-        <h3>Data moves for real</h3>
-        <p>DMS tasks copy MySQL, MariaDB, PostgreSQL and S3 data into databases, S3, Kinesis, DynamoDB or OpenSearch, then keep replicating changes. Flink applications run your jar on a real Flink cluster. EMR clusters run Spark steps on real nodes. RDS read replicas and blue/green deployments of MySQL, MariaDB and PostgreSQL replicate live, and a switchover loses no write.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8M12 12v4"/></svg></div>
-        <h3>Pipelines and Airflow 3</h3>
-        <p>CodePipeline runs its stages on Goku's own services: a push to CodeCommit or ECR, or a new S3 object, starts it, CodeBuild builds in real containers, and CloudFormation, ECS, CodeDeploy and S3 deploy, with manual approvals and Lambda and Step Functions actions. MWAA runs the Airflow versions MWAA offers today, Airflow 3 included, with Celery workers that scale with your tasks and real version upgrades.</p>
-      </div>
+      <p class="lead">I moved the backend from Java to Rust. Same ports, same endpoints, same data folder: your AWS CLI, SDKs and Terraform need no change.</p>
     </div>
-
-    <div class="devtools">
-      <h3>More in 4.3</h3>
-      <ul>
-        <li><strong>EC2:</strong> EBS volumes and snapshots hold real data, AMIs are made from instances, Spot Instances, EC2 Fleet and capacity reservations work, and Terraform's VPC and EC2 instance modules apply and destroy cleanly. CloudFormation and CDK create real EC2 resources.</li>
-        <li><strong>S3:</strong> access points, Object Lambda access points, Batch Operations, Access Grants and Multi-Region Access Points.</li>
-        <li><strong>RDS:</strong> encrypted connections with Goku's certificate authority, and reboots that apply waiting static parameters.</li>
-        <li><strong>Cost Explorer:</strong> anomaly detection from Goku's own usage, and cost categories.</li>
-        <li><strong>Route 53:</strong> DNS query logging to CloudWatch Logs, CIDR collections and IP-based routing.</li>
-        <li><strong>CloudFront:</strong> functions with separate development and live stages that read key value stores, and web ACLs on distributions.</li>
-        <li><strong>Console:</strong> new pages for EFS, WAF, Timestream, Identity Center, Access Analyzer, CodeCommit, CodePipeline, Flink, DMS, EMR, MWAA Serverless, CloudFront functions and key value stores, and AppSync Event APIs. The console now covers 70 services.</li>
-      </ul>
+    <div class="cols four">
+      <article class="col">
+        <span class="no">No. 1</span>
+        <h3>A Rust backend. Java only on demand.</h3>
+        <p>A Rust server owns port <code>4566</code> and answers S3, Glue, IAM, Athena, ECS and about 70 services itself. Java starts only when a request needs a service that has not moved yet.</p>
+        <p><a class="more" href="release-notes-5.0.html#rust-backend">Read the release notes</a></p>
+      </article>
+      <article class="col">
+        <span class="no">No. 2</span>
+        <h3>AWS Context for AI agents.</h3>
+        <p>Build an agent context from your local data: Glue tables, Bedrock knowledge bases, business terms and Cedar policies. Claude Code, Cursor and other agents search and query it over MCP.</p>
+        <p><a class="more" href="release-notes-5.0.html#aws-context">How AWS Context works</a></p>
+      </article>
+      <article class="col">
+        <span class="no">No. 3</span>
+        <h3>A much larger Glue Data Catalog.</h3>
+        <p>Lineage that Glue 6.1 jobs and EMR runs send by themselves, data quality monitoring, discovery across S3, DynamoDB, RDS and MSK, business context, and an Iceberg REST endpoint.</p>
+        <p><a class="more" href="release-notes-5.0.html#glue">What Glue gained</a></p>
+      </article>
+      <article class="col">
+        <span class="no">No. 4</span>
+        <h3>Neptune and Neptune Analytics.</h3>
+        <p>The whole Amazon Neptune data API on the cluster endpoint: Gremlin, openCypher and SPARQL 1.1. Neptune Analytics is a new service with all 34 operations, graph algorithms and vector search.</p>
+        <p><a class="more" href="release-notes-5.0.html#neptune">Graphs in 5.0</a></p>
+      </article>
     </div>
+    <p class="also"><b>Also in 5.0:</b> S3 Metadata tables that are really populated, Athena that writes (<code>CREATE TABLE AS</code>, <code>INSERT INTO</code>, <code>UNLOAD</code> and views), and OrbStack and Kiri as container runtimes. <a href="release-notes-5.0.html">Goku 5.0 release notes</a> &middot; <a href="releases.html">every release</a></p>
+  </div>
+</section>
 
-    <div class="rename">
-      <h3>Updating to 4.3</h3>
-      <ul>
-        <li><strong>Your data comes with you.</strong> Your resources and data carry over, and from 4.3 on Lambda code, CodeCommit repositories and the other files Goku's engines keep live in the data folder too, so later updates keep them.</li>
-        <li><strong>Lambda code from earlier releases:</strong> earlier releases kept function code inside the container. <strong>Update now</strong> in the console brings it along, and so does <code>goku update</code> with goku CLI 0.7.0 or later (run <code>goku update --cli</code> first). After an update with an older CLI, or a new <code>docker run</code>, a function deployed from S3 gets its code back on its next invoke; a function uploaded as a zip file, and a layer, needs its code uploaded once more (<code>aws lambda update-function-code</code>, <code>publish-layer-version</code>). The invoke error tells you which.</li>
-        <li><strong>Goku answers only to its own names.</strong> Its endpoints are under <code>/_goku/</code> (<code>/_mimir/</code> keeps working), its DNS resolves <code>*.localhost.goku.local</code> and the configured hostname (add others with <code>GOKU_DNS_EXTRA_SUFFIXES</code>), and REST APIs are called at <code>/restapis/&hellip;/_user_request_/</code> or <code>/execute-api/&hellip;</code>.</li>
-        <li><strong>Route 53 examples use <code>dig +tcp</code>:</strong> Docker Desktop for Mac with kernel networking for UDP does not return UDP answers from containers.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap" id="whats-new-4-2">
-    <span class="kicker">Release notes · 4.2.3</span>
-    <h2>Earlier: Goku 4.2</h2>
-    <div class="patch-note">
-      <p><strong>4.2.3:</strong> RDS runs the database versions AWS offers today. Each engine version now runs exactly that version, and new databases default to PostgreSQL 18.6, MySQL 8.4.11 and MariaDB 12.3.3. Upgrade a database to a newer version from the console or with <code>ModifyDBInstance</code>: its data, users and passwords move with it, and if the new version does not come up the old one comes back on the untouched data. Databases created on earlier releases keep the engine that created their data and show the version they really run.</p>
-      <p><strong>4.2.2:</strong> Every engine that cannot start now says why. An RDS instance, Redshift cluster, OpenSearch domain, EKS cluster, ElastiCache or MemoryDB cluster, DocumentDB or Neptune cluster, Amazon MQ broker or MWAA environment whose engine exits, runs out of memory or never becomes ready fails at once with the engine's own error, in its status, its events and the console, with a link to the engine's logs. Nothing stays creating forever, and PostgreSQL, MongoDB, RabbitMQ and Valkey keep their data in Docker volumes where the data folder does not keep owners and permissions (a Windows drive, for one). Thanks to the user who reported their RDS instances failing without a reason.</p>
-      <p><strong>4.2.1:</strong> Amazon MSK now works on macOS and Windows: Kafka brokers keep their data in a Docker volume where the data folder is a Docker Desktop file share, and data from a cluster that already ran is copied over. Brokers are reachable from your machine at the <code>localhost</code> address <code>GetBootstrapBrokers</code> returns, a cluster whose broker cannot start moves to <code>FAILED</code> and says why, and <code>goku services subscribe msk</code> works. Thanks to the user who reported these. Update with <code>goku update</code> or <strong>Update now</strong> in the console.</p>
-    </div>
-    <p class="section-lede">Goku 4.2 answers 73% of the AWS operations it emulates, up from 42%: Glue, the core services and every data service are now complete. Workspaces let you run only the services you're working with today and pause or stop the rest to save memory. And the IAM Lab can show what any role in your real AWS account can do, using the AWS profile you already have.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></svg></div>
-        <h3>Workspaces: only what you use today</h3>
-        <p>Save the services you work with together, such as &ldquo;Serverless day&rdquo; (Lambda, ECS, DynamoDB) or &ldquo;Data day&rdquo; (Glue, S3, Athena), then <strong>Start</strong>, <strong>Pause</strong>, <strong>Stop</strong> or <strong>Switch to</strong> them as one. Pause keeps the containers' memory and uses no CPU; Stop frees the memory and keeps the data. <a href="workspaces.html">How workspaces work</a>.</p>
+<section class="band" id="performance">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Measured against 4.3</p>
+        <h2 class="t">Smaller, sooner, faster.</h2>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2.1 3-2.1s2.4.7 3 2.1M15 10h3M15 14h3"/></svg></div>
-        <h3>See what an AWS role can do</h3>
-        <p><strong>IAM Lab &rarr; Role access</strong> connects to your AWS account with a profile you already have: access keys, SSO or assume-role, with no role to deploy. Pick a role to see every action it is allowed and the statement behind it, who can assume it in plain words, and its risks. Read-only, always. <a href="aws-iam-role-permissions.html">See a role's permissions</a>.</p>
+      <p class="lead">I ran 5.0 and 4.3.0 one after the other on the same machine, each with 2 CPUs, a 4 GB memory limit and a fresh data folder. Three runs, medians; the memory figures are one reading each.</p>
+    </div>
+    <div class="figs">
+      <div class="fig">
+        <div class="what">Idle memory after 10 minutes</div>
+        <div class="now">18<small>MiB</small></div>
+        <div class="was">was <s>386 MiB</s> in 4.3</div>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
-        <h3>goku CLI 0.6.0 and MCP</h3>
-        <p><code>goku ws</code> starts, pauses, stops and switches workspaces from your terminal, and <code>goku iam profiles</code>, <code>connect</code>, <code>roles</code> and <code>access ROLE</code> show what a role can do. Nine new MCP tools let AI assistants do both, 34 in total.</p>
+      <div class="fig">
+        <div class="what">Start to first S3 call</div>
+        <div class="now">0.30<small>s</small></div>
+        <div class="was">was <s>2.3 s</s> in 4.3</div>
+      </div>
+      <div class="fig">
+        <div class="what">S3 PutObject, 1 KB</div>
+        <div class="now">0.90<small>ms</small></div>
+        <div class="was">was <s>49.3 ms</s> in 4.3</div>
+      </div>
+      <div class="fig">
+        <div class="what">CloudWatch Logs PutLogEvents</div>
+        <div class="now">0.41<small>ms</small></div>
+        <div class="was">was <s>37.8 ms</s> in 4.3</div>
       </div>
     </div>
+    <p class="note"><b>Also measured.</b> Memory right after the test workload: 525 MiB, where 4.3.0 held 1,069 MiB. Image size, uncompressed: 917 MiB, down from 1,336 MiB. CPU time per request over the whole workload: 2.39 ms, down from 3.74 ms.</p>
+    <p class="note"><b>What gets slower.</b> The first request to a service that still needs Java waits about 2.6 s for the JVM to start, where 4.3.0 answered in 19 ms because its JVM was already running. The next call takes a few milliseconds. DynamoDB, SQS, SNS and Secrets Manager were answered by the Java backend through the Rust server in this workload; they are between 5% faster and 37% slower at the median. These figures compare the two images under the same conditions with small fixtures; they are not server capacity. <a href="release-notes-5.0.html#performance">Every operation measured, and the full method</a>.</p>
+  </div>
+</section>
 
-    <div class="shotgrid" aria-label="Screenshots of the features new in Goku 4.2">
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">What Goku does</p>
+        <h2 class="t">A whole cloud on your own machine.</h2>
+      </div>
+      <p class="lead">Point your AWS CLI, SDK or app at <span style="white-space:nowrap">http://localhost:4566</span>, region us-east-1, with any local credentials such as test / test. Or let <code>goku env</code> set it all for you.</p>
+    </div>
+    <div class="cols three-up">
+      <article class="col">
+        <span class="no">The console</span>
+        <h3>72 service consoles in one image.</h3>
+        <p>The bundled web console on <code>localhost:8080</code> covers 72 services. Every service page has a one-click &ldquo;Load sample data&rdquo; button, so you can explore a populated cloud in under a minute.</p>
+        <p><a class="more" href="#service-explorer">See the console</a></p>
+      </article>
+      <article class="col">
+        <span class="no">Real engines</span>
+        <h3>Real engines, not mocks.</h3>
+        <p>RDS starts a real PostgreSQL, MySQL or MariaDB container. ElastiCache and MemoryDB run real Redis or Valkey, DocumentDB runs real MongoDB, OpenSearch is the real engine and EKS boots real k3s. Lambda functions run in real runtime containers.</p>
+        <p><a class="more" href="test-aws-lambda-locally.html">Test Lambda locally</a></p>
+      </article>
+      <article class="col">
+        <span class="no">IAM Lab</span>
+        <h3>Know who gains what, before you ship.</h3>
+        <p>Policy drafts you can diff, simulate and size by blast radius, and IAM tests with regression reports. Role access shows what any role in your real AWS account can do, from a profile you already have. Read-only, always.</p>
+        <p><a class="more" href="aws-iam-role-permissions.html">See a role's permissions</a></p>
+      </article>
+      <article class="col">
+        <span class="no">Workspaces</span>
+        <h3>Run only what you use today.</h3>
+        <p>Save the services you work with together, then start, pause, stop or switch them as one. Pause keeps the containers' memory and uses no CPU. Stop frees the memory and keeps the data.</p>
+        <p><a class="more" href="workspaces.html">How workspaces work</a></p>
+      </article>
+      <article class="col">
+        <span class="no">MCP</span>
+        <h3>A sandbox for AI agents.</h3>
+        <p>Goku serves the Model Context Protocol at <code>http://localhost:8080/mcp</code>. Claude Code, Claude Desktop, Cursor, VS Code and Windsurf get 34 tools, including <code>aws_call</code> for any operation of the emulated services. Nothing reaches your real AWS account.</p>
+        <p><a class="more" href="mcp.html">Connect an AI assistant</a></p>
+      </article>
+      <article class="col">
+        <span class="no">AWS Context</span>
+        <h3>Your data, as agent context.</h3>
+        <p>Connections to the Glue Data Catalog and Bedrock knowledge bases, a graph of tables, columns, documents and business terms, curation policies in Cedar, and search, SQL and answers with citations. All 52 operations answer, 25 with a documented gap.</p>
+        <p><a class="more" href="release-notes-5.0.html#aws-context">AWS Context in 5.0</a></p>
+      </article>
+    </div>
+    <div class="cards" style="margin-top:34px">
+      <div class="card"><h3>API Gateway you can curl</h3><p>Build REST, HTTP and WebSocket APIs in the console, attach a Lambda integration, and invoke them on localhost seconds later. No deploy pipeline, no waiting.</p></div>
+      <div class="card"><h3>Glue that actually runs</h3><p>Real PySpark jobs and interactive notebooks with the real <code>awsglue</code> libraries, with Hudi, Delta Lake and Iceberg. Step Functions Task states really invoke your local Lambdas.</p></div>
+      <div class="card"><h3>Step Functions, live</h3><p>A real-time workflow graph: states color in as the execution progresses, Choice branches show their conditions, and Task nodes deep-link to the local resources they invoke.</p></div>
+      <div class="card"><h3>CloudWatch everywhere</h3><p>CloudFormation stacks actually provision the buckets, queues and topics in your template, and every container-backed service streams logs to its AWS-convention CloudWatch log group.</p></div>
+      <div class="card"><h3>No port roulette</h3><p>Data endpoints live in a dedicated 5500&ndash;5689 range, so they never clash with a local Redis, Postgres or Elasticsearch. RDS, ElastiCache and Neptune use the published 5500&ndash;5524 ports.</p></div>
+      <div class="card"><h3>Snapshots and fault injection</h3><p>Save, restore, reset, export and import the whole local cloud. Inject throttling, errors, latency, Lambda cold starts and timeouts, each failing the way the real service fails.</p></div>
+    </div>
+    <p class="also" style="margin-top:10px;border-top:0"><b>And everything stays on disk.</b> Your buckets, tables, functions and jobs, and the data of every database and broker, live in a folder on your disk. Stop, update, reinstall or reset Docker: start Goku with the same folder and carry on.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">The services</p>
+        <h2 class="t">90+ services, with real engines behind them.</h2>
+      </div>
+      <p class="lead">Lambda, EC2, ECS, RDS, Glue and friends run in real containers beside Goku. 5,365 of 7,023 AWS operations (76.4%) across 104 SDK clients answer, measured against botocore 1.44.21.</p>
+    </div>
+    <div class="svc">
+      <div class="grp"><h3>Storage and data lakes <span>8</span></h3><p>S3, S3 Tables, S3 Vectors, EFS, Glue, Athena, Lake Formation, AWS Backup</p></div>
+      <div class="grp"><h3>Compute and containers <span>7</span></h3><p>Lambda, EC2, ECS, EKS, ECR, EMR, EMR Serverless</p></div>
+      <div class="grp"><h3>Databases <span>10</span></h3><p>DynamoDB, RDS, Redshift, Neptune, Neptune Analytics, DocumentDB, ElastiCache, MemoryDB, OpenSearch, Timestream</p></div>
+      <div class="grp"><h3>Messaging and streaming <span>8</span></h3><p>SQS, SNS, EventBridge, Kinesis, Firehose, MSK, Amazon MQ, Managed Flink</p></div>
+      <div class="grp"><h3>Application building <span>6</span></h3><p>Step Functions, API Gateway, AppSync, Cognito, CloudFormation, MWAA</p></div>
+      <div class="grp"><h3>Security and identity <span>8</span></h3><p>IAM, STS, KMS, Secrets Manager, IAM Identity Center, IAM Access Analyzer, WAF, Organizations</p></div>
+      <div class="grp"><h3>Operations <span>6</span></h3><p>CloudWatch, Systems Manager, CloudTrail, X-Ray, AWS Config, Cost Explorer</p></div>
+      <div class="grp"><h3>Developer tools and delivery <span>7</span></h3><p>CodeCommit, CodeBuild, CodeDeploy, CodePipeline, Route 53, CloudFront, Elastic Load Balancing</p></div>
+      <div class="grp"><h3>AI and data movement <span>4</span></h3><p>Bedrock, AWS Context, DMS, Transfer Family</p></div>
+    </div>
+    <div class="svc-foot">
+      <p>These are 64 of them. The console's Service coverage page shows every operation, and what is partial.</p>
+      <a class="more" href="#service-explorer">See them in the console</a>
+    </div>
+  </div>
+</section>
+
+<section id="service-explorer">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">The console</p>
+        <h2 class="t">Open it and look inside.</h2>
+      </div>
+      <p class="lead">The bundled web console covers 72 services. These are pages of Goku 5.0: AWS Context, the Glue Data Catalog, Neptune and the Resource Center.</p>
+    </div>
+    <figure class="plate">
+      <picture><source type="image/webp" srcset="screenshots/goku-console-home-aws-services.webp"><img src="screenshots/goku-console-home-aws-services.png" width="1440" height="900" alt="Goku web console home with local AWS services: S3, DynamoDB, Lambda, SQS, SNS, CloudWatch, EC2, ECS, EKS, Glue and more" loading="lazy" decoding="async"></picture>
+      <figcaption><strong>The console home</strong> on <code>http://localhost:8080</code>, with every service one click away.</figcaption>
+    </figure>
+    <div class="shotgrid" aria-label="Console pages new in Goku 5.0">
       <figure>
-        <picture><source type="image/webp" srcset="screenshots/services/workspaces.webp"><img src="screenshots/services/workspaces.png" width="1440" height="860" alt="The Workspaces page in the Goku console: running, paused and stopped workspaces with their services, containers, memory and CPU" loading="lazy" decoding="async"></picture>
-        <figcaption><strong>Workspaces.</strong> Every workspace with its state, services, memory and CPU, live, and one-click Start, Pause, Stop or Switch. <a href="workspaces.html">Workspaces guide</a></figcaption>
+        <picture><source type="image/webp" srcset="screenshots/aws-context-agent-context-knowledge-graph.webp"><img src="screenshots/aws-context-agent-context-knowledge-graph.png" width="1440" height="900" alt="AWS Context in the Goku console: the knowledge graph of an agent context, with the orders table, its columns, glossary terms and concepts as neighbours" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>AWS Context, the graph.</strong> Tables, columns, glossary terms and concepts of an agent context, searched by meaning and walked as a graph.</figcaption>
       </figure>
       <figure>
-        <picture><source type="image/webp" srcset="screenshots/goku-mcp-ai-assistants-page.webp"><img src="screenshots/goku-mcp-ai-assistants-page.png" width="1440" height="860" alt="The AI assistants (MCP) page in the Goku console with the MCP endpoint and copy-paste setup for Claude Code, Claude Desktop, Cursor and VS Code" loading="lazy" decoding="async"></picture>
-        <figcaption><strong>AI assistants (MCP).</strong> Connect Claude Code, Cursor, VS Code and others to your local AWS: 34 tools, now including workspaces and role access. <a href="mcp.html">MCP guide</a></figcaption>
+        <picture><source type="image/webp" srcset="screenshots/aws-context-ask-retrieval-agent-answer-citations.webp"><img src="screenshots/aws-context-ask-retrieval-agent-answer-citations.png" width="1440" height="900" alt="AWS Context Ask tab in the Goku console: the retrieval agent answers a question about net revenue by sales region, with numbered citations" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>AWS Context, Ask.</strong> The retrieval agent plans, searches the context and answers with citations.</figcaption>
       </figure>
       <figure>
-        <picture><source type="image/webp" srcset="screenshots/workspaces-switcher-console-top-bar.webp"><img src="screenshots/workspaces-switcher-console-top-bar.png" width="1216" height="1054" alt="The workspace switcher in the Goku console top bar listing workspaces with their state and Start, Pause, Stop and Switch actions" loading="lazy" decoding="async"></picture>
-        <figcaption><strong>The switcher in the top bar.</strong> Switch to another workspace from any page. Pause keeps memory; Stop frees it.</figcaption>
+        <picture><source type="image/webp" srcset="screenshots/aws-context-sql-query-glue-catalog-tables.webp"><img src="screenshots/aws-context-sql-query-glue-catalog-tables.png" width="1440" height="900" alt="AWS Context SQL tab in the Goku console: a read-only SQL query over Glue catalog tables returns net revenue per sales region" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>AWS Context, SQL.</strong> Read-only SQL over the Glue tables an agent context connects to.</figcaption>
       </figure>
       <figure>
-        <picture><source type="image/webp" srcset="screenshots/iam-role-effective-permissions-by-service.webp"><img src="screenshots/iam-role-effective-permissions-by-service.png" width="1118" height="1020" alt="The IAM Lab role access page in the Goku console showing an AWS role&rsquo;s allowed actions per service, with resource scope and conditions" loading="lazy" decoding="async"></picture>
-        <figcaption><strong>What an AWS role can do.</strong> Every action a role in your AWS account is allowed, per service, with the policy statement behind it. <a href="aws-iam-role-permissions.html">Role permissions guide</a></figcaption>
+        <picture><source type="image/webp" srcset="screenshots/glue-data-catalog-table-business-context-glossary-terms.webp"><img src="screenshots/glue-data-catalog-table-business-context-glossary-terms.png" width="1440" height="900" alt="Glue Data Catalog in the Goku console: the orders table with glossary terms, forms and column descriptions as business context" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Glue business context.</strong> Glossary terms, forms and descriptions on a table and its columns.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/glue-data-lineage-graph-openlineage-column-level.webp"><img src="screenshots/glue-data-lineage-graph-openlineage-column-level.png" width="1440" height="900" alt="Glue data lineage graph in the Goku console: datasets and jobs upstream and downstream of the daily_sales table, with column-level lineage" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Glue lineage.</strong> The datasets and jobs around a table, down to the column, as Glue jobs and EMR runs send it.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/glue-data-quality-monitoring-rule-results.webp"><img src="screenshots/glue-data-quality-monitoring-rule-results.png" width="1440" height="900" alt="Glue data quality monitoring in the Goku console: evaluation configurations and the rule results of a run, with a score of 89 percent" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Glue data quality monitoring.</strong> Rulesets run over the table's data, with every rule's result.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/amazon-neptune-query-workbench-opencypher-graph-result.webp"><img src="screenshots/amazon-neptune-query-workbench-opencypher-graph-result.png" width="1440" height="900" alt="Amazon Neptune query workbench in the Goku console: an openCypher query with its result drawn as a graph of customers and products" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Amazon Neptune.</strong> Gremlin, openCypher and SPARQL in a query workbench, with results as a graph.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/neptune-analytics-opencypher-pagerank-graph-algorithm.webp"><img src="screenshots/neptune-analytics-opencypher-pagerank-graph-algorithm.png" width="1440" height="900" alt="Neptune Analytics in the Goku console: an openCypher query calls the neptune.algo PageRank algorithm and lists products by rank" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Neptune Analytics.</strong> Graph algorithms such as <code>neptune.algo.pageRank</code> from openCypher.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/resource-center-goku-processes-rust-backend-jvm.webp"><img src="screenshots/resource-center-goku-processes-rust-backend-jvm.png" width="1440" height="900" alt="Resource Center Processes tab in the Goku console: the Rust backend, the JVM, the DuckDB sidecar and the console server with their memory, CPU and uptime" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Resource Center, Processes.</strong> The Rust backend and the JVM with their memory, CPU and uptime.</figcaption>
+      </figure>
+      <figure>
+        <picture><source type="image/webp" srcset="screenshots/goku-service-coverage-aws-api-operations.webp"><img src="screenshots/goku-service-coverage-aws-api-operations.png" width="1440" height="900" alt="Service coverage page in the Goku console: 5,365 of 7,023 AWS API operations implemented, 76.4 percent of the operations of 104 SDK services, with per-service bars" loading="lazy" decoding="async"></picture>
+        <figcaption><strong>Service coverage.</strong> 5,365 of 7,023 operations (76.4%): search any AWS operation to see whether Goku answers it, and what is partial.</figcaption>
       </figure>
     </div>
-
-    <div class="rename">
-      <h3>4,255 of 5,849 AWS operations: 73%, up from 42%</h3>
-      <p>Goku 4.2 adds 1,820 operations. Each one keeps real state and follows AWS's request and response shapes, errors and paging.</p>
-      <ul>
-        <li><strong>Glue and 22 core services:</strong> 1,997 of their 2,003 operations, up from 918.</li>
-        <li><strong>All 14 data services are complete,</strong> 1,147 of 1,147: RDS, Neptune, DocumentDB, Redshift and Redshift Serverless, OpenSearch and the Elasticsearch Service API, ElastiCache, MemoryDB, MSK, AWS Backup, Transfer Family, EKS and Lake Formation.</li>
-        <li><strong>Gaps are marked.</strong> Where AWS does work that can't be reproduced locally, the operation is marked <strong>partial</strong> on the console's Service coverage page, with a note saying what is missing.</li>
-      </ul>
-      <figure class="wn-shot">
-        <picture><source type="image/webp" srcset="screenshots/goku-service-coverage-73-percent-aws-operations.webp"><img src="screenshots/goku-service-coverage-73-percent-aws-operations.png" width="1440" height="860" alt="The Service coverage page in the Goku console: 4,255 of 5,849 AWS operations implemented, 442 partial, with API Gateway, Redshift, RDS, Systems Manager, OpenSearch and Cognito at 100%" loading="lazy" decoding="async"></picture>
-        <figcaption><strong>Service coverage</strong> in the console: search any AWS operation to see whether Goku answers it, and what is partial.</figcaption>
-      </figure>
+    <div class="sec-head" style="margin-top:56px">
+      <div>
+        <p class="label">A tour</p>
+        <h2 class="t">Pick a service, see its console.</h2>
+      </div>
+      <p class="lead">27 of the 72 service consoles, grouped the way AWS groups them, plus Goku's own tools. Click any one to see its page.</p>
     </div>
-
-    <div class="table-card">
-      <div class="table-scroll">
-        <table>
-          <tr><th>Service</th><th>Goku 4.1</th><th>Goku 4.2</th></tr>
-          <tr><td>Glue</td><td>107 / 300</td><td class="goku">299 / 300</td></tr>
-          <tr><td>Systems Manager</td><td>23 / 152</td><td class="goku">152 / 152</td></tr>
-          <tr><td>CloudWatch Logs</td><td>27 / 118</td><td class="goku">117 / 118</td></tr>
-          <tr><td>IAM</td><td>100 / 180</td><td class="goku">178 / 180</td></tr>
-          <tr><td>Cognito user pools</td><td>57 / 132</td><td class="goku">132 / 132</td></tr>
-          <tr><td>CloudFormation</td><td>27 / 90</td><td class="goku">89 / 90</td></tr>
-          <tr><td>Athena</td><td>13 / 70</td><td class="goku">70 / 70</td></tr>
-          <tr><td>API Gateway (REST, HTTP and WebSocket)</td><td>125 / 227</td><td class="goku">227 / 227</td></tr>
-          <tr><td>Lambda</td><td>54 / 88</td><td class="goku">88 / 88</td></tr>
-          <tr><td>S3</td><td>71 / 116</td><td class="goku">116 / 116</td></tr>
-          <tr><td>RDS</td><td>39 / 164</td><td class="goku">164 / 164</td></tr>
-          <tr><td>Redshift and Redshift Serverless</td><td>87 / 210</td><td class="goku">210 / 210</td></tr>
-          <tr><td>OpenSearch and the Elasticsearch Service API</td><td>24 / 147</td><td class="goku">147 / 147</td></tr>
-          <tr><td>EKS</td><td>7 / 70</td><td class="goku">70 / 70</td></tr>
-        </table>
-      </div>
-    </div>
-    <p>ECR, AWS Backup, ElastiCache, Transfer Family, Neptune, MSK, KMS, Secrets Manager, STS, CloudWatch, EventBridge, Step Functions, Kinesis, Firehose, ECS, DynamoDB, SNS, DocumentDB, MemoryDB and Lake Formation are complete too.</p>
-
-    <div class="devtools">
-      <h3>Highlights, all running against your local data</h3>
-      <p>A few of the new operations:</p>
-      <ul>
-        <li><strong>Glue:</strong> Data Quality rules evaluated over the table's data, column statistics computed from the data, connections tested with a real login, and blueprint runs that create workflows, jobs, crawlers and triggers.</li>
-        <li><strong>Systems Manager:</strong> Run Command executes scripts in Goku's EC2 instances, and Automation runs its steps, including AWS API calls.</li>
-        <li><strong>CloudWatch Logs:</strong> Logs Insights queries, including PPL and SQL, live tail, and subscription filters delivered to Lambda, Kinesis and Firehose.</li>
-        <li><strong>CloudFormation:</strong> StackSets deployed into other Goku accounts and Regions, resource scans, and templates generated from your resources.</li>
-        <li><strong>API Gateway:</strong> custom domains and base path mappings, usage plans enforced on requests, and OpenAPI export and import.</li>
-        <li><strong>Cognito user pools:</strong> MFA challenges at sign-in, token revocation, devices and passkey registration.</li>
-        <li><strong>RDS and Aurora:</strong> snapshots are real dumps that restore into new engines, PostgreSQL read replicas use real streaming replication, and blue/green switchovers work.</li>
-        <li><strong>Redshift:</strong> restore a single table from a snapshot, scheduled pause, resume and resize, and data sharing with live reads across accounts.</li>
-        <li><strong>OpenSearch:</strong> upgrades with rollback, packages and cross-cluster search on the real engine, and the Elasticsearch Service API on the same domains.</li>
-        <li><strong>EKS:</strong> access entries become Kubernetes RBAC in the cluster, and node groups are real k3s nodes.</li>
-        <li><strong>MSK:</strong> plaintext, TLS and SASL/SCRAM listeners, and replicators between clusters.</li>
-        <li><strong>Transfer Family:</strong> real SFTP connectors, AS2 servers with signing and encryption, and upload workflows that invoke Lambda.</li>
-      </ul>
-    </div>
-
-    <div class="rename">
-      <h3>Answers that now match AWS</h3>
-      <p>Some answers changed to match AWS's behaviour, so code that relied on the old ones may notice:</p>
-      <ul>
-        <li><strong>STS <code>GetCallerIdentity</code></strong> reports the caller: the IAM user of a user key, or the assumed-role or federated-user ARN of a session. Before, it always reported the account root.</li>
-        <li><strong>CloudWatch Logs</strong> <code>FilterLogEvents</code> and metric filters use AWS's filter-pattern syntax instead of substring matching.</li>
-        <li><strong>KMS</strong> refuses cryptographic operations with disabled keys, and <strong>IAM</strong> <code>DeleteUser</code> refuses while the user still has credentials.</li>
-        <li><strong>RDS</strong> real-engine instances are <code>creating</code> until the engine accepts connections, <strong>EKS</strong> clusters created from 4.2 on check tokens against their access entries, and new <strong>MSK</strong> clusters default to TLS-only client traffic.</li>
-      </ul>
-    </div>
-    <p class="also">Also in 4.2: images pushed to an ECR repository's URI with <code>docker push</code> now show up in <code>DescribeImages</code> and <code>ListImages</code>, with a registry front that keeps each account's and Region's images apart, and the last Mimir names users could see, such as the images and S3 buckets Goku creates, are Goku names now. Nothing needs to be rebuilt or re-created.</p>
-  </section>
-
-  <section class="wrap" id="whats-new-4-1">
-    <span class="kicker">Release notes · 4.1.0</span>
-    <h2>Earlier: Goku 4.1</h2>
-    <p class="section-lede">Goku 4.1 connected AI assistants to your local AWS. Goku serves the Model Context Protocol at <code>http://localhost:8080/mcp</code>, so Claude Code, Claude Desktop, Cursor, VS Code, Windsurf and any other MCP client can create and inspect resources, call any AWS API, read logs, take snapshots and inject faults, all against the sandbox on your machine. goku CLI 0.5.0 added <code>goku mcp</code>, a stdio bridge that starts Goku when it isn't running, and <code>goku mcp config</code> prints the setup for each client. <a href="mcp.html">Connect an AI assistant to Goku</a>.</p>
-  </section>
-
-  <section class="wrap" id="whats-new-4-0">
-    <span class="kicker">Release notes · 4.0.0</span>
-    <h2>Goku 4.0</h2>
-    <p class="section-lede">Mimir is now Goku, everywhere. Goku tells you when a new version is out and updates itself from the console, and everything it keeps, including your databases, lives in a folder on your disk. It also adds AWS Glue 6.0, DynamoDB vector search, AWS Lambda runtime parity, a rebuilt ECS, the IAM Policy Lab, a lightweight start with per-service subscriptions, a Resource Center, real engines behind a dozen more services, and console pages for 33 more services — 60 in total, on a backend of 73.</p>
-
-    <div class="rename">
-      <h3>Mimir is now Goku, everywhere. Start using the goku names.</h3>
-      <p>Every name is Goku now: the image <code>tanujsoni027/goku</code>, the <code>goku</code> container and command, <code>GOKU_*</code> settings, <code>/_goku</code> paths, <code>goku.local</code> host names and the <code>goku-ca.pem</code> file. The site moved to <code>tanuj24.github.io/goku</code>.</p>
-      <ul>
-        <li><strong>Existing installs move over by themselves:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console, renames your <code>mimir</code> container to <code>goku</code> and moves it to the new image, and your data into the data folder.</li>
-        <li><strong>The old names keep working for now</strong> and will be removed in a future release. Goku prints a note whenever it meets one, such as a <code>MIMIR_*</code> setting, with the new name to use.</li>
-        <li>The full table is in <a href="install.html#names">old and new names</a>.</li>
-      </ul>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 4-4 4 4M12 8v8"/></svg></div>
-        <h3>Update now, from the console</h3>
-        <p>The console shows when a new version is out. One click downloads it and replaces the running Goku with the same ports, settings and data; if the new version doesn't come up healthy within 3 minutes, Goku rolls back to the one you had. The check is one download of a static file, with nothing about you sent; <code>GOKU_UPDATE_CHECK=off</code> turns it off.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-        <h3>Everything in a folder on disk</h3>
-        <p>Buckets, tables, functions and the data of every engine (RDS PostgreSQL databases, OpenSearch, ECR, DocumentDB, MemoryDB, Amazon MQ and Redshift) live in <code>~/.goku/data</code> (<code>%LOCALAPPDATA%\Goku\data</code> on Windows). On macOS and Windows, MSK and RDS MySQL keep their data in Docker volumes, which also survive restarts and updates, and so do PostgreSQL, MongoDB, RabbitMQ and Valkey where the data folder does not keep owners and permissions (a Windows drive, for one). Reset Docker, update or reinstall: start Goku with the same folder and resume where you left off. Existing data moves in by itself.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
-        <h3>goku CLI 0.4</h3>
-        <p><code>goku update</code> moves your install to the data folder on the way; <code>goku update --cli</code> updates the CLI itself, verified against its published checksums; <code>goku data</code> shows, opens or migrates the folder. The CLI tells you, at most once a day, when a new Goku or CLI is out.</p>
-      </div>
-    </div>
-
-    <div class="rename">
-      <h3>Coming from Mimir?</h3>
-      <p>Install the CLI and run <code>goku update</code>: it saves your state, moves it into the data folder, renames your <code>mimir</code> container to <code>goku</code> and starts the newest Goku on the same ports. Your old <code>mimir-data</code> volume stays as a backup. Using plain Docker? See <a href="install.html#upgrade">upgrading an existing install</a>.</p>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg></div>
-        <h3>AWS Glue 6.0</h3>
-        <p>Glue 6.0 (Spark 4.1.1, Python 3.13, Java 17) and Glue 5.1, per job or notebook. AWS publishes no Glue 6.0 image, so Goku builds one locally the first time a 6.0 job runs — a one-time step of a few minutes. New jobs default to Glue 5.1, as on AWS.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg></div>
-        <h3>DynamoDB vector search</h3>
-        <p>The <code>VectorIndexes</code> and <code>SearchVectors</code> APIs with cosine, Euclidean and dot-product distance, and a console tab to search by text, by a similar item or by raw vector. Plus a rebuilt item explorer and a PartiQL editor.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>Lambda runtime parity</h3>
-        <p>Every runtime AWS Lambda supports today — Node.js, Python, Java, .NET, Ruby and <code>provided.al2023</code> — on arm64 and x86_64, with AWS's lifecycle dates. Also provisioned concurrency, SnapStart, container-image functions and response streaming.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>A rebuilt ECS</h3>
-        <p>Self-healing services, rolling deployments and a circuit breaker with rollback; health checks, secrets and volumes; ECS Exec from the AWS CLI, Service Connect and AWS Cloud Map; and a browser terminal into running containers.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
-        <h3>IAM Policy Lab</h3>
-        <p>Answers &ldquo;if I ship this IAM change, who gains or loses what access, and why?&rdquo; before you ship it: effective access with evidence, policy drafts you can diff, simulate and size by blast radius, and IAM tests with regression reports — for Goku or, read-only, a real AWS account.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></div>
-        <h3>Start light, subscribe to what you use</h3>
-        <p>A new installation starts only the core services — S3, DynamoDB, Lambda, SQS, SNS, IAM/STS, CloudWatch, KMS, Secrets Manager and Systems Manager. Subscribe to more, or to a preset such as Containers, Databases or Analytics, on the Services page.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <h3>Resource Center</h3>
-        <p>Everything Goku runs — databases, brokers, clusters, functions and build containers — with live memory and CPU. Pause, stop, restart or remove any of it from one place, with a memory budget, idle auto-stop and disk cleanup.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-        <h3>Real engines for a dozen more services</h3>
-        <p>Bedrock through a local Ollama, Redshift and its Data API, Amazon MWAA on real Airflow, EMR Serverless on real Spark, MemoryDB on real Valkey, DocumentDB on real MongoDB and Amazon MQ on real RabbitMQ or ActiveMQ.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></div>
-        <h3>33 more console pages</h3>
-        <p>60 in total. New pages include Route 53, Elastic Load Balancing, CloudFront, CodeBuild, CodeDeploy, AWS Backup, AWS Config, Bedrock, Cost Explorer, Redshift, Amazon MWAA, CloudTrail, X-Ray and AWS Organizations.</p>
-      </div>
-    </div>
-
-    <div class="devtools">
-      <h3>Build, test and debug faster</h3>
-      <p>New developer tools, in the console, the API and the <code>goku</code> CLI:</p>
-      <ul>
-        <li><strong>Lambda step-through debugging</strong> from VS Code, IntelliJ, PyCharm or GoLand (Node, Python, Java, Ruby, Go), with timeouts lifted while paused.</li>
-        <li><strong>Environment snapshots:</strong> save, restore, reset, export and import the whole local cloud, RDS data and EC2 filesystems included.</li>
-        <li><strong>Fault injection:</strong> throttling, errors, latency, Lambda cold starts and timeouts, SQS drops and duplicates — each failing the way the real service fails.</li>
-        <li><strong>Least-privilege IAM from activity:</strong> audit what your app calls, generate the minimal policy, then enforce IAM so anything missing fails with <code>AccessDenied</code>.</li>
-        <li><strong>AWS Organizations</strong> with SCPs and RCPs enforced locally, and the policy that denied a call in the evidence.</li>
-        <li><strong>Request journeys:</strong> every hop across S3, SNS, EventBridge, SQS, Lambda and DynamoDB as one timeline, with replay and dead-letter queue redrive.</li>
-        <li><strong>Clone staging locally:</strong> copy a real account's configuration read-only, with every ARN rewritten and a plan to review first.</li>
-        <li><strong>Step Functions testing:</strong> the <code>TestState</code> API, mock configurations and test suites with JUnit reports.</li>
-        <li><strong>In CI:</strong> the same image runs in any CI with Docker, and a readiness API waits until the services you need are up.</li>
-        <li><strong>Terraform, CDK and Pulumi</strong> support, plus a pre-deploy review that prices a change and reviews its IAM as a pull-request check.</li>
-        <li><strong>Operation coverage map:</strong> every AWS SDK operation classified as implemented, partial or missing, on a Service coverage page.</li>
-        <li><strong>The <code>goku</code> CLI and a VS Code extension:</strong> services, readiness, snapshots, fault injection, IAM and Lambda debugging from your terminal or editor.</li>
-      </ul>
-    </div>
-    <p class="also">Also new in 4.0: real engines behind a dozen more services — including Bedrock through a local Ollama, Redshift, Amazon MWAA on real Airflow, EMR Serverless on real Spark, MemoryDB, DocumentDB and Amazon MQ — and console pages for 33 more services, from Route 53 and CloudFront to Cost Explorer and AWS Organizations.</p>
-  </section>
-
-  <section class="wrap">
-    <span class="kicker">Live execution</span>
-    <h2>Watch Step Functions run — locally</h2>
-    <p>A real-time workflow graph: states color in as the execution progresses, Choice branches show their conditions, and Task nodes deep-link to the local resources they invoke.</p>
-    <picture><source type="image/webp" srcset="screenshots/step-functions-workflow-graph-live-execution.webp"><img class="shot modal" src="screenshots/step-functions-workflow-graph-live-execution.png" width="768" height="901" alt="AWS Step Functions running locally with a live workflow graph in the Goku console" loading="lazy" decoding="async"></picture>
-  </section>
-
-  <section class="wrap" id="service-explorer">
-    <span class="kicker">Every service, a real console</span>
-    <h2>Pick a service, see its console</h2>
-    <p class="section-lede">A tour of the bundled web console: 27 of its 72 service consoles, grouped the way AWS groups them, plus Goku's own tools, with Workspaces and IAM Role access new in Goku 4.2. Click any one to see its page.</p>
     <div class="explorer">
       <div class="svc-nav" aria-label="Console services by category">
         <div class="svc-group">
@@ -796,7 +460,7 @@
           <div class="svc-list" role="group" aria-labelledby="svc-cat-security">
             <button class="svc-btn" type="button" data-svc="iam" aria-pressed="false">IAM</button>
             <button class="svc-btn" type="button" data-svc="iam-policy-lab" aria-pressed="false">IAM Policy Lab</button>
-            <button class="svc-btn" type="button" data-svc="iam-role-access" aria-pressed="false">IAM Role access<span class="svc-new">New</span></button>
+            <button class="svc-btn" type="button" data-svc="iam-role-access" aria-pressed="false">IAM Role access</button>
             <button class="svc-btn" type="button" data-svc="cognito" aria-pressed="false">Cognito</button>
             <button class="svc-btn" type="button" data-svc="kms" aria-pressed="false">KMS</button>
             <button class="svc-btn" type="button" data-svc="secrets" aria-pressed="false">Secrets Manager</button>
@@ -819,7 +483,7 @@
         <div class="svc-group">
           <span class="svc-group-label" id="svc-cat-tools">Goku tools</span>
           <div class="svc-list" role="group" aria-labelledby="svc-cat-tools">
-            <button class="svc-btn" type="button" data-svc="workspaces" aria-pressed="false">Workspaces<span class="svc-new">New</span></button>
+            <button class="svc-btn" type="button" data-svc="workspaces" aria-pressed="false">Workspaces</button>
             <button class="svc-btn" type="button" data-svc="resource-center" aria-pressed="false">Resource Center</button>
             <button class="svc-btn" type="button" data-svc="fault-injection" aria-pressed="false">Fault Injection</button>
             <button class="svc-btn" type="button" data-svc="journeys" aria-pressed="false">Journeys</button>
@@ -829,174 +493,164 @@
       </div>
       <div class="svc-stage">
         <div class="svc-shot">
-          <picture><source id="svc-src" type="image/webp" srcset="screenshots/services/s3.webp"><img id="svc-img" src="screenshots/services/s3.png" alt="S3 console in Goku — local AWS S3 emulation" loading="lazy" decoding="async" width="1440" height="860"></picture>
+          <picture><source id="svc-src" type="image/webp" srcset="screenshots/s3-bucket-object-browser.webp"><img id="svc-img" src="screenshots/s3-bucket-object-browser.png" alt="S3 console in Goku — local AWS S3 emulation" loading="lazy" decoding="async" width="1440" height="900"></picture>
         </div>
         <p class="svc-caption" id="svc-caption" aria-live="polite">Storage · <strong>S3</strong> console in Goku</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="wrap">
-    <span class="kicker">Console</span>
-    <h2>72 AWS service consoles, one image</h2>
-    <p>The bundled web console covers 72 services, and every service page has a one-click &ldquo;Load sample data&rdquo; button, so you can explore a populated cloud in under a minute.</p>
-    <picture><source type="image/webp" srcset="screenshots/goku-console-home-aws-services.webp"><img class="shot" src="screenshots/goku-console-home-aws-services.png" width="1440" height="860" alt="Goku web console home with local AWS services: S3, DynamoDB, Lambda, SQS, SNS, CloudWatch, EC2, ECS, EKS, Glue and more" loading="lazy" decoding="async"></picture>
-  </section>
-
-  <section class="wrap">
-    <span class="kicker">Features</span>
-    <h2>What you get</h2>
-    <div class="cards">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-        <h3>Real engines, not mocks</h3>
-        <p>RDS starts a real PostgreSQL, MySQL or MariaDB container — connect with <code>psql</code> on localhost:5500. ElastiCache and MemoryDB run real Redis or Valkey, DocumentDB runs real MongoDB, Amazon MQ runs real RabbitMQ or ActiveMQ, OpenSearch is the real engine and EKS boots real k3s. Lambda functions run in real runtime containers.</p>
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Install</p>
+        <h2 class="t">Three steps to a local cloud.</h2>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>API Gateway you can curl</h3>
-        <p>Build REST, HTTP and WebSocket APIs in the console, attach a Lambda integration, and invoke them on localhost seconds later — no deploy pipeline, no waiting.</p>
+      <p class="lead">The <code>goku</code> CLI installs natively on macOS, Linux and Windows and runs Goku in a container for you. The image is multi-arch, arm64 and amd64, so it runs natively on Apple Silicon.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="no">Step 1</span>
+        <h3>Have a container runtime.</h3>
+        <ul class="runtimes">
+          <li>Docker Desktop <span>macOS, Windows, Linux</span></li>
+          <li>Docker Engine <span>Linux</span></li>
+          <li>OrbStack <span>from Goku 5.0</span></li>
+          <li>Kiri <span>from Goku 5.0</span></li>
+        </ul>
+        <p>Goku runs its engines on each of them, and says which container runtime it uses.</p>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/></svg></div>
-        <h3>Glue that actually runs</h3>
-        <p>Real PySpark jobs and interactive notebooks with the real <code>awsglue</code> libraries, Glue 6.0 back to 2.0, with Hudi, Delta Lake and Iceberg. Step Functions Task states really invoke your local Lambdas.</p>
+      <div class="step">
+        <span class="no">Step 2</span>
+        <h3>Install the goku CLI.</h3>
+        <p>macOS and Linux:</p>
+        <div class="term">
+          <div class="term-bar"><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+          <pre class="one"><span class="prompt">$ </span><code>curl -fsSL https://tanuj24.github.io/goku/install.sh | sh</code></pre>
+        </div>
+        <p>Windows, in PowerShell:</p>
+        <div class="term">
+          <div class="term-bar"><span class="term-title">PowerShell</span><button class="copy" type="button">Copy</button></div>
+          <pre class="one"><span class="prompt">PS&gt; </span><code>irm https://tanuj24.github.io/goku/install.ps1 | iex</code></pre>
+        </div>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Everything on disk</h3>
-        <p>Your buckets, tables, functions and jobs, and the data of every database and broker, live in a folder on your disk. Stop, update, reinstall or reset Docker: start Goku with the same folder and carry on.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg></div>
-        <h3>No port roulette</h3>
-        <p>Data endpoints live in a dedicated 5500&ndash;5689 range, so they never clash with a local Redis, Postgres or Elasticsearch. RDS, ElastiCache and Neptune use the published 5500&ndash;5524 ports; the rest bind on your host automatically.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
-        <h3>CloudWatch everywhere</h3>
-        <p>CloudFormation stacks actually provision the buckets, queues and topics in your template, and every container-backed service streams logs to its AWS-convention CloudWatch log group, exactly like the real cloud.</p>
+      <div class="step">
+        <span class="no">Step 3</span>
+        <h3>Start Goku.</h3>
+        <div class="term">
+          <div class="term-bar"><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+          <pre class="one"><span class="prompt">$ </span><code>goku start</code></pre>
+        </div>
+        <p>It downloads the image on first run, starts Goku and opens the console at <code>http://localhost:8080</code>. Click &ldquo;Load sample data&rdquo; on any console page to explore a populated cloud.</p>
+        <p><a class="more" href="install.html">All install options, Docker included</a></p>
       </div>
     </div>
-    <p>Zero code changes: point your AWS CLI, SDK or app at <strong>http://localhost:4566</strong>, region <strong>us-east-1</strong>, with any local credentials such as <strong>test</strong> / <strong>test</strong> — or let <code>goku env</code> set it all for you.</p>
-  </section>
+  </div>
+</section>
 
-
-  <section class="wrap" id="guides">
-    <span class="kicker">Guides</span>
-    <h2>Guides: run and test AWS locally</h2>
-    <p class="section-lede">Step-by-step walkthroughs with commands you can paste, for the things developers most often run locally.</p>
-    <div class="cards">
-      <a class="card guide" href="run-aws-locally.html">
-        <h3>Run AWS locally without an account</h3>
-        <p>Install Goku, point the AWS CLI at localhost:4566 and create S3 buckets, DynamoDB tables, SQS queues and Lambda functions on your machine.</p>
-      </a>
-      <a class="card guide" href="test-aws-lambda-locally.html">
-        <h3>Test AWS Lambda locally</h3>
-        <p>Create, invoke and debug functions in real runtime containers, read their CloudWatch logs and stop on breakpoints in VS Code or JetBrains IDEs.</p>
-      </a>
-      <a class="card guide" href="dynamodb-local.html">
-        <h3>DynamoDB on your machine</h3>
-        <p>Tables, items, GSI queries, PartiQL, Streams and vector search on localhost, with your data kept between restarts.</p>
-      </a>
-      <a class="card guide" href="aws-glue-locally.html">
-        <h3>Run AWS Glue jobs locally</h3>
-        <p>Glue 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</p>
-      </a>
-      <a class="card guide" href="mcp.html">
-        <h3>Connect AI assistants to local AWS</h3>
-        <p>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 34 tools and any AWS API call on a local sandbox, never your real AWS account.</p>
-      </a>
-      <a class="card guide" href="workspaces.html">
-        <h3>Run only the AWS services you need</h3>
-        <p>Save the services you work with as workspaces and start, pause, stop or switch them together, so only what you use today takes memory.</p>
-      </a>
-      <a class="card guide" href="aws-iam-role-permissions.html">
-        <h3>See what an AWS IAM role can do</h3>
-        <p>Connect the IAM Lab with an AWS profile you already have and see a role's effective permissions, who can assume it and its risks, read-only.</p>
-      </a>
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">Guides</p>
+        <h2 class="t">Run and test AWS locally.</h2>
+      </div>
+      <p class="lead">Step-by-step walkthroughs with commands you can paste, for the things developers most often run locally.</p>
     </div>
-  </section>
+    <div class="guide-list">
+      <a href="run-aws-locally.html"><strong>Run AWS locally without an account</strong><span>Install Goku, point the AWS CLI at localhost:4566 and create S3 buckets, DynamoDB tables, SQS queues and Lambda functions on your machine.</span></a>
+      <a href="test-aws-lambda-locally.html"><strong>Test AWS Lambda locally</strong><span>Create, invoke and debug functions in real runtime containers, read their CloudWatch logs and stop on breakpoints in VS Code or JetBrains IDEs.</span></a>
+      <a href="dynamodb-local.html"><strong>DynamoDB on your machine</strong><span>Tables, items, GSI queries, PartiQL, Streams and vector search on localhost, with your data kept between restarts.</span></a>
+      <a href="aws-glue-locally.html"><strong>Run AWS Glue jobs locally</strong><span>Glue 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</span></a>
+      <a href="mcp.html"><strong>Connect AI assistants to local AWS</strong><span>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 34 tools and any AWS API call on a local sandbox, never your real AWS account.</span></a>
+      <a href="workspaces.html"><strong>Run only the AWS services you need</strong><span>Save the services you work with as workspaces and start, pause, stop or switch them together, so only what you use today takes memory.</span></a>
+      <a href="aws-iam-role-permissions.html"><strong>See what an AWS IAM role can do</strong><span>Connect the IAM Lab with an AWS profile you already have and see a role's effective permissions, who can assume it and its risks, read-only.</span></a>
+      <a href="install.html"><strong>Install Goku</strong><span>Every install option: the goku CLI on macOS, Linux and Windows, or a single Docker command.</span></a>
+    </div>
+  </div>
+</section>
 
-  <section class="wrap faq">
-    <span class="kicker">FAQ</span>
-    <h2>FAQ</h2>
-    <h3>Goku was formerly Mimir. What changed?</h3>
-    <p>Only the name. Goku is the same product, renamed in Goku 4.0, where every name became Goku: the image <code>tanujsoni027/goku</code>, the <code>goku</code> container and command, <code>GOKU_*</code> settings, <code>/_goku</code> paths and <code>goku.local</code> hostnames. Existing installs move over automatically, and the old Mimir names keep working for now, so <strong>start using the goku names</strong>. See <a href="install.html#names">old and new names</a>.</p>
-    <h3>How do I run AWS locally without an AWS account?</h3>
-    <p>Install Goku and point your AWS CLI or SDK at http://localhost:4566, region <strong>us-east-1</strong>, with any local credentials such as <strong>test</strong> / <strong>test</strong> — <code>goku env</code> sets these for you. No account and no sign-up. Once the image and any runtime images your services need are pulled, everything runs on your machine without internet access. Walkthrough: <a href="run-aws-locally.html">how to run AWS locally</a>.</p>
-    <h3>Can I test and debug Lambda functions locally?</h3>
-    <p>Yes. Functions run in real runtime containers for every runtime AWS Lambda supports today, with logs, versions, aliases, function URLs and event source mappings. Step through a handler from VS Code, IntelliJ, PyCharm or GoLand. See <a href="test-aws-lambda-locally.html">testing AWS Lambda locally</a>.</p>
-    <h3>Can I run only the AWS services I need, to save memory?</h3>
-    <p>Yes. Save the services you work with together as a workspace, for example Lambda, ECS and DynamoDB, and start, pause, stop or switch them as one from the console, <code>goku ws</code> or MCP. Pause freezes the containers: they keep their memory and use no CPU. Stop frees the memory and keeps the data. See <a href="workspaces.html">running only the services you need</a>.</p>
-    <h3>Can Goku show what a role in my real AWS account can do?</h3>
-    <p>Yes. The IAM Lab connects to your AWS account with an AWS profile you already have (access keys, SSO or assume-role), scans its roles with read-only calls and shows for any role every action it is allowed, who can assume it and its risks. Nothing in the account changes, and credentials are held in memory only. See <a href="aws-iam-role-permissions.html">what an AWS IAM role can do</a>.</p>
-    <h3>Does my data survive restarts and updates?</h3>
-    <p>Yes. Everything Goku keeps, databases included, lives in a data folder on your disk (<code>~/.goku/data</code>, or <code>%LOCALAPPDATA%\Goku\data</code> on Windows). It survives stops, updates, reinstalls and Docker resets. Environment snapshots can save and restore the whole local cloud.</p>
-    <h3>Does Goku run on Windows and Apple Silicon?</h3>
-    <p>Yes. The <code>goku</code> CLI installs natively on macOS, Linux and Windows and runs Goku in Docker. The image is multi-arch (arm64 + amd64), so it runs natively on Apple Silicon.</p>
-    <h3>What do I need to run Goku?</h3>
-    <p>Docker: Docker Desktop on macOS and Windows, and Docker Engine or Docker Desktop on Linux. See <a href="install.html">all install options</a>.</p>
-    <h3>Is Goku a production AWS replacement?</h3>
-    <p>No. Goku is a local development and testing sandbox — build and iterate locally, then deploy to real AWS for production.</p>
-  </section>
-
-  <footer class="wrap">
-    <p class="signoff">See your cloud, before you ship your cloud.</p>
-    <p><a href="install.html">Install</a> · <a href="release-notes-5.0.html">Release notes</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
-    <p class="footer-guides"><span>Guides:</span> <a href="run-aws-locally.html">Run AWS locally</a> · <a href="test-aws-lambda-locally.html">Test Lambda locally</a> · <a href="dynamodb-local.html">DynamoDB local</a> · <a href="aws-glue-locally.html">AWS Glue locally</a> · <a href="mcp.html">AI assistants (MCP)</a> · <a href="workspaces.html">Workspaces</a> · <a href="aws-iam-role-permissions.html">IAM role permissions</a></p>
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label">FAQ</p>
+        <h2 class="t">Questions, answered.</h2>
+      </div>
+      <p class="lead">Goku is a local development and testing sandbox: build and iterate locally, then deploy to real AWS for production.</p>
+    </div>
+    <div class="faq-list">
+      <div><h3>Goku was formerly Mimir. What changed?</h3>
+      <p>Only the name. Goku is the same product, renamed in Goku 4.0, where every name became Goku: the image <code>tanujsoni027/goku</code>, the <code>goku</code> container and command, <code>GOKU_*</code> settings, <code>/_goku</code> paths and <code>goku.local</code> hostnames. Existing installs move over automatically, and the old Mimir names keep working for now, so <strong>start using the goku names</strong>. See <a href="install.html#names">old and new names</a>.</p></div>
+      <div><h3>How do I run AWS locally without an AWS account?</h3>
+      <p>Install Goku and point your AWS CLI or SDK at http://localhost:4566, region <strong>us-east-1</strong>, with any local credentials such as <strong>test</strong> / <strong>test</strong>. <code>goku env</code> sets these for you. No account and no sign-up. Once the image and any runtime images your services need are pulled, everything runs on your machine without internet access. Walkthrough: <a href="run-aws-locally.html">how to run AWS locally</a>.</p></div>
+      <div><h3>Can I test and debug Lambda functions locally?</h3>
+      <p>Yes. Functions run in real runtime containers for every runtime AWS Lambda supports today, with logs, versions, aliases, function URLs and event source mappings. Step through a handler from VS Code, IntelliJ, PyCharm or GoLand. See <a href="test-aws-lambda-locally.html">testing AWS Lambda locally</a>.</p></div>
+      <div><h3>Can I run only the AWS services I need, to save memory?</h3>
+      <p>Yes. Save the services you work with together as a workspace, for example Lambda, ECS and DynamoDB, and start, pause, stop or switch them as one from the console, <code>goku ws</code> or MCP. Pause freezes the containers: they keep their memory and use no CPU. Stop frees the memory and keeps the data. See <a href="workspaces.html">running only the services you need</a>.</p></div>
+      <div><h3>Can Goku show what a role in my real AWS account can do?</h3>
+      <p>Yes. The IAM Lab connects to your AWS account with an AWS profile you already have (access keys, SSO or assume-role), scans its roles with read-only calls and shows for any role every action it is allowed, who can assume it and its risks. Nothing in the account changes, and credentials are held in memory only. See <a href="aws-iam-role-permissions.html">what an AWS IAM role can do</a>.</p></div>
+      <div><h3>Does my data survive restarts and updates?</h3>
+      <p>Yes. Everything Goku keeps, databases included, lives in a data folder on your disk (<code>~/.goku/data</code>, or <code>%LOCALAPPDATA%\Goku\data</code> on Windows). It survives stops, updates, reinstalls and Docker resets. Environment snapshots can save and restore the whole local cloud.</p></div>
+      <div><h3>Does Goku run on Windows and Apple Silicon?</h3>
+      <p>Yes. The <code>goku</code> CLI installs natively on macOS, Linux and Windows and runs Goku in Docker. The image is multi-arch (arm64 + amd64), so it runs natively on Apple Silicon.</p></div>
+      <div><h3>What do I need to run Goku?</h3>
+      <p>Docker: Docker Desktop on macOS and Windows, and Docker Engine or Docker Desktop on Linux. From Goku 5.0, OrbStack and Kiri work too. See <a href="install.html">all install options</a>.</p></div>
+      <div><h3>Is Goku a production AWS replacement?</h3>
+      <p>No. Goku is a local development and testing sandbox: build and iterate locally, then deploy to real AWS for production.</p></div>
+    </div>
+    <p class="earlier"><b>Earlier releases:</b> <a id="whats-new-4-3" href="releases.html#v4-3">Goku 4.3</a> &middot; <a id="whats-new-4-2" href="releases.html#v4-2">Goku 4.2</a> &middot; <a id="whats-new-4-1" href="releases.html#v4-1">Goku 4.1</a> &middot; <a id="whats-new-4-0" href="releases.html#v4-0">Goku 4.0</a> &middot; <a href="releases.html">all release history</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">Goku<i>.</i></a>
+      <p>A free local AWS emulator with a web console. Formerly Mimir. I build it for people who would rather test on their own machine.</p>
+      <p>See your cloud, before you ship your cloud.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="install.html">Install</a></li><li><a href="releases.html">Releases</a></li><li><a href="release-notes-5.0.html">5.0 release notes</a></li><li><a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a></li><li><a href="https://github.com/tanuj24/goku/issues">Support</a></li></ul>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <ul><li><a href="run-aws-locally.html">Run AWS locally</a></li><li><a href="test-aws-lambda-locally.html">Test Lambda locally</a></li><li><a href="aws-glue-locally.html">AWS Glue locally</a></li><li><a href="dynamodb-local.html">DynamoDB local</a></li></ul>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul><li><a href="mcp.html">AI assistants (MCP)</a></li><li><a href="workspaces.html">Workspaces</a></li><li><a href="aws-iam-role-permissions.html">IAM role permissions</a></li></ul>
+    </div>
     <p class="disclaimer">Goku is an independent project, not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS and AWS service names are trademarks of Amazon.com, Inc.</p>
-  </footer>
-
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.os-tab');
-      var cmd = document.getElementById('install-cmd');
-      var prompt = document.getElementById('install-prompt');
-      var panel = document.getElementById('install-panel');
-      function choose(tab) {
-        for (var i = 0; i < tabs.length; i++) {
-          var on = tabs[i] === tab;
-          tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-          tabs[i].tabIndex = on ? 0 : -1;
-        }
-        cmd.textContent = tab.getAttribute('data-cmd');
-        prompt.textContent = tab.getAttribute('data-prompt');
-        panel.setAttribute('aria-labelledby', tab.id);
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.term .copy, [data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-copy') || btn.closest('.term').querySelector('code').textContent;
+      function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = code; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
       }
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].addEventListener('click', function () { choose(this); });
-        tabs[i].addEventListener('keydown', function (e) {
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-          var next = this === tabs[0] ? tabs[1] : tabs[0];
-          choose(next); next.focus(); e.preventDefault();
-        });
-      }
-      if (/Windows/i.test(navigator.userAgent)) choose(document.getElementById('tab-win'));
-      else tabs[1].tabIndex = -1;
-
-      var btn = document.getElementById('copy-install');
-      btn.addEventListener('click', function () {
-        var text = cmd.textContent;
-        function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done);
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); done(); } catch (e) {}
-          document.body.removeChild(ta);
-        }
-      });
-    })();
-
+    });
+  });
+</script>
+<script>
     (function () {
       var services = {
-        's3':               { name: 'S3',                 cat: 'Storage',             file: 's3.png' },
-        'dynamodb':         { name: 'DynamoDB',           cat: 'Databases',           file: 'dynamodb.png' },
+        's3':               { name: 'S3',                 cat: 'Storage',             file: 's3.png', shot: 's3-bucket-object-browser' },
+        'dynamodb':         { name: 'DynamoDB',           cat: 'Databases',           file: 'dynamodb.png', shot: 'dynamodb-table-items' },
         'rds':              { name: 'RDS',                cat: 'Databases',           file: 'rds.png' },
         'elasticache':      { name: 'ElastiCache',        cat: 'Databases',           file: 'elasticache.png' },
-        'lambda':           { name: 'Lambda',             cat: 'Compute',             file: 'lambda.png' },
+        'lambda':           { name: 'Lambda',             cat: 'Compute',             file: 'lambda.png', shot: 'lambda-function-code-configuration' },
         'ec2':              { name: 'EC2',                cat: 'Compute',             file: 'ec2.png' },
         'ecs':              { name: 'ECS',                cat: 'Containers',          file: 'ecs.png' },
         'ecr':              { name: 'ECR',                cat: 'Containers',          file: 'ecr.png' },
@@ -1037,8 +691,9 @@
         var s = services[btn.getAttribute('data-svc')];
         if (!s) return;
         var kind = s.page ? ' page in Goku' : ' console in Goku';
-        if (src) src.srcset = 'screenshots/services/' + s.file.replace(/\.png$/, '.webp');
-        img.src = 'screenshots/services/' + s.file;
+        var base = s.shot ? 'screenshots/' + s.shot : 'screenshots/services/' + s.file.replace(/\.png$/, '');
+        if (src) src.srcset = base + '.webp';
+        img.src = base + '.png';
         img.alt = s.page ? s.name + kind : s.name + ' console in Goku — local AWS ' + s.name + ' emulation';
         caption.innerHTML = '';
         caption.appendChild(document.createTextNode(s.cat + ' · '));
