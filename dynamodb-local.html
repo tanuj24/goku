@@ -171,7 +171,7 @@
     <div class="sec-side"><div class="kicker">Choosing a setup</div>
     <h2>A single-service emulator or a local AWS cloud?</h2></div>
     <p>If DynamoDB is the only AWS service your code touches, a single-service DynamoDB emulator is a reasonable choice. Most applications use DynamoDB together with other services, though. A Lambda function reads the table's stream, a nightly export lands in S3, or a write triggers an SQS message. To test those flows locally, you need the other services running as well.</p>
-    <p>Goku runs DynamoDB alongside 72 other AWS-compatible services on one endpoint, so the table, the stream consumer and the queue are all on your machine. It also comes with a web console where you can browse items, run PartiQL and search vectors. The AWS CLI and SDK calls are the ones you use against AWS; only the endpoint changes.</p>
+    <p>Goku runs DynamoDB alongside 90+ other AWS-compatible services on one endpoint, so the table, the stream consumer and the queue are all on your machine. It also comes with a web console where you can browse items, run PartiQL and search vectors. The AWS CLI and SDK calls are the ones you use against AWS; only the endpoint changes.</p>
   </div>
   </section>
 
