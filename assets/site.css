@@ -237,6 +237,34 @@ tr:last-child td{border-bottom:0}
 section td.goku{color:var(--red);font-weight:700}
 table.cmd-table td:first-child{white-space:nowrap}
 table.num-table td:not(:first-child),table.num-table th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:14px}
+/* comparison table (compare.html) */
+.doc section.wide>.wrap{display:block}
+.doc section.wide>.wrap>.sec-side{position:static;margin-bottom:18px}
+.cmp table{min-width:1100px;table-layout:fixed}
+.cmp th,.cmp td{padding-left:14px;line-height:1.45}
+.cmp thead th{font-size:13px}
+.cmp th:first-child{position:sticky;left:0;z-index:1;width:168px;background:var(--paper);border-right:1px solid var(--ink);padding-left:0}
+.cmp tbody th{text-transform:none;letter-spacing:0;font-family:var(--serif);font-size:17px;line-height:1.25;white-space:normal;vertical-align:top;border-bottom:1px solid var(--hair);padding-top:11px}
+.cmp tbody tr:last-child th{border-bottom:0}
+.cmp .g{background:var(--paper-2)}
+.cmp thead th.g{color:var(--red)}
+.cmp tr.lead td.g{box-shadow:inset 3px 0 0 var(--red)}
+.mark{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:7px}
+.cmp-legend{font-size:14.5px}
+.nd{font-style:italic;color:var(--ink-2)}
+sup.fn{font-size:11px;font-weight:700;letter-spacing:.02em;margin-left:3px;white-space:nowrap;line-height:0}
+sup.fn a{text-decoration:none;color:var(--red)}
+sup.fn a:hover{text-decoration:underline}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ul.src-list{list-style:none;margin:8px 0 18px}
+ul.src-list li{padding:7px 0 7px 46px;position:relative;border-bottom:1px solid var(--hair);font-size:15.5px;overflow-wrap:anywhere}
+ul.src-list li b{position:absolute;left:0;color:var(--red);font-size:13px;top:9px}
+ul.src-list li:target{background:var(--paper-2)}
+@media (max-width:640px){
+  .cmp table{min-width:940px}
+  .cmp th:first-child{width:112px}
+  .cmp tbody th{font-size:15px}
+}
 .table-note{font-size:14.5px}
 
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:3px solid var(--ink);margin:20px 0 24px}
