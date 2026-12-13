@@ -38,6 +38,10 @@
     "dateModified": "2026-12-13",
     "url": "https://tanuj24.github.io/goku/",
     "downloadUrl": "https://tanuj24.github.io/goku/install.html",
+    "sameAs": [
+      "https://github.com/tanuj24/goku",
+      "https://hub.docker.com/r/tanujsoni027/goku"
+    ],
     "installUrl": "https://tanuj24.github.io/goku/install.html",
     "image": "https://tanuj24.github.io/goku/screenshots/goku-console-home-aws-services.png",
     "screenshot": [
@@ -68,7 +72,7 @@
       "Role access: what any role in a real AWS account can do, from an AWS profile you already have, read-only",
       "Workspaces: start, pause, stop or switch groups of services together to save memory",
       "Environment snapshots and fault injection",
-      "MCP server for AI assistants such as Claude Code, Claude Desktop, Cursor, VS Code and Windsurf, with 34 tools including aws_call for any operation of the emulated AWS services",
+      "MCP server for AI assistants such as Claude Code, Claude Desktop, Cursor, VS Code and Windsurf, with 50 tools including aws_call for any operation of the emulated AWS services",
       "Everything kept in a data folder on your disk",
       "goku CLI for macOS, Linux and Windows"
     ],
@@ -157,8 +161,8 @@
 <div class="lead-hero">
   <div class="wrap">
     <div>
-      <p class="kicker">A local AWS cloud emulator</p>
-      <h1>See your cloud before you <em>ship</em> your cloud.</h1>
+      <h1 class="kicker">Goku: a free local AWS cloud emulator</h1>
+      <p class="display">See your cloud before you <em>ship</em> your cloud.</p>
       <p class="pitch">Goku runs 90+ AWS-compatible services on <span style="white-space:nowrap">localhost:4566</span>, with a web console to look inside them. Free, and no AWS account.</p>
       <div class="cmd">
         <code id="hero-cmd"><span>$ </span>curl -fsSL https://tanuj24.github.io/goku/install.sh | sh</code>
@@ -294,7 +298,7 @@
       <article class="col">
         <span class="no">MCP</span>
         <h3>A sandbox for AI agents.</h3>
-        <p>Goku serves the Model Context Protocol at <code>http://localhost:8080/mcp</code>. Claude Code, Claude Desktop, Cursor, VS Code and Windsurf get 34 tools, including <code>aws_call</code> for any operation of the emulated services. Nothing reaches your real AWS account.</p>
+        <p>Goku serves the Model Context Protocol at <code>http://localhost:8080/mcp</code>. Claude Code, Claude Desktop, Cursor, VS Code and Windsurf get 50 tools, including <code>aws_call</code> for any operation of the emulated services. Nothing reaches your real AWS account.</p>
         <p><a class="more" href="mcp.html">Connect an AI assistant</a></p>
       </article>
       <article class="col">
@@ -564,8 +568,8 @@
       <a href="run-aws-locally.html"><strong>Run AWS locally without an account</strong><span>Install Goku, point the AWS CLI at localhost:4566 and create S3 buckets, DynamoDB tables, SQS queues and Lambda functions on your machine.</span></a>
       <a href="test-aws-lambda-locally.html"><strong>Test AWS Lambda locally</strong><span>Create, invoke and debug functions in real runtime containers, read their CloudWatch logs and stop on breakpoints in VS Code or JetBrains IDEs.</span></a>
       <a href="dynamodb-local.html"><strong>DynamoDB on your machine</strong><span>Tables, items, GSI queries, PartiQL, Streams and vector search on localhost, with your data kept between restarts.</span></a>
-      <a href="aws-glue-locally.html"><strong>Run AWS Glue jobs locally</strong><span>Glue 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</span></a>
-      <a href="mcp.html"><strong>Connect AI assistants to local AWS</strong><span>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 34 tools and any AWS API call on a local sandbox, never your real AWS account.</span></a>
+      <a href="aws-glue-locally.html"><strong>Run AWS Glue jobs locally</strong><span>Glue 6.1, 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</span></a>
+      <a href="mcp.html"><strong>Connect AI assistants to local AWS</strong><span>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 50 tools and any AWS API call on a local sandbox, never your real AWS account.</span></a>
       <a href="workspaces.html"><strong>Run only the AWS services you need</strong><span>Save the services you work with as workspaces and start, pause, stop or switch them together, so only what you use today takes memory.</span></a>
       <a href="aws-iam-role-permissions.html"><strong>See what an AWS IAM role can do</strong><span>Connect the IAM Lab with an AWS profile you already have and see a role's effective permissions, who can assume it and its risks, read-only.</span></a>
       <a href="install.html"><strong>Install Goku</strong><span>Every install option: the goku CLI on macOS, Linux and Windows, or a single Docker command.</span></a>

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ea">
-  <title>Run AWS Glue Jobs Locally with Spark and Glue 6.0 | Goku</title>
-  <meta name="description" content="Run AWS Glue jobs and notebooks locally on Glue 6.0 or 5.1 with real Spark and the awsglue libraries, a local Data Catalog and S3. Free, no AWS account needed.">
+  <title>Run AWS Glue Jobs Locally with Spark and Glue 6.1 | Goku</title>
+  <meta name="description" content="Run AWS Glue jobs and notebooks locally on Glue 6.1, 6.0 or 5.1 with real Spark, the awsglue libraries, a local Data Catalog and S3. Free, no AWS account.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/aws-glue-locally.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Goku">
   <meta property="og:title" content="Run AWS Glue jobs and notebooks locally with Goku">
-  <meta property="og:description" content="Run AWS Glue jobs and notebooks locally on Glue 6.0 or 5.1 with real Spark and the awsglue libraries, a local Data Catalog and S3. Free, no AWS account needed.">
+  <meta property="og:description" content="Run AWS Glue jobs and notebooks locally on Glue 6.1, 6.0 or 5.1 with real Spark, the awsglue libraries, a local Data Catalog and S3. Free, no AWS account.">
   <meta property="og:url" content="https://tanuj24.github.io/goku/aws-glue-locally.html">
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -21,7 +21,7 @@
   <meta property="article:modified_time" content="2026-09-27">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Run AWS Glue jobs and notebooks locally with Goku">
-  <meta name="twitter:description" content="Run AWS Glue jobs and notebooks locally on Glue 6.0 or 5.1 with real Spark and the awsglue libraries, a local Data Catalog and S3. Free, no AWS account needed.">
+  <meta name="twitter:description" content="Run AWS Glue jobs and notebooks locally on Glue 6.1, 6.0 or 5.1 with real Spark, the awsglue libraries, a local Data Catalog and S3. Free, no AWS account.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
@@ -29,13 +29,13 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Run AWS Glue jobs locally",
-  "description": "Run AWS Glue jobs and notebooks locally on Glue 6.0 or 5.1 with real Spark and the awsglue libraries, a local Data Catalog and S3. Free, no AWS account needed.",
+  "description": "Run AWS Glue jobs and notebooks locally on Glue 6.1, 6.0 or 5.1 with real Spark, the awsglue libraries, a local Data Catalog and S3. Free, no AWS account.",
   "url": "https://tanuj24.github.io/goku/aws-glue-locally.html",
   "mainEntityOfPage": "https://tanuj24.github.io/goku/aws-glue-locally.html",
   "image": "https://tanuj24.github.io/goku/screenshots/goku-console-home-aws-services.png",
   "inLanguage": "en",
   "datePublished": "2026-09-27",
-  "dateModified": "2026-09-27",
+  "dateModified": "2026-12-13",
   "author": {
     "@type": "Person",
     "name": "Tanuj Soni"
@@ -45,7 +45,7 @@
     "name": "Goku"
   },
   "proficiencyLevel": "Beginner",
-  "keywords": "AWS Glue locally, run Glue jobs locally, Glue 6.0, Glue 5.1, local Spark, Glue Data Catalog"
+  "keywords": "AWS Glue locally, run Glue jobs locally, Glue 6.1, Glue 6.0, Glue 5.1, local Spark, Glue Data Catalog, Glue lineage, Glue data quality"
 }
   </script>
   <script type="application/ld+json">
@@ -66,7 +66,7 @@
       "name": "Which AWS Glue versions can I run locally?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Glue 6.0, 5.1 (the default), 5.0, 4.0, 3.0 and 2.0, chosen per job or notebook. 5.1 and older use AWS's published runtime images; 6.0 is built locally the first time you use it."
+        "text": "Glue 6.1, 6.0, 5.1 (the default), 5.0, 4.0, 3.0 and 2.0, chosen per job or notebook. 5.1 and older use AWS's published runtime images; 6.0 and 6.1 run on a runtime built locally the first time you use it."
       }
     },
     {
@@ -161,7 +161,7 @@
       <div class="kicker">Guide · Analytics</div>
       <h1>Run <span class="grad">AWS Glue jobs locally</span></h1>
       <p class="lede">Waiting for a cloud job run to find a typo in a Glue script is a slow way to work. Goku, a free local AWS emulator, runs Glue code on your machine: <strong>ETL jobs and interactive notebooks on real Spark</strong> with the real <code>awsglue</code> libraries (<code>GlueContext</code>, <code>DynamicFrame</code>, <code>Job</code>), against a local Data Catalog and local S3.</p>
-      <p class="meta">Updated 27 September 2026 · Goku 4.0.0 · Free, no AWS account</p>
+      <p class="meta">Updated 13 December 2026 · Goku 5.0.0 · Free, no AWS account</p>
       <p class="rename-note"><strong>Goku was formerly called Mimir.</strong> Same product, new name: the image is now <code>tanujsoni027/goku</code> (it was <code>tanujsoni027/mimir-aws</code>) and the command is <code>goku</code>. See <a href="install.html#names">old and new names</a>.</p>
       <p class="toc"><strong>On this page:</strong> <a href="#versions">Glue versions</a> · <a href="#start">Start</a> · <a href="#job">Run a job</a> · <a href="#console">Console and notebooks</a> · <a href="#catalog">Data Catalog and Athena</a> · <a href="#options">Libraries and formats</a> · <a href="#limits">Differences</a> · <a href="#faq">FAQ</a></p>
     </div>
@@ -175,6 +175,7 @@
     <div class="table-card">
       <table>
         <tr><th>Glue version</th><th>Spark</th><th>Python</th><th>Java</th><th>Runtime image</th></tr>
+        <tr><td><strong>6.1</strong></td><td>4.1.1</td><td>3.13</td><td>17</td><td>The 6.0 runtime, built locally on first use</td></tr>
         <tr><td><strong>6.0</strong></td><td>4.1.1</td><td>3.13</td><td>17</td><td>Built locally on first use</td></tr>
         <tr><td><strong>5.1</strong> (default)</td><td>3.5.6</td><td>3.11</td><td>17</td><td>AWS's published image</td></tr>
         <tr><td>5.0</td><td>3.5.4</td><td>3.11</td><td>17</td><td>AWS's published image</td></tr>
@@ -184,6 +185,7 @@
     </div>
     <p>New jobs default to 5.1, which is what AWS uses for jobs created without a Glue version. The published images are pulled the first time you use a version, and they are large (5 to 7 GB each), so the first run takes a while. AWS publishes no Glue 6.0 image, so the first 6.0 job or notebook builds one from the official Glue 6.0 pieces. It downloads about 1 GB and takes roughly 3 minutes on a fast connection, and it only happens once.</p>
     <p>Glue 6.0 behaves like Glue 6.0 on AWS: ANSI SQL mode is on, Python is 3.13, <code>--extra-jars</code> must be built for Scala 2.13, and <code>getResolvedOptions</code> rejects abbreviated argument names.</p>
+    <p>Glue 6.1 runs on the runtime Goku builds for 6.0, so it has Spark 4.1.1 and Python 3.13, where AWS Glue 6.1 has Spark 4.1.3 and Python 3.14. Glue 6.1 jobs and Spark sessions send their lineage to the Data Catalog by themselves, so you can follow a table back to the job and the tables it came from.</p>
   </div>
   </section>
 
@@ -293,6 +295,7 @@ aws glue create-table \
       <picture><source type="image/webp" srcset="screenshots/services/athena.webp"><img src="screenshots/services/athena.png" width="1440" height="860" alt="Amazon Athena query editor in the Goku console running SQL against Glue Data Catalog tables" loading="lazy" decoding="async"></picture>
       <figcaption>Athena in Goku runs SQL over your Glue catalog tables and the S3 data behind them.</figcaption>
     </figure>
+    <p>Since Goku 5.0 the local Data Catalog also keeps <strong>lineage</strong> from Glue 6.1 jobs and EMR runs, <strong>data quality</strong> rules, runs and monitoring, <strong>business context</strong> such as glossary terms and forms, <strong>discovery</strong> of S3, DynamoDB, RDS and other resources, and an <strong>Iceberg REST endpoint</strong>. See the <a href="release-notes-5.0.html">Goku 5.0 release notes</a>.</p>
   </div>
   </section>
 
@@ -331,7 +334,7 @@ aws glue create-table \
     <h3>Can I run AWS Glue jobs locally without an AWS account?</h3>
     <p>Yes. Goku runs Glue jobs and notebooks in Docker on your machine against a local Data Catalog and local S3. It needs Docker, not an AWS account.</p>
     <h3>Which AWS Glue versions can I run locally?</h3>
-    <p>Glue 6.0, 5.1 (the default), 5.0, 4.0, 3.0 and 2.0, chosen per job or notebook. 5.1 and older use AWS's published runtime images; 6.0 is built locally the first time you use it.</p>
+    <p>Glue 6.1, 6.0, 5.1 (the default), 5.0, 4.0, 3.0 and 2.0, chosen per job or notebook. 5.1 and older use AWS's published runtime images; 6.0 and 6.1 run on a runtime built locally the first time you use it.</p>
     <h3>Why is the first Glue run slow?</h3>
     <p>The first run of a version pulls its runtime image, which is 5 to 7 GB, or for Glue 6.0 builds one once (about 1 GB to download, roughly 3 minutes on a fast connection). Later runs start straight away.</p>
     <h3>Can I use GlueContext, DynamicFrame and from_catalog locally?</h3>
@@ -349,7 +352,7 @@ aws glue create-table \
       <a class="card" href="run-aws-locally.html"><strong>Run AWS locally without an account</strong>Install Goku, point the AWS CLI at localhost:4566 and create S3 buckets, DynamoDB tables, SQS queues and Lambda functions on your machine.</a>
       <a class="card" href="test-aws-lambda-locally.html"><strong>Test AWS Lambda locally</strong>Create, invoke and debug Lambda functions in real runtime containers, read their CloudWatch logs and stop on breakpoints in VS Code or JetBrains IDEs.</a>
       <a class="card" href="dynamodb-local.html"><strong>DynamoDB on your machine</strong>Tables, items, GSI queries, PartiQL, Streams and vector search on localhost, with your data kept between restarts.</a>
-      <a class="card" href="mcp.html"><strong>Connect AI assistants to local AWS</strong>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 34 tools and any AWS API call on a local sandbox, never your real AWS account.</a>
+      <a class="card" href="mcp.html"><strong>Connect AI assistants to local AWS</strong>Give Claude Code, Claude Desktop, Cursor, VS Code or Windsurf 50 tools and any AWS API call on a local sandbox, never your real AWS account.</a>
       <a class="card" href="workspaces.html"><strong>Run only the AWS services you need</strong>Save the services you work with as workspaces and start, pause, stop or switch them together, so only what you use today takes memory.</a>
       <a class="card" href="install.html"><strong>Install Goku</strong>Every install option: the goku CLI on macOS, Linux and Windows, or a single Docker command.</a>
     </div>

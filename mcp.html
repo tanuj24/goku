@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ea">
   <title>MCP Server for Local AWS: Connect AI Assistants | Goku</title>
-  <meta name="description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 34 tools and any AWS API, never your real AWS.">
+  <meta name="description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 50 tools and any AWS API, never your real AWS.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/mcp.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Goku">
   <meta property="og:title" content="MCP server for local AWS: connect AI assistants to Goku">
-  <meta property="og:description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 34 tools and any AWS API, never your real AWS.">
+  <meta property="og:description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 50 tools and any AWS API, never your real AWS.">
   <meta property="og:url" content="https://tanuj24.github.io/goku/mcp.html">
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -21,7 +21,7 @@
   <meta property="article:modified_time" content="2026-09-30">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MCP server for local AWS: connect AI assistants to Goku">
-  <meta name="twitter:description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 34 tools and any AWS API, never your real AWS.">
+  <meta name="twitter:description" content="Connect Claude Code, Cursor, VS Code and other AI assistants to a local AWS sandbox with Goku's free MCP server: 50 tools and any AWS API, never your real AWS.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
@@ -35,7 +35,7 @@
   "image": "https://tanuj24.github.io/goku/assets/goku-social-preview.png",
   "inLanguage": "en",
   "datePublished": "2026-09-28",
-  "dateModified": "2026-09-30",
+  "dateModified": "2026-12-13",
   "author": {
     "@type": "Person",
     "name": "Tanuj Soni"
@@ -77,7 +77,7 @@
       "@type": "HowToStep",
       "position": 3,
       "name": "Ask your assistant to work with local AWS",
-      "text": "Ask, for example: Create a DynamoDB table called orders and add three sample orders to it. The assistant uses Goku's 34 tools, including aws_call for any operation of the emulated AWS services, and every change stays in the sandbox on your machine.",
+      "text": "Ask, for example: Create a DynamoDB table called orders and add three sample orders to it. The assistant uses Goku's 50 tools, including aws_call for any operation of the emulated AWS services, and every change stays in the sandbox on your machine.",
       "url": "https://tanuj24.github.io/goku/mcp.html#step-3"
     }
   ]
@@ -117,7 +117,7 @@
       "name": "What can the assistant do in Goku?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It gets 34 tools, from logs, snapshots, fault injection, workspaces and IAM to aws_call for any operation of the emulated AWS services."
+        "text": "It gets 50 tools: logs, snapshots, fault injection, workspaces and IAM; Athena SQL, Glue jobs, lineage and data quality; Neptune graph queries; AWS Context; and aws_call for any operation of the emulated AWS services."
       }
     },
     {
@@ -196,7 +196,7 @@
       <div class="kicker">Guide · AI assistants</div>
       <h1>Connect AI assistants to <span class="grad">local AWS</span> with MCP</h1>
       <p class="lede">Goku includes an <strong>MCP server for AWS that runs on your machine</strong>. Claude Code, Claude Desktop, Cursor, VS Code, Windsurf and other MCP clients can use it to create resources, call any AWS API, read logs, take snapshots and inject faults in a local sandbox. Nothing reaches your real AWS account.</p>
-      <p class="meta">Updated 30 September 2026 · Goku 5.0.0 · goku CLI 0.8.0 · Free, no AWS account</p>
+      <p class="meta">Updated 13 December 2026 · Goku 5.0.0 · goku CLI 0.8.0 · Free, no AWS account</p>
       <p class="rename-note"><strong>Goku was formerly called Mimir.</strong> Same product, new name: the image is now <code>tanujsoni027/goku</code> (it was <code>tanujsoni027/mimir-aws</code>) and the command is <code>goku</code>. See <a href="install.html#names">old and new names</a>.</p>
       <p class="toc"><strong>On this page:</strong> <a href="#what">What it does</a> · <a href="#step-1">Install</a> · <a href="#step-2">Connect</a> · <a href="#step-3">Ask</a> · <a href="#tools">Tools</a> · <a href="#aws-call">aws_call</a> · <a href="#security">Security</a> · <a href="#faq">FAQ</a></p>
     </div>
@@ -206,7 +206,7 @@
   <div class="wrap">
     <div class="sec-side"><div class="kicker">A sandbox, not your account</div>
     <h2>What Goku's MCP server does</h2></div>
-    <p>The Model Context Protocol (MCP) is how AI assistants call tools. Goku serves it at <strong>http://localhost:8080/mcp</strong>, on the console's port, over Streamable HTTP, with <strong>34 tools</strong>: Goku's own, and <code>aws_call</code>, which calls any operation of the emulated AWS services.</p>
+    <p>The Model Context Protocol (MCP) is how AI assistants call tools. Goku serves it at <strong>http://localhost:8080/mcp</strong>, on the console's port, over Streamable HTTP, with <strong>50 tools</strong>: Goku's own, and <code>aws_call</code>, which calls any operation of the emulated AWS services.</p>
     <p>An assistant holding your AWS credentials can run up costs or delete something real. With Goku it works on a sandbox instead:</p>
     <ul class="list">
       <li><strong>No AWS account or keys.</strong> Every tool acts on the Goku on your machine. Only the IAM Lab's role tools read a real AWS account, read-only, and only one you connect with your own AWS profile.</li>
@@ -328,8 +328,8 @@ goku mcp config windsurf   <span class="cmt"># or claude-code, claude-desktop, c
   <section id="tools">
   <div class="wrap">
     <div class="sec-side"><div class="kicker">Tools</div>
-    <h2>The 34 tools</h2></div>
-    <p>Goku's tools start with <code>goku_</code>; the AWS tools reach every emulated service. The workspace and AWS-role tools need Goku 4.2 or later.</p>
+    <h2>The 50 tools</h2></div>
+    <p>Goku's tools start with <code>goku_</code>; the AWS tools reach every emulated service. The workspace and AWS-role tools need Goku 4.2 or later; the AWS Context, data, graph and runtime tools need Goku 5.0.</p>
     <div class="cards">
       <div class="card"><strong>Goku and services</strong><span class="tool-names"><code>goku_status</code> <code>goku_services_list</code> <code>goku_service_subscribe</code> <code>goku_service_unsubscribe</code> <code>goku_service_delete</code> <code>goku_load_sample_data</code></span>Version and health, services and their subscriptions, and sample data.</div>
       <div class="card"><strong>Resource Center</strong><span class="tool-names"><code>goku_resources</code> <code>goku_leftovers</code></span>Every container Goku runs, with CPU, memory and idle time, and what older versions left behind.</div>
@@ -341,8 +341,12 @@ goku mcp config windsurf   <span class="cmt"># or claude-code, claude-desktop, c
       <div class="card"><strong>Roles of your AWS account</strong><span class="tool-names"><code>goku_iam_aws_profiles</code> <code>goku_iam_connect_aws_profile</code> <code>goku_iam_aws_roles</code> <code>goku_iam_role_access</code></span>Your AWS profiles, a read-only scan of an account's IAM, its roles and what one role can do. <a href="aws-iam-role-permissions.html">Role access</a>.</div>
       <div class="card"><strong>Journeys and links</strong><span class="tool-names"><code>goku_journeys_recent</code> <code>goku_console_url</code></span>Requests followed across services with the hop that failed, and console links.</div>
       <div class="card"><strong>AWS</strong><span class="tool-names"><code>aws_list_services</code> <code>aws_list_operations</code> <code>aws_call</code></span>The emulated services, their operations and whether Goku implements them, and any call.</div>
+      <div class="card"><strong>AWS Context</strong><span class="tool-names"><code>goku_context_list</code> <code>goku_context_search</code> <code>goku_context_traverse</code> <code>goku_context_ask</code> <code>goku_context_sql</code></span>Agent contexts built from your local tables, documents and business terms: search the graph by keyword or meaning, follow its relationships, ask a question and get an answer with citations, or run read-only SQL over its tables.</div>
+      <div class="card"><strong>Athena, Glue and the Data Catalog</strong><span class="tool-names"><code>goku_athena_query</code> <code>goku_glue_run_job</code> <code>goku_glue_job_logs</code> <code>goku_glue_lineage</code> <code>goku_catalog_search</code> <code>goku_data_quality_results</code> <code>goku_s3tables_put_rows</code></span>Run SQL on Athena and get the rows, start a Glue job and read its log, follow a table&rsquo;s lineage up and down, find catalog assets by keyword or meaning, read data quality results, and append rows to an S3 Tables Iceberg table.</div>
+      <div class="card"><strong>Graphs</strong><span class="tool-names"><code>goku_neptune_query</code> <code>goku_neptune_analytics_query</code></span>Gremlin, openCypher and SPARQL on a Neptune cluster, and openCypher with the graph algorithms on a Neptune Analytics graph.</div>
+      <div class="card"><strong>Runtime</strong><span class="tool-names"><code>goku_runtime</code> <code>goku_java_wake</code></span>How this Goku runs: the Rust backend, its memory and the calls it answered itself, and the Java backend behind it, which you can start ahead of the first call that needs it.</div>
     </div>
-    <p>Tool hints such as <code>readOnlyHint</code> and <code>destructiveHint</code> let clients that confirm destructive actions ask before <code>aws_call</code>, <code>goku_service_delete</code>, <code>goku_snapshot_restore</code>, <code>goku_snapshot_reset</code>, <code>goku_chaos_remove</code>, <code>goku_chaos_clear</code> and <code>goku_workspace_delete</code>.</p>
+    <p>Tool hints such as <code>readOnlyHint</code> and <code>destructiveHint</code> let clients that confirm destructive actions ask before <code>aws_call</code>, <code>goku_service_delete</code>, <code>goku_snapshot_restore</code>, <code>goku_snapshot_reset</code>, <code>goku_chaos_remove</code>, <code>goku_chaos_clear</code>, <code>goku_workspace_delete</code>, <code>goku_athena_query</code>, <code>goku_glue_run_job</code>, <code>goku_neptune_query</code> and <code>goku_neptune_analytics_query</code>.</p>
   </div>
   </section>
 
@@ -401,7 +405,7 @@ goku mcp config windsurf   <span class="cmt"># or claude-code, claude-desktop, c
     <h3>Is it safe to give an assistant full access?</h3>
     <p>The access is to your local sandbox only, and the endpoint refuses other websites. Save a snapshot first for an easy way back.</p>
     <h3>What can the assistant do in Goku?</h3>
-    <p>It gets 34 tools, from logs, snapshots, fault injection, workspaces and IAM to <code>aws_call</code> for any operation of the emulated AWS services.</p>
+    <p>It gets 50 tools: logs, snapshots, fault injection, workspaces and IAM; Athena SQL, Glue jobs, lineage and data quality; Neptune graph queries; AWS Context; and <code>aws_call</code> for any operation of the emulated AWS services.</p>
     <h3>Can I turn the MCP server off?</h3>
     <p>Yes. Run the Goku container with <code>GOKU_MCP=off</code> and <code>/mcp</code> answers <code>404</code>.</p>
   </div>
@@ -415,7 +419,7 @@ goku mcp config windsurf   <span class="cmt"># or claude-code, claude-desktop, c
       <a class="card" href="run-aws-locally.html"><strong>Run AWS locally without an account</strong>Install Goku, point the AWS CLI at localhost:4566 and create S3 buckets, DynamoDB tables, SQS queues and Lambda functions on your machine.</a>
       <a class="card" href="test-aws-lambda-locally.html"><strong>Test AWS Lambda locally</strong>Create, invoke and debug Lambda functions in real runtime containers, read their CloudWatch logs and stop on breakpoints in VS Code or JetBrains IDEs.</a>
       <a class="card" href="dynamodb-local.html"><strong>DynamoDB on your machine</strong>Tables, items, GSI queries, PartiQL, Streams and vector search on localhost, with your data kept between restarts.</a>
-      <a class="card" href="aws-glue-locally.html"><strong>Run AWS Glue jobs locally</strong>Glue 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</a>
+      <a class="card" href="aws-glue-locally.html"><strong>Run AWS Glue jobs locally</strong>Glue 6.1, 6.0 and 5.1 jobs and notebooks on real Spark with the awsglue libraries, a local Data Catalog and S3.</a>
       <a class="card" href="workspaces.html"><strong>Run only the AWS services you need</strong>Save the services you work with as workspaces and start, pause, stop or switch them together, so only what you use today takes memory.</a>
       <a class="card" href="aws-iam-role-permissions.html"><strong>See what an AWS IAM role can do</strong>Connect the IAM Lab with an AWS profile you already have and see a role's effective permissions, who can assume it and its risks, read-only.</a>
       <a class="card" href="install.html"><strong>Install Goku</strong>Every install option: the goku CLI on macOS, Linux and Windows, or a single Docker command.</a>

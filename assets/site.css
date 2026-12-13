@@ -45,8 +45,8 @@ code,pre,kbd{font-family:var(--mono)}
 
 /* ---------- shared type ---------- */
 .kicker,.label{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
-h1{font-family:var(--serif);font-weight:700;font-size:84px;line-height:.95;letter-spacing:-.035em;margin:0 0 28px}
-h1 em,h1 .grad{font-style:italic;color:var(--red)}
+h1,.display{font-family:var(--serif);font-weight:700;font-size:84px;line-height:.95;letter-spacing:-.035em;margin:0 0 28px}
+h1 em,h1 .grad,.display em{font-style:italic;color:var(--red)}
 h2{font-family:var(--serif);font-size:40px;line-height:1.05;letter-spacing:-.025em;margin:0 0 16px}
 h2.t{font-size:52px;line-height:1.02;margin:0}
 h3{font-family:var(--serif);font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:26px 0 8px}
@@ -79,6 +79,7 @@ section a.more{text-decoration:none}
 .lead-hero .wrap{display:grid;grid-template-columns:1.9fr 1fr;gap:64px;align-items:end}
 .lead-hero .wrap>*{min-width:0}
 .lead-hero .kicker{margin-bottom:22px}
+h1.kicker{font-family:inherit;line-height:inherit}
 .pitch{font-family:var(--serif);font-size:23px;line-height:1.4;max-width:34em;margin:0 0 28px}
 .fine{font-size:14.5px;color:var(--ink-2);margin:20px 0 0}
 .fine code{font-size:13.5px;background:var(--paper-2);padding:1px 5px}
@@ -324,7 +325,7 @@ footer .disclaimer{grid-column:1/-1;max-width:none;font-size:13px;border-top:1px
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
-  h1{font-size:76px}
+  h1,.display{font-size:76px}
   .lead-hero .wrap,.sec-head{grid-template-columns:1fr;gap:32px}
   .figs{grid-template-columns:repeat(2,1fr)}
   .fig:nth-child(2){border-right:0;margin-right:0}
@@ -371,7 +372,7 @@ footer .disclaimer{grid-column:1/-1;max-width:none;font-size:13px;border-top:1px
   .brand{font-size:28px}
   .dateline .wrap span:last-child{display:none}
   .lead-hero{padding:40px 0}
-  h1{font-size:54px}
+  h1,.display{font-size:54px}
   header.article,header.hero{padding:32px 0 36px}
   header.article h1,header.hero h1{font-size:42px}
   .lede,.tagline{font-size:19px}
