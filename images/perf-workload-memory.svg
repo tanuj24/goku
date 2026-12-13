@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="320" height="140" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="320" height="140" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
 <title id="t">Memory right after the workload</title>
 <desc id="d">Memory right after the workload (whole container, MiB · JVM running in both): Goku 4.3.0 1,069 MiB, Goku 5.0 525 MiB.</desc>
-<rect x="0.5" y="0.5" width="319" height="139" rx="12" fill="#101a2c" stroke="#1e2b40"/>
-<text x="16" y="26" font-size="13" font-weight="700" fill="#e6ecf5">Memory right after the workload</text>
-<text x="16" y="42" font-size="11" fill="#93a1b7">whole container, MiB · JVM running in both</text>
-<line x1="59.5" y1="52" x2="59.5" y2="106" stroke="#1e2b40" stroke-width="1"/>
-<text x="16" y="69" font-size="12" fill="#93a1b7">4.3.0</text>
-<path d="M60 56h141.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-141.8z" fill="#7c8aa5"/>
-<text x="213.8" y="69.5" font-size="13" font-weight="700" fill="#e6ecf5">1,069 MiB</text>
-<text x="16" y="97" font-size="12" fill="#e6ecf5" font-weight="600">5.0</text>
-<path d="M60 84h67.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-67.6z" fill="#14b8a6"/>
-<text x="139.6" y="97.5" font-size="13" font-weight="700" fill="#e6ecf5">525 MiB</text>
-<text x="16" y="127" font-size="11" fill="#93a1b7">51% lower · 81,836 requests sent</text>
+<rect x="0.5" y="0.5" width="319" height="139" fill="#f7f3ea" stroke="#cfc6b3"/>
+<text x="16" y="26" font-size="13" font-weight="700" fill="#16130f">Memory right after the workload</text>
+<text x="16" y="42" font-size="11" fill="#4a443b">whole container, MiB · JVM running in both</text>
+<line x1="59.5" y1="52" x2="59.5" y2="106" stroke="#16130f" stroke-width="1"/>
+<text x="16" y="69" font-size="12" fill="#4a443b">4.3.0</text>
+<rect x="60" y="56" width="145.8" height="18" fill="#16130f"/>
+<text x="213.8" y="69.5" font-size="13" font-weight="700" fill="#16130f">1,069 MiB</text>
+<text x="16" y="97" font-size="12" fill="#16130f" font-weight="600">5.0</text>
+<rect x="60" y="84" width="71.6" height="18" fill="#c4161c"/>
+<text x="139.6" y="97.5" font-size="13" font-weight="700" fill="#16130f">525 MiB</text>
+<text x="16" y="127" font-size="11" fill="#4a443b">51% lower · 81,836 requests sent</text>
 </svg>
