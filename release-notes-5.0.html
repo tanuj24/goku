@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#f7f3ea">
   <title>Goku 5.0 Release Notes — Rust Backend, AWS Context, Glue, Neptune</title>
   <meta name="description" content="Goku 5.0 release notes: the local AWS backend now runs in Rust and Java starts on demand. AWS Context, Glue Data Catalog features, Neptune, and measured results against 4.3.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/release-notes-5.0.html">
@@ -44,130 +44,32 @@
     "author": { "@type": "Person", "name": "Tanuj Soni" }
   }
   </script>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #101a2c;
-      --surface2: #0d1424;
-      --line: #1e2b40;
-      --ink: #e6ecf5;
-      --muted: #93a1b7;
-      --teal: #14b8a6;
-      --teal-deep: #0d9488;
-      --cyan: #4cc9f0;
-      --glow: rgba(20,184,166,0.13);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { color-scheme: dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 1.05rem; line-height: 1.7; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-    a { color: var(--cyan); }
-
-    nav { position: sticky; top: 0; z-index: 50; background: rgba(11,17,32,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    nav .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
-    .wordmark { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin-right: auto; }
-    .wordmark img { height: 32px; width: auto; display: block; }
-    .wordmark span { color: var(--teal); }
-    nav a.navlink { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 4px 2px; white-space: nowrap; }
-    nav a.navlink:hover { color: var(--ink); }
-    nav a.navlink.active { color: var(--teal); font-weight: 600; }
-    @media (max-width: 640px) { nav .wrap { gap: 16px; } .nav-wide { display: none; } }
-
-    header.hero { text-align: center; padding: 72px 0 44px; background: radial-gradient(900px 420px at 50% -80px, var(--glow), transparent 70%); }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 18px; }
-    .grad { background: linear-gradient(90deg, #14b8a6, #4cc9f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .tagline { font-size: 1.15rem; color: var(--muted); max-width: 740px; margin: 0 auto 26px; }
-    .tagline strong { color: var(--ink); }
-    .btn-primary, .btn-ghost { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; margin: 6px; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
-    .btn-primary { background: var(--teal); color: #04211c; }
-    .btn-primary:hover { background: var(--teal-deep); transform: translateY(-1px); }
-    .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; }
-    .btn-ghost:hover { border-color: var(--teal); }
-    .hero-note { font-size: 0.92rem; color: var(--muted); margin-top: 16px; }
-
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; max-width: 820px; margin: 40px auto 0; }
-    .stat b { display: block; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.01em; color: var(--teal); line-height: 1.2; }
-    .stat span { color: var(--muted); font-size: 0.88rem; }
-
-    section, section.wrap { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
-    .kicker { text-transform: uppercase; letter-spacing: .1em; font-size: 0.78rem; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
-    h2 { font-size: 1.6rem; letter-spacing: -0.01em; margin-bottom: 14px; }
-    h3 { font-size: 1.1rem; margin: 24px 0 6px; }
-    h3[id] { scroll-margin-top: 70px; }
-    p { color: var(--muted); margin-bottom: 12px; }
-    p strong, li strong { color: var(--ink); }
-    td code, p code, li code, .card code, .callout code { background: var(--surface2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 0.88em; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-    ul.list { list-style: none; margin: 8px 0 14px; }
-    ul.list li { color: var(--muted); padding-left: 20px; position: relative; margin-bottom: 8px; }
-    ul.list li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
-
-    .term { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 14px 0 20px; text-align: left; }
-    .term-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-    .dot.r { background: #ff5f57; }
-    .dot.y { background: #febc2e; }
-    .dot.g { background: #28c840; }
-    .term-title { color: var(--muted); font-size: 0.78rem; margin-left: 6px; }
-    .term .copy { margin-left: auto; background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 12px; font-size: 0.75rem; font-family: inherit; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
-    .term .copy:hover { color: var(--teal); border-color: var(--teal); }
-    .term .copy:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
-    .term pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .prompt { color: var(--teal); user-select: none; -webkit-user-select: none; }
-    @media (max-width: 640px) { .term pre.one { white-space: pre-wrap; overflow-wrap: anywhere; } }
-
-    .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; overflow-x: auto; margin: 18px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th { text-align: left; text-transform: uppercase; letter-spacing: .06em; font-size: 0.75rem; color: var(--muted); padding: 12px; border-bottom: 1px solid var(--line); }
-    td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
-    table.cmd-table td:first-child { white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-
-    .callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 10px; padding: 14px 16px; color: var(--muted); margin: 16px 0; }
-    .callout strong { color: var(--ink); }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: var(--muted); transition: border-color .15s ease, box-shadow .15s ease; }
-    .card:hover { border-color: var(--teal); box-shadow: 0 8px 30px rgba(20,184,166,0.08); }
-    .card .ic { color: var(--teal); margin-bottom: 10px; }
-    .card .ic svg { display: block; }
-    .card strong { color: var(--ink); display: block; margin-bottom: 6px; }
-
-    .os-block { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px 8px; margin: 16px 0; }
-    .os-block h3 { margin-top: 16px; }
-    .os-block p { font-size: 0.97rem; }
-
-    footer, footer.wrap { padding-top: 44px; padding-bottom: 64px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
-    footer .signoff { color: var(--ink); font-weight: 600; margin-bottom: 8px; }
-    footer p { margin-bottom: 8px; }
-    .footer-guides span { color: var(--ink); font-weight: 600; }
-    .disclaimer { font-size: 0.8rem; margin-top: 12px; }
-  
-    /* Release notes */
-    .toc { font-size: 0.92rem; }
-    em { color: var(--ink); font-style: italic; }
-    .perf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; color: var(--ink); margin: 14px 0 0; }
-    .perf-legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
-    .perf-legend .sw-old { background: #7c8aa5; }
-    .perf-legend .sw-new { background: var(--teal); margin-left: 10px; }
-    .perf-legend-note { color: var(--muted); font-size: 0.85rem; flex: 1 1 100%; }
-    .perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 18px; }
-    .perf-grid img { display: block; width: 100%; height: auto; }
-    .perf-method { font-size: 0.9rem; line-height: 1.6; }
-    table.num-table td:not(:first-child), table.num-table th:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-  <nav aria-label="Main">
-    <div class="wrap">
-      <a class="wordmark" href="index.html"><img src="assets/goku-logo-bar.svg" alt="" width="74" height="32">Goku<span>.</span></a>
-      <a class="navlink" href="index.html">Home</a>
-      <a class="navlink nav-wide active" href="release-notes-5.0.html" aria-current="page">What's new</a>
-      <a class="navlink nav-wide" href="index.html#guides">Guides</a>
-      <a class="navlink" href="install.html">Install</a>
-      <a class="navlink nav-wide" href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a>
-    </div>
-  </nav>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Goku home">Goku<i>.</i></a>
+    <input class="nav-t" type="checkbox" id="nav-t" aria-label="Show the menu">
+    <label class="nav-btn" for="nav-t">Menu</label>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Product</a>
+      <a class="on" href="releases.html">Releases</a>
+      <a href="index.html#guides">Guides</a>
+      <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a>
+      <a class="cta" href="install.html">Install</a>
+    </nav>
+  </div>
+</header>
+<div class="dateline">
+  <div class="wrap">
+    <span><a href="release-notes-5.0.html"><b>Goku 5.0</b> &middot; released 13 December 2026</a></span>
+    <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
+  </div>
+</div>
 
+  <main id="main">
   <header class="hero">
     <div class="wrap">
       <h1>Goku 5.0 <span class="grad">release notes</span></h1>
@@ -179,9 +81,10 @@
     </div>
   </header>
 
-  <section class="wrap" id="summary">
-    <div class="kicker">In short</div>
-    <h2>What 5.0 is</h2>
+  <section id="summary">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">In short</div>
+    <h2>What 5.0 is</h2></div>
     <p>Goku 5.0 moves the local AWS backend from Java to Rust. A Rust server now owns port <code>4566</code> and answers most services itself. The Java backend is still in the image and starts only when a request needs a service or an operation that has not moved yet. The console server is Rust too, so the image has no Node.js and no nginx any more.</p>
     <p><strong>Nothing changes in how you use it:</strong> same ports, same endpoints, same <code>docker run</code> command, same data folder. Your AWS CLI, SDKs and Terraform need no change.</p>
     <ul class="list">
@@ -191,14 +94,16 @@
       <li><strong>A Goku 4.3 data folder upgrades in place.</strong> Read <a href="#before-you-update">Before you update</a> first: the S3 part of the upgrade cannot be undone.</li>
     </ul>
     <p class="toc">On this page: <a href="#before-you-update">Before you update</a> · <a href="#update">How to update</a> · <a href="#performance">Performance</a> · <a href="#new">New</a> · <a href="#changed">Changed</a> · <a href="#settings">Settings</a> · <a href="#data">Your data</a> · <a href="#fixed">Fixed</a> · <a href="#limits">Not in this release</a></p>
+  </div>
   </section>
 
-  <section class="wrap" id="before-you-update">
-    <div class="kicker">Read this first</div>
-    <h2>Before you update</h2>
+  <section id="before-you-update">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Read this first</div>
+    <h2>Before you update</h2></div>
     <div class="callout"><strong>Copy your data folder first</strong> (<code>~/.goku/data</code> with the goku CLI, <code>%LOCALAPPDATA%\Goku\data</code> on Windows), or export an environment snapshot. The first start of 5.0 moves the S3 object data into a per-account layout, and Goku 4.3 does not read that layout: going back to 4.3 on the same folder finds no object data.</div>
     <div class="term">
-      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+      <div class="term-bar"><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
       <pre><span class="prompt">$ </span><code>goku stop
 cp -a ~/.goku/data ~/.goku/data-4.3-backup</code></pre>
     </div>
@@ -208,14 +113,16 @@ cp -a ~/.goku/data ~/.goku/data-4.3-backup</code></pre>
       <li><strong>Anything that ran <code>node</code> or <code>nginx</code> inside the Goku container</strong> (a custom health check, a script with <code>docker exec</code>) no longer finds them.</li>
       <li><strong>A script that counts the services in the health answer</strong> sees fewer of them until Java runs. See <a href="#java-on-demand">Java starts on demand</a>.</li>
     </ul>
+  </div>
   </section>
 
-  <section class="wrap" id="update">
-    <div class="kicker">Three ways</div>
-    <h2>How to update</h2>
+  <section id="update">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Three ways</div>
+    <h2>How to update</h2></div>
     <h3>With the goku CLI</h3>
     <div class="term">
-      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+      <div class="term-bar"><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
       <pre><span class="prompt">$ </span><code>goku update --cli
 goku update</code></pre>
     </div>
@@ -226,11 +133,13 @@ goku update</code></pre>
     <p>Remove the container and run the same <a href="install.html#docker"><code>docker run</code> command</a> with the new image. The console is still on port 80 of the container (<code>-p 8080:80</code>) and the AWS endpoint on <code>4566</code>. A container that ran without a data mount keeps its state in a Docker volume, and 5.0 started the same way reads it from there; tested from 4.3.0.</p>
     <p>In each of these tests the stored data was compared by content before and after the update and again after a restart of 5.0: S3 object bytes, DynamoDB items, SQS messages, Kinesis records, secrets, parameters, KMS ciphertexts, Athena tables, ElastiCache keys, Timestream records and S3 Tables rows. Nothing was lost. The update paths to 5.0 were verified on Docker Desktop, OrbStack and Kiri.</p>
     <p><strong>Your subscriptions come along.</strong> The services you subscribed to stay subscribed, and an installation that comes from a version without service subscriptions starts every service that holds data. A service you unsubscribe afterwards stays unsubscribed.</p>
+  </div>
   </section>
 
-  <section class="wrap" id="performance">
-    <div class="kicker">Measured · 4.3.0 against 5.0</div>
-    <h2>Performance</h2>
+  <section id="performance">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Measured · 4.3.0 against 5.0</div>
+    <h2>Performance</h2></div>
     <p>An idle Goku 5.0, or one used only through services that run in Rust, runs without a JVM. That is where most of the difference comes from. Writes to S3 and CloudWatch Logs gain the most; reads that were already under a millisecond stay there.</p>
     <p class="perf-legend" aria-hidden="true"><span class="sw sw-old"></span>Goku 4.3.0 <span class="sw sw-new"></span>Goku 5.0 <span class="perf-legend-note">Each panel has its own scale; the two memory panels share one. Lower is better in every panel.</span></p>
     <h3>Memory, start and size</h3>
@@ -308,11 +217,13 @@ goku update</code></pre>
     <h3 id="method">How this was measured</h3>
     <p class="perf-method"><strong>Method.</strong> The 5.0 release candidate and the published 4.3.0 image, one after the other on the same machine (a local container VM, arm64), each container with 2 CPUs, a 4 GB memory limit, the image's default settings and a fresh data folder; 3 runs, and each figure is the median unless noted (idle memory at 10 minutes and memory after the workload are one reading each). Memory is the whole container as its cgroup counts it. For latency, a client on the host sent every operation 900 times per run on one keep-alive connection (1 MB objects 120 times, Step Functions 600, Lambda 300), after a warm-up pass. The test workload is 81,836 requests to S3, DynamoDB, SQS, SNS, Kinesis, IAM, STS, CloudWatch Logs, Secrets Manager, Glue, Step Functions and Lambda. Image size is every layer decompressed and counted.</p>
     <p class="perf-method"><strong>What these figures are not.</strong> They compare the two images on one machine with small fixtures (100 objects, 20 items, one queue). They say nothing about large data sets, long runs or the engine-backed services (RDS, EKS, EMR and the like), and they are not server capacity. The workload on 4.3.0 could not use Athena with the current SDK and on 5.0 it could, so 5.0's workload memory and CPU figures include the query service's work and 4.3.0's do not.</p>
+  </div>
   </section>
 
-  <section class="wrap" id="new">
-    <div class="kicker">Added</div>
-    <h2>New in 5.0</h2>
+  <section id="new">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Added</div>
+    <h2>New in 5.0</h2></div>
 
     <h3 id="aws-context">AWS Context</h3>
     <p>Build an <em>agent context</em> from your local data and let AI agents answer questions with it, without an AWS account. All 52 operations of the SDK model answer (25 with a documented gap).</p>
@@ -369,11 +280,13 @@ goku update</code></pre>
       <li><strong><code>goku update</code>, <code>goku start</code> and <code>goku data migrate</code> copy an old container's state reliably on every container runtime.</strong> The state is written as an archive into a file on your machine (in <code>~/.goku/tmp</code>), uploaded into a helper container that is running and idle, and put in place there: no docker command waits for another. A step that stops moving for 5 minutes is ended and reported, and the helper, its scratch volume and the file are always removed.</li>
       <li><strong>Built for Linux, macOS and Windows, on amd64 and arm64.</strong></li>
     </ul>
+  </div>
   </section>
 
-  <section class="wrap" id="changed">
-    <div class="kicker">Changed</div>
-    <h2>What changed</h2>
+  <section id="changed">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Changed</div>
+    <h2>What changed</h2></div>
 
     <h3 id="rust-backend">The backend runs in Rust</h3>
     <p>A Rust server (<code>goku-server</code>) owns port <code>4566</code>. It answers the services that have moved and forwards every other request, byte for byte, to the Java backend, which it starts itself.</p>
@@ -410,7 +323,7 @@ goku update</code></pre>
     <p>Also read: <code>GOKU_JAVA_OPTS</code> (the JVM's flags, as before) and <code>GOKU_JAVA_START_TIMEOUT</code> (seconds a request waits for the Java backend, default 120; after that it gets <code>503</code> with <code>Retry-After</code>).</p>
     <p><strong>Turning a service back to Java.</strong> Name the service with a <code>-</code> in front of its key; every other service stays as the default has it:</p>
     <div class="term">
-      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
+      <div class="term-bar"><span class="term-title">terminal</span><button class="copy" type="button">Copy</button></div>
       <pre><span class="prompt">$ </span><code>docker run ... -e GOKU_RUST_SERVICES=-athena tanujsoni027/goku:5.0.0
 curl -s http://localhost:4566/_goku/front</code></pre>
     </div>
@@ -429,11 +342,13 @@ curl -s http://localhost:4566/_goku/front</code></pre>
       <li><strong>More is kept per account:</strong> Lambda code and layers, Firehose buffers, EKS and ECS engines, snapshot files, DynamoDB streams and transaction tokens, MSK brokers and Neptune engines no longer share by name across accounts.</li>
       <li><strong>Coming from 4.0 or 4.1:</strong> STS <code>GetCallerIdentity</code> signed with an IAM user's access key answers that user's ARN (those versions answered the root ARN; 4.2 and later already answer the user).</li>
     </ul>
+  </div>
   </section>
 
-  <section class="wrap" id="data">
-    <div class="kicker">Upgrading</div>
-    <h2>Your data</h2>
+  <section id="data">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Upgrading</div>
+    <h2>Your data</h2></div>
     <ul class="list">
       <li><strong>A 4.3 data folder (or <code>goku-data</code> volume) is used as it is.</strong> Nothing is exported or imported.</li>
       <li><strong>S3 object data moves once, at the first start</strong>, before Goku serves a request: a bucket name only one account holds moves as a whole; for a name several accounts hold, each file goes to the account whose object record describes it. What cannot be given to an account is kept under <code>&lt;data&gt;/s3/.unassigned/</code> and listed in Goku's log. A start after an interrupted move continues it.</li>
@@ -444,11 +359,13 @@ curl -s http://localhost:4566/_goku/front</code></pre>
     </ul>
     <h3 id="going-back">Going back to 4.3</h3>
     <p>Not supported on a data folder that 5.0 has started on: the S3 object data is no longer where 4.3 looks for it. In testing, 4.3.0 started on such a folder and every other service read its data, but reading an S3 object failed, and Athena queries and results, which read S3, failed with it. Restore the copy you made before the update and start 4.3 on it.</p>
+  </div>
   </section>
 
-  <section class="wrap" id="fixed">
-    <div class="kicker">Fixed</div>
-    <h2>Fixes</h2>
+  <section id="fixed">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Fixed</div>
+    <h2>Fixes</h2></div>
     <ul class="list">
       <li><strong>Neptune graphs with decimal or very large integer values are saved again.</strong> The periodic save of a cluster's property graph failed on such values, so the graph lived only in its engine container; it now saves and reloads every Gremlin value type, and a failed save writes a warning and a cluster event.</li>
       <li><strong>A Neptune property graph survives its engine stopping underneath Goku.</strong> When the engine's container exited, or Docker or its machine restarted, the engine came back empty. The graph of every running engine is now saved to the data folder every 60 seconds when it changed (<code>GOKU_SERVICES_NEPTUNE_GRAPH_CHECKPOINT_SECONDS</code>), and an engine that was started again or replaced gets the newest copy back: the checkpoint or the latest automated snapshot. A <code>recovery</code> event of the cluster names the file and its age.</li>
@@ -476,11 +393,13 @@ curl -s http://localhost:4566/_goku/front</code></pre>
       <li><strong><code>CloudTrail GetEventDataStore</code> no longer rewrites its files on every read.</strong></li>
       <li><strong>CodeBuild's runtime cache volume carries the installation's labels</strong> (<code>goku.instance</code>, <code>goku.service=codebuild</code>), so <code>docker volume ls --filter label=goku.service=codebuild</code> finds it.</li>
     </ul>
+  </div>
   </section>
 
-  <section class="wrap" id="limits">
-    <div class="kicker">Known limits</div>
-    <h2>Not in this release</h2>
+  <section id="limits">
+  <div class="wrap">
+    <div class="sec-side"><div class="kicker">Known limits</div>
+    <h2>Not in this release</h2></div>
     <ul class="list">
       <li><strong>Some services still need Java.</strong> Requests the Rust server does not support yet go to the Java backend, which starts for them; <code>GOKU_JAVA=off</code> answers those with an error instead. Among the larger parts still in Java: Lambda (function management and, by default, every invocation), Step Functions executions, EMR clusters beyond a single node, multi-node engine topologies of the database services, EC2 networking and EBS combinations, and the Redshift Serverless control plane.</li>
       <li><strong>Redshift Data API on metered workgroups</strong> runs in Java.</li>
@@ -488,15 +407,33 @@ curl -s http://localhost:4566/_goku/front</code></pre>
       <li><strong>Athena</strong> runs SQL on DuckDB and translates no Trino-only syntax; <code>SHOW</code>, <code>DESCRIBE</code>, <code>EXPLAIN</code>, Hive DDL and Iceberg DML fail with <code>NOT_SUPPORTED</code>.</li>
       <li><strong>Deferred to a later release:</strong> the AWS operations of botocore 1.44.21 outside data engineering, AI and stream processing (for example EC2 virtual edge networks, IAM workload identity, RDS Aurora branching, Lambda Web Functions, Bedrock projects), Glue job upgrade analysis, S3 Tables table migration, MSK topic reassignment, OpenSearch cross-Region replication, CloudTrail Data <code>PutAuditEvents</code>, and the rest of Account Management, Resource Groups, Service Quotas, Application Auto Scaling and Cognito identity pools beyond the operations listed above.</li>
     </ul>
-    <p>Earlier releases are on the <a href="index.html#whats-new-4-3">home page</a>.</p>
+    <p>Earlier releases are on the <a href="releases.html#v4-3">releases page</a>.</p>
+  </div>
   </section>
 
-  <footer class="wrap">
-    <p class="signoff">See your cloud, before you ship your cloud.</p>
-    <p><a href="index.html">Home</a> · <a href="install.html">Install</a> · <a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a> · <a href="https://github.com/tanuj24/goku/issues">Support</a></p>
-    <p class="footer-guides"><span>Guides:</span> <a href="run-aws-locally.html">Run AWS locally</a> · <a href="test-aws-lambda-locally.html">Test Lambda locally</a> · <a href="dynamodb-local.html">DynamoDB local</a> · <a href="aws-glue-locally.html">AWS Glue locally</a> · <a href="mcp.html">AI assistants (MCP)</a> · <a href="workspaces.html">Workspaces</a> · <a href="aws-iam-role-permissions.html">IAM role permissions</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">Goku<i>.</i></a>
+      <p>A free local AWS emulator with a web console. Formerly Mimir. I build it for people who would rather test on their own machine.</p>
+      <p>See your cloud, before you ship your cloud.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="install.html">Install</a></li><li><a href="releases.html">Releases</a></li><li><a href="release-notes-5.0.html">5.0 release notes</a></li><li><a href="https://hub.docker.com/r/tanujsoni027/goku">Docker Hub</a></li><li><a href="https://github.com/tanuj24/goku/issues">Support</a></li></ul>
+    </div>
+    <div>
+      <h4>Guides</h4>
+      <ul><li><a href="run-aws-locally.html">Run AWS locally</a></li><li><a href="test-aws-lambda-locally.html">Test Lambda locally</a></li><li><a href="aws-glue-locally.html">AWS Glue locally</a></li><li><a href="dynamodb-local.html">DynamoDB local</a></li></ul>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul><li><a href="mcp.html">AI assistants (MCP)</a></li><li><a href="workspaces.html">Workspaces</a></li><li><a href="aws-iam-role-permissions.html">IAM role permissions</a></li></ul>
+    </div>
     <p class="disclaimer">Goku is an independent project, not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS and AWS service names are trademarks of Amazon.com, Inc.</p>
-  </footer>
+  </div>
+</footer>
 
   <script>
     document.querySelectorAll('.term .copy').forEach(function (btn) {
