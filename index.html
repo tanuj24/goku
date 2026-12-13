@@ -445,7 +445,7 @@
       <ul>
         <li><strong>Copy your data folder first</strong> (<code>goku stop</code>, then <code>cp -a ~/.goku/data ~/.goku/data-4.3-backup</code>). A Goku 4.3 data folder upgrades in place and every resource arrives, but the first start of 5.0 moves the S3 object data into a per-account layout that 4.3 does not read. Going back to 4.3 on the same folder is not supported.</li>
         <li><strong>On Goku 4.2 or earlier, run <code>goku update --cli</code> first</strong>, then <code>goku update</code>, or use <strong>Update now</strong> in the console. <code>goku update</code> with the CLI of those versions loses the code of Lambda functions uploaded as a ZipFile: the functions remain, their code does not.</li>
-        <li><strong>On Goku 4.3:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Both were tested with the stored data compared by content before and after, with nothing lost. The update paths to 5.0 were verified on Docker Desktop and Kiri.</li>
+        <li><strong>On Goku 4.3:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Both were tested with the stored data compared by content before and after, with nothing lost. The update paths to 5.0 were verified on Docker Desktop, OrbStack and Kiri.</li>
         <li><strong>Your subscriptions come along.</strong> Subscribed services stay subscribed, and an installation that comes from a version without service subscriptions starts every service that holds data.</li>
         <li><strong>Scripts that ran <code>node</code> or <code>nginx</code> inside the Goku container</strong> no longer find them, and the health endpoint lists fewer services until Java runs.</li>
       </ul>

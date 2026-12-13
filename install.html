@@ -313,7 +313,7 @@ docker run -d --name goku `
       <div class="card">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v10"/></svg></div>
         <strong>Docker</strong>
-        Docker Desktop on macOS and Windows; Docker Engine or Docker Desktop on Linux. From Goku 5.0, OrbStack and Kiri work too; the update to 5.0 was verified on Docker Desktop and Kiri. Lambda, EC2, ECS, RDS, Glue and friends run as sibling containers, so Goku needs access to the Docker socket.
+        Docker Desktop on macOS and Windows; Docker Engine or Docker Desktop on Linux. From Goku 5.0, OrbStack and Kiri work too; the update to 5.0 was verified on Docker Desktop, OrbStack and Kiri. Lambda, EC2, ECS, RDS, Glue and friends run as sibling containers, so Goku needs access to the Docker socket.
       </div>
       <div class="card">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
@@ -357,7 +357,7 @@ goku update</code></pre>
       <li><strong>On Goku 4.3,</strong> <code>goku update</code> works with the CLI you have (0.7.0); <code>goku update --cli</code> adds the 5.0 wording to <code>goku status</code> and a <code>goku start</code> and <code>goku update</code> that keep waiting while Goku makes progress.</li>
       <li><strong>Or use Update now in the console.</strong> It creates the container again with the same configuration and rolls back if the new one does not come up healthy. From a 4.2.3 console the Lambda ZIP code comes along.</li>
       <li><strong>With plain Docker,</strong> remove the container and run the same <a href="#docker"><code>docker run</code> command</a> with the new image.</li>
-      <li><strong>Your subscriptions come along,</strong> and a Goku that keeps its state in a Docker volume updates the same way. The update paths to 5.0 were verified on Docker Desktop and Kiri.</li>
+      <li><strong>Your subscriptions come along,</strong> and a Goku that keeps its state in a Docker volume updates the same way. The update paths to 5.0 were verified on Docker Desktop, OrbStack and Kiri.</li>
     </ul>
   </section>
 
