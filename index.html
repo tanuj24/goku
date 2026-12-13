@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ea">
   <title>Goku — Free Local AWS Emulator with a Web Console</title>
-  <meta name="description" content="Goku (formerly Mimir) runs AWS locally: 90+ AWS-compatible services such as S3, Lambda, DynamoDB and RDS, plus a web console for 72 services. Free, no account.">
+  <meta name="description" content="Goku (formerly Mimir) runs AWS locally: 90+ AWS-compatible services such as S3, Lambda, DynamoDB and RDS, plus a web console for 70+ services. Free, no account.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Goku">
   <meta property="og:title" content="Goku (formerly Mimir) — Your Local AWS Cloud">
-  <meta property="og:description" content="Free local AWS cloud emulator: 90+ AWS-compatible services, a 72-service web console, real Postgres/Redis/Kubernetes engines and automatic persistence. No AWS account, no bill.">
+  <meta property="og:description" content="Free local AWS cloud emulator: 90+ AWS-compatible services, a web console for 70+ services, real Postgres/Redis/Kubernetes engines and automatic persistence. No AWS account, no bill.">
   <meta property="og:url" content="https://tanuj24.github.io/goku/">
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Goku (formerly Mimir) — Your Local AWS Cloud">
-  <meta name="twitter:description" content="Free local AWS cloud emulator: 90+ AWS-compatible services, a 72-service web console, real Postgres/Redis/Kubernetes engines and automatic persistence. No AWS account, no bill.">
+  <meta name="twitter:description" content="Free local AWS cloud emulator: 90+ AWS-compatible services, a web console for 70+ services, real Postgres/Redis/Kubernetes engines and automatic persistence. No AWS account, no bill.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
@@ -31,7 +31,7 @@
     "alternateName": "Mimir",
     "operatingSystem": "macOS, Linux, Windows",
     "applicationCategory": "DeveloperApplication",
-    "description": "Goku (formerly Mimir) is a local AWS cloud emulator in one Docker image: 90+ AWS-compatible services including S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway and Glue, with a web console covering 72 services. Free to use.",
+    "description": "Goku (formerly Mimir) is a local AWS cloud emulator in one Docker image: 90+ AWS-compatible services including S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway and Glue, with a web console covering 70+ services. Free to use.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "softwareVersion": "5.0.0",
     "datePublished": "2026-09-27",
@@ -58,7 +58,7 @@
       "AWS Context: agent contexts built from local data, which AI agents search and query over MCP",
       "Glue Data Catalog business context, lineage, discovery, data quality monitoring, Iceberg REST endpoint and system tables",
       "Amazon Neptune with Gremlin, openCypher and SPARQL, and Neptune Analytics",
-      "Web console for 72 services on http://localhost:8080",
+      "Web console for 70+ services on http://localhost:8080",
       "Real engines: PostgreSQL, MySQL and MariaDB for RDS, Redis and Valkey for ElastiCache, k3s for EKS",
       "Lambda in real runtime containers for every runtime AWS Lambda supports today",
       "Lambda step-through debugging from VS Code, IntelliJ, PyCharm and GoLand",
@@ -173,7 +173,7 @@
       <h2>Goku in four numbers</h2>
       <ul class="facts">
         <li><strong>90+</strong><span>AWS-compatible services</span></li>
-        <li><strong>72</strong><span>services in the web console</span></li>
+        <li><strong>70+</strong><span>services in the web console</span></li>
         <li><strong>18 MiB</strong><span>held by an idle Goku 5.0</span></li>
         <li><strong>$0.00</strong><span>everything is free</span></li>
       </ul>
@@ -268,8 +268,8 @@
     <div class="cols three-up">
       <article class="col">
         <span class="no">The console</span>
-        <h3>72 service consoles in one image.</h3>
-        <p>The bundled web console on <code>localhost:8080</code> covers 72 services. Every service page has a one-click &ldquo;Load sample data&rdquo; button, so you can explore a populated cloud in under a minute.</p>
+        <h3>70+ service consoles in one image.</h3>
+        <p>The bundled web console on <code>localhost:8080</code> covers 70+ services. Every service page has a one-click &ldquo;Load sample data&rdquo; button, so you can explore a populated cloud in under a minute.</p>
         <p><a class="more" href="#service-explorer">See the console</a></p>
       </article>
       <article class="col">
@@ -349,7 +349,7 @@
         <p class="label">The console</p>
         <h2 class="t">Open it and look inside.</h2>
       </div>
-      <p class="lead">The bundled web console covers 72 services. These are pages of Goku 5.0: AWS Context, the Glue Data Catalog, Neptune and the Resource Center.</p>
+      <p class="lead">The bundled web console covers 70+ services. These are pages of Goku 5.0: AWS Context, the Glue Data Catalog, Neptune and the Resource Center.</p>
     </div>
     <figure class="plate">
       <picture><source type="image/webp" srcset="screenshots/goku-console-home-aws-services.webp"><img src="screenshots/goku-console-home-aws-services.png" width="1440" height="900" alt="Goku web console home with local AWS services: S3, DynamoDB, Lambda, SQS, SNS, CloudWatch, EC2, ECS, EKS, Glue and more" loading="lazy" decoding="async"></picture>
@@ -402,7 +402,7 @@
         <p class="label">A tour</p>
         <h2 class="t">Pick a service, see its console.</h2>
       </div>
-      <p class="lead">27 of the 72 service consoles, grouped the way AWS groups them, plus Goku's own tools. Click any one to see its page.</p>
+      <p class="lead">27 of the 70+ service consoles, grouped the way AWS groups them, plus Goku's own tools. Click any one to see its page.</p>
     </div>
     <div class="explorer">
       <div class="svc-nav" aria-label="Console services by category">
