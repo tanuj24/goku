@@ -190,38 +190,38 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label">Release 5.0</p>
-        <h2 class="t">What's new in 5.0</h2>
+        <p class="label">Release 5.1</p>
+        <h2 class="t">What's new in 5.1</h2>
       </div>
-      <p class="lead">I moved the backend from Java to Rust. Same ports, same endpoints, same data folder: your AWS CLI, SDKs and Terraform need no change.</p>
+      <p class="lead">After 5.0, many of you asked for more services in Rust. 5.1 moves the ones an everyday serverless application uses. Same ports, same endpoints, same data folder.</p>
     </div>
     <div class="cols four">
       <article class="col">
         <span class="no">No. 1</span>
-        <h3>A Rust backend. Java only on demand.</h3>
-        <p>A Rust server owns port <code>4566</code> and answers S3, Glue, IAM, Athena and ECS itself, and since 5.1 also the everyday calls of Lambda, DynamoDB, SQS, SNS, EventBridge, Step Functions and Kinesis. Java starts only when a request needs something that has not moved yet.</p>
+        <h3>Serverless without Java.</h3>
+        <p>Everyday calls of Lambda, DynamoDB, Step Functions, AppSync, Secrets Manager, Parameter Store, KMS and CloudWatch metrics are answered in Rust. Java starts only for what has not moved yet.</p>
         <p><a class="more" href="releases.html#v5-1">What moved in 5.1</a></p>
       </article>
       <article class="col">
         <span class="no">No. 2</span>
-        <h3>AWS Context for AI agents.</h3>
-        <p>Build an agent context from your local data: Glue tables, Bedrock knowledge bases, business terms and Cedar policies. Claude Code, Cursor and other agents search and query it over MCP.</p>
-        <p><a class="more" href="release-notes-5.0.html#aws-context">How AWS Context works</a></p>
+        <h3>Messaging and streams, complete.</h3>
+        <p>Every operation of SQS, SNS, EventBridge, EventBridge Scheduler and Kinesis Data Streams runs in Rust, and so do DynamoDB Streams with their Lambda triggers.</p>
+        <p><a class="more" href="releases.html#v5-1">Messaging in 5.1</a></p>
       </article>
       <article class="col">
         <span class="no">No. 3</span>
-        <h3>A much larger Glue Data Catalog.</h3>
-        <p>Lineage that Glue 6.1 jobs and EMR runs send by themselves, data quality monitoring, discovery across S3, DynamoDB, RDS and MSK, business context, and an Iceberg REST endpoint.</p>
-        <p><a class="more" href="release-notes-5.0.html#glue">What Glue gained</a></p>
+        <h3>Neptune graphs you can read.</h3>
+        <p>Query results draw as a graph with names instead of ids and a colour per node type. Click a node or a relationship to see its properties.</p>
+        <p><a class="more" href="releases.html#v5-1">Graphs in 5.1</a></p>
       </article>
       <article class="col">
         <span class="no">No. 4</span>
-        <h3>Neptune and Neptune Analytics.</h3>
-        <p>The whole Amazon Neptune data API on the cluster endpoint: Gremlin, openCypher and SPARQL 1.1. Neptune Analytics is a new service with all 34 operations, graph algorithms and vector search.</p>
-        <p><a class="more" href="release-notes-5.0.html#neptune">Graphs in 5.0</a></p>
+        <h3>Init scripts run again.</h3>
+        <p>5.0 skipped the scripts in <code>start.d</code> and <code>ready.d</code>. 5.1 runs them, <code>/_goku/ready</code> waits for them, and a script that fails stops Goku with an error.</p>
+        <p><a class="more" href="releases.html#v5-1">Every fix in 5.1</a></p>
       </article>
     </div>
-    <p class="also"><b>Also in 5.0:</b> S3 Metadata tables that are really populated, Athena that writes (<code>CREATE TABLE AS</code>, <code>INSERT INTO</code>, <code>UNLOAD</code> and views), and OrbStack and Kiri as container runtimes. <a href="release-notes-5.0.html">Goku 5.0 release notes</a> &middot; <a href="releases.html">every release</a></p>
+    <p class="also"><b>New since 5.0:</b> the <a href="release-notes-5.0.html">Rust backend</a>, <a href="release-notes-5.0.html#aws-context">AWS Context</a> for AI agents, a much larger <a href="release-notes-5.0.html#glue">Glue Data Catalog</a>, <a href="release-notes-5.0.html#neptune">Neptune Analytics</a>, and OrbStack and Kiri as container runtimes. <a href="releases.html">Every release</a></p>
   </div>
 </section>
 
