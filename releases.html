@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ea">
   <title>Goku Releases — Release History of the Local AWS Emulator</title>
-  <meta name="description" content="Every Goku release, newest first: 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0. What each release of the free local AWS emulator added.">
+  <meta name="description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0. What each release of the free local AWS emulator added.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/releases.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Goku">
   <meta property="og:title" content="Goku Releases — Release History">
-  <meta property="og:description" content="Every Goku release, newest first: 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
+  <meta property="og:description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
   <meta property="og:url" content="https://tanuj24.github.io/goku/releases.html">
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Goku Releases — Release History">
-  <meta name="twitter:description" content="Every Goku release, newest first: 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
+  <meta name="twitter:description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
@@ -53,7 +53,7 @@
 </header>
 <div class="dateline">
   <div class="wrap">
-    <span><a href="release-notes-5.0.html"><b>Goku 5.0</b> &middot; released 13 December 2026</a></span>
+    <span><a href="releases.html#v5-1"><b>Goku 5.1</b> &middot; released 22 December 2026</a></span>
     <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
   </div>
 </div>
@@ -68,9 +68,10 @@
       </nav>
       <div class="kicker">Release history</div>
       <h1>Every Goku release, <span class="grad">newest first</span></h1>
-      <p class="lede">What each release of Goku added and changed, from the rename in 4.0 to the Rust backend in 5.0. The newest is <strong>Goku 5.0.0</strong>, with goku CLI 0.8.0.</p>
-      <p class="meta">Updated 13 December 2026 · Free, no AWS account · <a href="release-notes-5.0.html">Full Goku 5.0 release notes</a> · <a href="install.html#update-5">How to update</a></p>
+      <p class="lede">What each release of Goku added and changed, from the rename in 4.0 to the serverless services in Rust in 5.1. The newest is <strong>Goku 5.1.0</strong>, with goku CLI 0.8.0.</p>
+      <p class="meta">Updated 22 December 2026 · Free, no AWS account · <a href="release-notes-5.0.html">Full Goku 5.0 release notes</a> · <a href="install.html#update-5">How to update</a></p>
       <div class="rel-index" aria-label="Releases on this page">
+        <a href="#v5-1"><b>5.1</b><span>22 December 2026<br>Serverless in Rust</span></a>
         <a href="#v5-0"><b>5.0</b><span>13 December 2026<br>Rust backend, AWS Context</span></a>
         <a href="#v4-3"><b>4.3</b><span>12 October 2026<br>Twelve new services</span></a>
         <a href="#v4-2"><b>4.2</b><span>30 September 2026<br>Workspaces, role access</span></a>
@@ -79,6 +80,66 @@
       </div>
     </div>
   </header>
+
+  <section id="v5-1">
+  <div class="wrap">
+    <div class="sec-side"><span class="kicker">5.1.0 · 22 December 2026</span>
+    <h2>Goku 5.1</h2></div>
+    <p class="section-lede">After 5.0, many of you asked for more services in Rust. Goku 5.1 moves the ones an everyday serverless application uses: <strong>Lambda, DynamoDB, SQS, SNS, EventBridge, Step Functions, Kinesis, Secrets Manager, Parameter Store, KMS, CloudWatch metrics and alarms, AppSync, AppConfig and Timestream</strong>. Their everyday calls no longer start Java. Same ports, same endpoints, same data folder.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Serverless without Java</h3>
+        <p>Functions run from SQS queues, Kinesis streams, DynamoDB tables, SNS topics, EventBridge rules, schedules, S3 uploads, log subscriptions and alarms while the Java backend sleeps. Step Functions runs all 37 operations in Rust, with JSONPath and JSONata, Map, Parallel and redrive.</p>
+      </div>
+      <div class="card">
+        <h3>Messaging and streams, complete</h3>
+        <p>Every operation of SQS (23), SNS (42), EventBridge (57), EventBridge Scheduler (12) and Kinesis Data Streams (57) is answered in Rust: FIFO, dead-letter queues, filter policies, archives and replays, consumers, stream queues and channels. An SQS send takes about 0.2 ms however many messages wait in the queue.</p>
+      </div>
+      <div class="card">
+        <h3>DynamoDB with its streams</h3>
+        <p>Tables, items, transactions, <code>Query</code> and <code>Scan</code>, secondary indexes, PartiQL, time to live, DynamoDB Streams and Lambda triggers on tables. Backups, exports, global tables and vector search still run on the Java backend.</p>
+      </div>
+      <div class="card">
+        <h3>Secrets, parameters, keys and alarms</h3>
+        <p>All 23 Secrets Manager operations, 45 KMS operations, the everyday Parameter Store operations, and CloudWatch metrics, dashboards and alarms with their SNS and Lambda actions.</p>
+      </div>
+      <div class="card">
+        <h3>Timestream and AppConfig, only Rust</h3>
+        <p>Both are fully in Rust and their Java code is gone from the image. Timestream answers its first call in about 10 ms, where 5.0 first started Java, about 2.4 s.</p>
+      </div>
+      <div class="card">
+        <h3>Readable Neptune graphs</h3>
+        <p>Query results in Neptune and Neptune Analytics draw as a graph with names instead of ids and a colour per node type. Click a node or a relationship to see its properties, double-click a node to load its neighbours, and drag, zoom and filter by type.</p>
+      </div>
+    </div>
+
+    <div class="devtools">
+      <h3>More in 5.1</h3>
+      <ul>
+        <li><strong>Init scripts run again:</strong> in 5.0, scripts in <code>/etc/goku/init/start.d</code> and <code>ready.d</code> did not run. Now they do, <code>/_goku/ready</code> waits for them, and a script that fails stops Goku with an error.</li>
+        <li><strong>The console no longer wakes Java</strong> when you open it, and subscribing to a service that runs in Rust takes about 1 ms.</li>
+        <li><strong>DynamoDB fixes:</strong> a transaction whose update expression fails changes nothing, and stream readers no longer stop or skip records on long streams.</li>
+        <li><strong>SNS fix:</strong> <code>Publish</code> with the JSON protocol, which current SDKs use, keeps <code>MessageGroupId</code> and <code>MessageDeduplicationId</code>.</li>
+        <li><strong>Kinesis fixes:</strong> the two shards of a split have ids of their own, and records put at the same moment are all kept.</li>
+        <li><strong>CloudWatch:</strong> an alarm with a Lambda action really invokes the function.</li>
+        <li><strong>Glue:</strong> crawlers, data quality runs and ML tasks write their logs without starting Java.</li>
+        <li><strong>DNS:</strong> containers that use Goku as their DNS server resolve <code>my-bucket.localhost.goku.local</code> also while Java sleeps.</li>
+      </ul>
+    </div>
+
+    <div class="rename">
+      <h3>Before you update</h3>
+      <ul>
+        <li><strong>From 5.0:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Your data folder is used as it is.</li>
+        <li><strong>From 4.3 or earlier:</strong> read <a href="#v5-0">Before you update in 5.0</a> first and copy your data folder.</li>
+        <li><strong>Going back to 5.0:</strong> stop Goku normally first (<code>goku stop</code>). After a kill, the last writes to DynamoDB, SQS, SNS, EventBridge and Kinesis are in files only 5.1 reads.</li>
+        <li><strong>Still on the Java backend:</strong> Lambda debugging, durable executions and functions with EFS, AppSync subscriptions and <code>APPSYNC_JS</code> resolvers, EventBridge Pipes, and every call to DynamoDB, SQS, SNS, EventBridge, Kinesis, Secrets Manager and KMS while IAM enforcement is on.</li>
+        <li><strong>Request journeys</strong> do not show calls answered in Rust yet.</li>
+      </ul>
+    </div>
+  </div>
+  </section>
 
   <section id="v5-0">
   <div class="wrap">

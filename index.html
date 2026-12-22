@@ -33,9 +33,9 @@
     "applicationCategory": "DeveloperApplication",
     "description": "Goku (formerly Mimir) is a local AWS cloud emulator in one Docker image: 90+ AWS-compatible services including S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway and Glue, with a web console covering 70+ services. Free to use.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "5.0.0",
+    "softwareVersion": "5.1.0",
     "datePublished": "2026-09-27",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-22",
     "url": "https://tanuj24.github.io/goku/",
     "downloadUrl": "https://tanuj24.github.io/goku/install.html",
     "sameAs": [
@@ -153,7 +153,7 @@
 </header>
 <div class="dateline">
   <div class="wrap">
-    <span><a href="release-notes-5.0.html"><b>Goku 5.0</b> &middot; released 13 December 2026</a></span>
+    <span><a href="releases.html#v5-1"><b>Goku 5.1</b> &middot; released 22 December 2026</a></span>
     <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
   </div>
 </div>
@@ -170,7 +170,7 @@
       </div>
       <div class="btns">
         <a class="btn primary" href="install.html">Install Goku</a>
-        <a class="btn" href="#whats-new">What's new in 5.0</a>
+        <a class="btn" href="releases.html#v5-1">What's new in 5.1</a>
       </div>
       <p class="fine">Then run <code>goku start</code> and open <code>http://localhost:8080</code>. Needs Docker Desktop, Docker Engine, OrbStack or Kiri. On Windows, see <a href="#install">the PowerShell command</a>.</p>
     </div>
@@ -199,8 +199,8 @@
       <article class="col">
         <span class="no">No. 1</span>
         <h3>A Rust backend. Java only on demand.</h3>
-        <p>A Rust server owns port <code>4566</code> and answers S3, Glue, IAM, Athena, ECS and about 70 services itself. Java starts only when a request needs a service that has not moved yet.</p>
-        <p><a class="more" href="release-notes-5.0.html#rust-backend">Read the release notes</a></p>
+        <p>A Rust server owns port <code>4566</code> and answers S3, Glue, IAM, Athena and ECS itself, and since 5.1 also the everyday calls of Lambda, DynamoDB, SQS, SNS, EventBridge, Step Functions and Kinesis. Java starts only when a request needs something that has not moved yet.</p>
+        <p><a class="more" href="releases.html#v5-1">What moved in 5.1</a></p>
       </article>
       <article class="col">
         <span class="no">No. 2</span>
@@ -257,7 +257,7 @@
       </div>
     </div>
     <p class="note"><b>Also measured.</b> Memory right after the test workload: 525 MiB, where 4.3.0 held 1,069 MiB. Image size, uncompressed: 917 MiB, down from 1,336 MiB. CPU time per request over the whole workload: 2.39 ms, down from 3.74 ms.</p>
-    <p class="note"><b>What gets slower.</b> The first request to a service that still needs Java waits about 2.6 s for the JVM to start, where 4.3.0 answered in 19 ms because its JVM was already running. The next call takes a few milliseconds. DynamoDB, SQS, SNS and Secrets Manager were answered by the Java backend through the Rust server in this workload; they are between 5% faster and 37% slower at the median. These figures compare the two images under the same conditions with small fixtures; they are not server capacity. <a href="release-notes-5.0.html#performance">Every operation measured, and the full method</a>.</p>
+    <p class="note"><b>What gets slower.</b> The first request to a service that still needs Java waits about 2.6 s for the JVM to start, where 4.3.0 answered in 19 ms because its JVM was already running. The next call takes a few milliseconds. DynamoDB, SQS, SNS and Secrets Manager were answered by the Java backend through the Rust server in this workload, between 5% faster and 37% slower at the median; Goku 5.1 answers them in Rust. These figures compare the two images under the same conditions with small fixtures; they are not server capacity. <a href="release-notes-5.0.html#performance">Every operation measured, and the full method</a>.</p>
   </div>
 </section>
 

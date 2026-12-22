@@ -91,7 +91,7 @@
 </header>
 <div class="dateline">
   <div class="wrap">
-    <span><a href="release-notes-5.0.html"><b>Goku 5.0</b> &middot; released 13 December 2026</a></span>
+    <span><a href="releases.html#v5-1"><b>Goku 5.1</b> &middot; released 22 December 2026</a></span>
     <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
   </div>
 </div>
@@ -104,7 +104,7 @@
       Install a local AWS cloud with one command on macOS, Linux or Windows, or run one Docker command. 90+ AWS-compatible services on <strong>localhost:4566</strong> and a web console for 70+ services on <strong>localhost:8080</strong> — free, no AWS account needed.</p>
       <a class="btn-primary" href="#cli">Install the CLI</a>
       <a class="btn-ghost" href="#docker">Use Docker instead</a>
-      <p class="hero-note"><strong>Goku 5.0 is out:</strong> the backend runs in Rust and Java starts on demand. <a href="#goku-5">Updating to 5.0</a> · <a href="release-notes-5.0.html">Release notes</a><br>Goku was formerly Mimir. <a href="#upgrade">Upgrading an existing install?</a> Your install, commands and data carry over.</p>
+      <p class="hero-note"><strong>Goku 5.1 is out:</strong> Lambda, DynamoDB, SQS, SNS, EventBridge and Kinesis now run in Rust too. <a href="releases.html#v5-1">What's new in 5.1</a> · <a href="#goku-5">Coming from 4.3</a><br>Goku was formerly Mimir. <a href="#upgrade">Upgrading an existing install?</a> Your install, commands and data carry over.</p>
       <div class="stats">
         <div class="stat"><b>90+</b><span>AWS-compatible services</span></div>
         <div class="stat"><b>70+</b><span>console services</span></div>
@@ -252,8 +252,8 @@ docker run -d --name goku `
   <div class="wrap">
     <div class="sec-side"><div class="kicker">New in Goku 5.0</div>
     <h2>Goku 5.0: a Rust server, and Java on demand</h2></div>
-    <p>From Goku 5.0 a Rust server owns port <code>4566</code> and answers most services itself: S3, S3 Tables, Glue, IAM and STS, CloudWatch Logs, ECS, MSK, MWAA, Neptune, Lake Formation and Athena, and parts of many more. The console server is Rust too, so the image has no Node.js and no nginx. The ports, the endpoints, the <code>docker run</code> command and the data folder stay as they are.</p>
-    <p><strong>Java starts only when something needs it.</strong> The Java backend is still in the image and starts when a request first needs a service or an operation that has not moved yet, such as Lambda. That first request waits for the JVM, about 2.6 s; the next one takes a few milliseconds. An idle Goku runs without a JVM and holds 18 MiB, where 4.3.0 held 386 MiB. <code>goku status</code> says when Goku runs without its Java backend.</p>
+    <p>From Goku 5.0 a Rust server owns port <code>4566</code> and answers most services itself: S3, S3 Tables, Glue, IAM and STS, CloudWatch Logs, ECS, MSK, MWAA, Neptune, Lake Formation and Athena, and since 5.1 the everyday calls of Lambda, DynamoDB, SQS, SNS, EventBridge, Step Functions, Kinesis, Secrets Manager, KMS and more. The console server is Rust too, so the image has no Node.js and no nginx. The ports, the endpoints, the <code>docker run</code> command and the data folder stay as they are.</p>
+    <p><strong>Java starts only when something needs it.</strong> The Java backend is still in the image and starts when a request first needs a service or an operation that has not moved yet, such as RDS or EC2. That first request waits for the JVM, about 2.6 s; the next one takes a few milliseconds. An idle Goku runs without a JVM and holds 18 MiB, where 4.3.0 held 386 MiB. <code>goku status</code> says when Goku runs without its Java backend.</p>
     <div class="table-card">
       <table>
         <tr><th>Setting</th><th>What it does</th></tr>
