@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ea">
   <title>Goku Releases — Release History of the Local AWS Emulator</title>
-  <meta name="description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0. What each release of the free local AWS emulator added.">
+  <meta name="description" content="Every Goku release, newest first: 5.2 with a polished console, 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0. What each release of the free local AWS emulator added.">
   <link rel="canonical" href="https://tanuj24.github.io/goku/releases.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Goku">
   <meta property="og:title" content="Goku Releases — Release History">
-  <meta property="og:description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
+  <meta property="og:description" content="Every Goku release, newest first: 5.2 with a polished console, 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
   <meta property="og:url" content="https://tanuj24.github.io/goku/releases.html">
   <meta property="og:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta property="og:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Goku Releases — Release History">
-  <meta name="twitter:description" content="Every Goku release, newest first: 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
+  <meta name="twitter:description" content="Every Goku release, newest first: 5.2 with a polished console, 5.1 with serverless in Rust, 5.0 with the Rust backend and AWS Context, 4.3, 4.2, 4.1 and 4.0.">
   <meta name="twitter:image" content="https://tanuj24.github.io/goku/assets/goku-social-preview.png">
   <meta name="twitter:image:alt" content="Goku: run AWS locally, free. 90+ AWS-compatible services and a web console on your laptop">
   <script type="application/ld+json">
@@ -53,7 +53,7 @@
 </header>
 <div class="dateline">
   <div class="wrap">
-    <span><a href="releases.html#v5-1"><b>Goku 5.1</b> &middot; released 22 December 2026</a></span>
+    <span><a href="releases.html#v5-2"><b>Goku 5.2</b> &middot; released 23 December 2026</a></span>
     <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
   </div>
 </div>
@@ -68,9 +68,10 @@
       </nav>
       <div class="kicker">Release history</div>
       <h1>Every Goku release, <span class="grad">newest first</span></h1>
-      <p class="lede">What each release of Goku added and changed, from the rename in 4.0 to the serverless services in Rust in 5.1. The newest is <strong>Goku 5.1.0</strong>, with goku CLI 0.8.0.</p>
-      <p class="meta">Updated 22 December 2026 · Free, no AWS account · <a href="release-notes-5.0.html">Full Goku 5.0 release notes</a> · <a href="install.html#update-5">How to update</a></p>
+      <p class="lede">What each release of Goku added and changed, from the rename in 4.0 to the polished console in 5.2. The newest is <strong>Goku 5.2.0</strong>, with goku CLI 0.8.0.</p>
+      <p class="meta">Updated 23 December 2026 · Free, no AWS account · <a href="release-notes-5.0.html">Full Goku 5.0 release notes</a> · <a href="install.html#update-5">How to update</a></p>
       <div class="rel-index" aria-label="Releases on this page">
+        <a href="#v5-2"><b>5.2</b><span>23 December 2026<br>Console polish</span></a>
         <a href="#v5-1"><b>5.1</b><span>22 December 2026<br>Serverless in Rust</span></a>
         <a href="#v5-0"><b>5.0</b><span>13 December 2026<br>Rust backend, AWS Context</span></a>
         <a href="#v4-3"><b>4.3</b><span>12 October 2026<br>Twelve new services</span></a>
@@ -80,6 +81,65 @@
       </div>
     </div>
   </header>
+
+  <section id="v5-2">
+  <div class="wrap">
+    <div class="sec-side"><span class="kicker">5.2.0 · 23 December 2026</span>
+    <h2>Goku 5.2</h2></div>
+    <p class="section-lede">Goku 5.2 polishes the web console: every service and every screen says less, lines up and behaves the same way. It also fixes <strong>a fault in 5.0 and 5.1 that could remove engine containers which are still in use</strong>, so please update if you run one of them.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>One look on every screen</h3>
+        <p>Tables, buttons, tabs, search fields, filters, state badges, dates and empty lists are the same in all services. Long descriptions are gone or one line, and column titles and buttons no longer wrap.</p>
+      </div>
+      <div class="card">
+        <h3>Narrow windows work</h3>
+        <p>Nothing is cut at the right edge. In a narrow window the buttons of a table row stay in view, and columns that matter less step aside.</p>
+      </div>
+      <div class="card">
+        <h3>Errors you can read</h3>
+        <p>Pages that hid a load error behind a spinner or an empty list now show it. Long messages with container ids or ARNs stay inside their box, and an error pop-up stays for 15 seconds.</p>
+      </div>
+      <div class="card">
+        <h3>Engines are not leftovers</h3>
+        <p>The Resource Center listed running engines of services in Rust as leftovers, and a reset or restore of one account removed the Neptune, MSK and MWAA engines of other accounts, with their data. Goku now asks which resources exist, and removes nothing when it gets no answer.</p>
+      </div>
+      <div class="card">
+        <h3>Two installations side by side</h3>
+        <p>An engine did not start when a container of another Goku installation had its name: &ldquo;the container name is already in use&rdquo;. It now starts under a name of its own, and the other container stays as it is.</p>
+      </div>
+      <div class="card">
+        <h3>Asks before it deletes</h3>
+        <p>SQS purge, EC2 terminate, Neptune instance delete, Neptune Analytics graph reset and snapshot delete, and deletes of Cognito app clients, Access Analyzer archive rules and Transcribe vocabularies ask first.</p>
+      </div>
+    </div>
+
+    <div class="devtools">
+      <h3>More in 5.2</h3>
+      <ul>
+        <li><strong>Lambda:</strong> a function without reserved concurrency no longer shows 0. Saving that 0 blocked the function.</li>
+        <li><strong>Secrets Manager:</strong> a value that cannot be read says so, instead of &ldquo;(no value)&rdquo;.</li>
+        <li><strong>Neptune:</strong> the last writes of a graph, up to 60 seconds, are no longer lost when another account is reset, a snapshot is saved, or Neptune is unsubscribed. A cluster works again after a full snapshot restore.</li>
+        <li><strong>Unsubscribe:</strong> Neptune and MSK engines stay stopped. Before, they came back after a few seconds and used memory again.</li>
+        <li><strong>CloudWatch:</strong> a metric with a single datapoint is drawn.</li>
+        <li><strong>Organizations:</strong> accounts of the root are drawn under the root.</li>
+        <li><strong>DocumentDB:</strong> the snapshot list no longer includes Neptune's.</li>
+        <li><strong>Dialogs</strong> in SQS, SNS, EventBridge, Kinesis, Lambda, AppConfig and WAF no longer keep the values of another item.</li>
+        <li><strong>CloudFront</strong> has tabs for distributions, functions and key value stores.</li>
+        <li><strong>Neptune, DMS and Backup details</strong> and the Cost Explorer tab stay open after a reload.</li>
+      </ul>
+    </div>
+
+    <div class="rename">
+      <h3>Before you update</h3>
+      <ul>
+        <li><strong>From 5.0 or 5.1:</strong> <code>goku update</code>, or <strong>Update now</strong> in the console. Your data folder is used as it is. Until you update, do not reset or restore one account while others have Neptune, MSK or MWAA running.</li>
+        <li><strong>From 4.3 or earlier:</strong> read <a href="#v5-0">Before you update in 5.0</a> first and copy your data folder.</li>
+      </ul>
+    </div>
+  </div>
+  </section>
 
   <section id="v5-1">
   <div class="wrap">

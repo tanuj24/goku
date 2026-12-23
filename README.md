@@ -5,7 +5,7 @@
 <p align="center">
 Run S3, Lambda, DynamoDB, RDS, SQS, SNS, Step Functions, API Gateway, Glue, Neptune, ECS, EKS and more AWS services<br>
 on your own machine: 90+ AWS-compatible services, a web console for 70+ of them, no AWS account and no bill.<br>
-<strong>Goku 5.1:</strong> Lambda, DynamoDB, SQS, SNS, EventBridge, Step Functions, Kinesis and more now run in Rust, without starting Java.<br>
+<strong>Goku 5.2:</strong> a polished web console on every screen, and engine containers that stay.<br>
 <em>Formerly Mimir.</em>
 </p>
 

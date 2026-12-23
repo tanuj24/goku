@@ -33,7 +33,7 @@
     "applicationCategory": "DeveloperApplication",
     "description": "Goku (formerly Mimir) is a local AWS cloud emulator in one Docker image: 90+ AWS-compatible services including S3, Lambda, DynamoDB, RDS, Step Functions, API Gateway and Glue, with a web console covering 70+ services. Free to use.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareVersion": "5.1.0",
+    "softwareVersion": "5.2.0",
     "datePublished": "2026-09-27",
     "dateModified": "2026-12-22",
     "url": "https://tanuj24.github.io/goku/",
@@ -48,7 +48,7 @@
       "https://tanuj24.github.io/goku/screenshots/goku-console-home-aws-services.png",
       "https://tanuj24.github.io/goku/screenshots/aws-context-agent-context-knowledge-graph.png",
       "https://tanuj24.github.io/goku/screenshots/glue-data-lineage-graph-openlineage-column-level.png",
-      "https://tanuj24.github.io/goku/screenshots/amazon-neptune-query-workbench-opencypher-graph-result.png",
+      "https://tanuj24.github.io/goku/screenshots/amazon-neptune-graph-view-nodes-relationships.png",
       "https://tanuj24.github.io/goku/screenshots/step-functions-workflow-graph-live-execution.png",
       "https://tanuj24.github.io/goku/screenshots/api-gateway-rest-api-local-invoke.png",
       "https://tanuj24.github.io/goku/screenshots/rds-local-postgresql-container.png",
@@ -153,7 +153,7 @@
 </header>
 <div class="dateline">
   <div class="wrap">
-    <span><a href="releases.html#v5-1"><b>Goku 5.1</b> &middot; released 22 December 2026</a></span>
+    <span><a href="releases.html#v5-2"><b>Goku 5.2</b> &middot; released 23 December 2026</a></span>
     <span>Free &middot; no AWS account &middot; macOS, Linux, Windows</span>
   </div>
 </div>
@@ -170,7 +170,7 @@
       </div>
       <div class="btns">
         <a class="btn primary" href="install.html">Install Goku</a>
-        <a class="btn" href="releases.html#v5-1">What's new in 5.1</a>
+        <a class="btn" href="releases.html#v5-2">What's new in 5.2</a>
       </div>
       <p class="fine">Then run <code>goku start</code> and open <code>http://localhost:8080</code>. Needs Docker Desktop, Docker Engine, OrbStack or Kiri. On Windows, see <a href="#install">the PowerShell command</a>.</p>
     </div>
@@ -190,38 +190,38 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="label">Release 5.1</p>
-        <h2 class="t">What's new in 5.1</h2>
+        <p class="label">Release 5.2</p>
+        <h2 class="t">What's new in 5.2</h2>
       </div>
-      <p class="lead">After 5.0, many of you asked for more services in Rust. 5.1 moves the ones an everyday serverless application uses. Same ports, same endpoints, same data folder.</p>
+      <p class="lead">5.2 is about the web console. I went through every service and every screen, and fixed what was crooked, wordy or hidden. Same ports, same endpoints, same data folder.</p>
     </div>
     <div class="cols four">
       <article class="col">
         <span class="no">No. 1</span>
-        <h3>Serverless without Java.</h3>
-        <p>Everyday calls of Lambda, DynamoDB, Step Functions, AppSync, Secrets Manager, Parameter Store, KMS and CloudWatch metrics are answered in Rust. Java starts only for what has not moved yet.</p>
-        <p><a class="more" href="releases.html#v5-1">What moved in 5.1</a></p>
+        <h3>One look on every screen.</h3>
+        <p>Tables, buttons, tabs, search fields, filters, state badges and dates look and behave the same in all services. Long descriptions are gone or one line, and nothing is cut at the right edge.</p>
+        <p><a class="more" href="releases.html#v5-2">The console in 5.2</a></p>
       </article>
       <article class="col">
         <span class="no">No. 2</span>
-        <h3>Messaging and streams, complete.</h3>
-        <p>Every operation of SQS, SNS, EventBridge, EventBridge Scheduler and Kinesis Data Streams runs in Rust, and so do DynamoDB Streams with their Lambda triggers.</p>
-        <p><a class="more" href="releases.html#v5-1">Messaging in 5.1</a></p>
+        <h3>Errors you can read.</h3>
+        <p>A page that cannot load says why, instead of an endless spinner or an empty list. Long messages stay inside their box.</p>
+        <p><a class="more" href="releases.html#v5-2">Every fix in 5.2</a></p>
       </article>
       <article class="col">
         <span class="no">No. 3</span>
-        <h3>Neptune graphs you can read.</h3>
-        <p>Query results draw as a graph with names instead of ids and a colour per node type. Click a node or a relationship to see its properties.</p>
-        <p><a class="more" href="releases.html#v5-1">Graphs in 5.1</a></p>
+        <h3>Your engines stay.</h3>
+        <p>5.0 and 5.1 could take running engine containers for leftovers and remove them. 5.2 asks which resources exist first, and removes nothing when it gets no answer.</p>
+        <p><a class="more" href="releases.html#v5-2">Why you should update</a></p>
       </article>
       <article class="col">
         <span class="no">No. 4</span>
-        <h3>Init scripts run again.</h3>
-        <p>5.0 skipped the scripts in <code>start.d</code> and <code>ready.d</code>. 5.1 runs them, <code>/_goku/ready</code> waits for them, and a script that fails stops Goku with an error.</p>
-        <p><a class="more" href="releases.html#v5-1">Every fix in 5.1</a></p>
+        <h3>Asks before it deletes.</h3>
+        <p>Purging a queue, terminating an EC2 instance, resetting a graph and other actions that ran at once now ask first.</p>
+        <p><a class="more" href="releases.html#v5-2">What asks now</a></p>
       </article>
     </div>
-    <p class="also"><b>New since 5.0:</b> the <a href="release-notes-5.0.html">Rust backend</a>, <a href="release-notes-5.0.html#aws-context">AWS Context</a> for AI agents, a much larger <a href="release-notes-5.0.html#glue">Glue Data Catalog</a>, <a href="release-notes-5.0.html#neptune">Neptune Analytics</a>, and OrbStack and Kiri as container runtimes. <a href="releases.html">Every release</a></p>
+    <p class="also"><b>New since 5.0:</b> <a href="releases.html#v5-1">serverless services in Rust and readable Neptune graphs</a>, the <a href="release-notes-5.0.html">Rust backend</a>, <a href="release-notes-5.0.html#aws-context">AWS Context</a> for AI agents, a much larger <a href="release-notes-5.0.html#glue">Glue Data Catalog</a>, <a href="release-notes-5.0.html#neptune">Neptune Analytics</a>, and OrbStack and Kiri as container runtimes. <a href="releases.html">Every release</a></p>
   </div>
 </section>
 
@@ -354,7 +354,7 @@
         <p class="label">The console</p>
         <h2 class="t">Open it and look inside.</h2>
       </div>
-      <p class="lead">The bundled web console covers 70+ services. These are pages of Goku 5.0: AWS Context, the Glue Data Catalog, Neptune and the Resource Center.</p>
+      <p class="lead">The bundled web console covers 70+ services. The home page, Neptune and the service coverage are shown as in 5.2; AWS Context, the Glue Data Catalog, Neptune Analytics and the Resource Center as in 5.0.</p>
     </div>
     <figure class="plate">
       <picture><source type="image/webp" srcset="screenshots/goku-console-home-aws-services.webp"><img src="screenshots/goku-console-home-aws-services.png" width="1440" height="900" alt="Goku web console home with local AWS services: S3, DynamoDB, Lambda, SQS, SNS, CloudWatch, EC2, ECS, EKS, Glue and more" loading="lazy" decoding="async"></picture>
@@ -386,7 +386,7 @@
         <figcaption><strong>Glue data quality monitoring.</strong> Rulesets run over the table's data, with every rule's result.</figcaption>
       </figure>
       <figure>
-        <picture><source type="image/webp" srcset="screenshots/amazon-neptune-query-workbench-opencypher-graph-result.webp"><img src="screenshots/amazon-neptune-query-workbench-opencypher-graph-result.png" width="1440" height="900" alt="Amazon Neptune query workbench in the Goku console: an openCypher query with its result drawn as a graph of customers and products" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="screenshots/amazon-neptune-graph-view-nodes-relationships.webp"><img src="screenshots/amazon-neptune-graph-view-nodes-relationships.png" width="1440" height="900" alt="Amazon Neptune query workbench in the Goku console: an openCypher query with its result drawn as a graph of people and software, with a colour per node type" loading="lazy" decoding="async"></picture>
         <figcaption><strong>Amazon Neptune.</strong> Gremlin, openCypher and SPARQL in a query workbench, with results as a graph.</figcaption>
       </figure>
       <figure>

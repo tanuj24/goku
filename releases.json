@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "goku": {
-    "version": "5.1.0",
+    "version": "5.2.0",
     "image": "tanujsoni027/goku",
-    "tag": "5.1.0",
-    "released": "2026-12-22",
-    "notes": "https://tanuj24.github.io/goku/releases.html#v5-1",
-    "summary": "The services of an everyday serverless application now run in Rust and no longer start Java: Lambda, DynamoDB with its streams, SQS, SNS, EventBridge, Step Functions, Kinesis, Secrets Manager, Parameter Store, KMS, CloudWatch metrics, AppSync, AppConfig and Timestream. Neptune results draw as readable graphs. Init scripts, which 5.0 skipped, run again. A 5.0 data folder is used as it is; coming from 4.3 or earlier, copy your data folder first."
+    "tag": "5.2.0",
+    "released": "2026-12-23",
+    "notes": "https://tanuj24.github.io/goku/releases.html#v5-2",
+    "summary": "The web console is polished on every screen: one look for tables, buttons and filters, shorter texts, and errors that are shown and stay in their box. Important fix: 5.0 and 5.1 could take running engine containers for leftovers, and a reset or restore of one account could remove Neptune, MSK and MWAA engines of other accounts with their data. Engines also start when another Goku installation already uses their container name. A 5.0 or 5.1 data folder is used as it is; coming from 4.3 or earlier, copy your data folder first."
   },
   "cli": {
     "version": "0.8.0",
